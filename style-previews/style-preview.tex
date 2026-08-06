@@ -1,0 +1,327 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{ctex}
+\usepackage{unicode-math}
+\usepackage{tikz}
+\usetikzlibrary{shadows}
+\usepackage{graphicx}
+\usepackage{microtype}
+
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmathfont{Latin Modern Math}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\definecolor{BookInk}{HTML}{252525}
+\definecolor{BookGray}{HTML}{737373}
+\definecolor{BookRed}{HTML}{8F3434}
+\definecolor{ModernNavy}{HTML}{17324D}
+\definecolor{ModernBlue}{HTML}{2D6F9F}
+\definecolor{ModernTeal}{HTML}{16867A}
+\definecolor{ModernPale}{HTML}{EDF5FA}
+\definecolor{WarmPaper}{HTML}{F8F2E6}
+\definecolor{WarmInk}{HTML}{3B342C}
+\definecolor{WarmOrange}{HTML}{B96632}
+\definecolor{WarmGreen}{HTML}{55705A}
+\definecolor{WarmNote}{HTML}{EFE3C8}
+\definecolor{TechBg}{HTML}{EEF2F6}
+\definecolor{TechIndigo}{HTML}{283A71}
+\definecolor{TechPurple}{HTML}{7454A6}
+\definecolor{TechCyan}{HTML}{1888A8}
+\definecolor{TechText}{HTML}{263044}
+
+\newcommand{\sampleformula}{%
+  \[
+    x_{k+1}=x_k-\alpha_k\nabla f(x_k),
+    \qquad
+    \alpha_k\in\underset{\alpha\ge 0}{\operatorname{arg\,min}}\,
+    f\!\left(x_k-\alpha\nabla f(x_k)\right).
+  \]
+}
+
+\newcommand{\pagefoot}[2]{%
+  \vfill
+  \noindent{\color{#1}\rule{\linewidth}{0.35pt}}\par
+  \vspace{2pt}
+  {\footnotesize\color{#1} 凸优化讲义 \hfill #2}
+}
+
+\begin{document}
+
+% --------------------------------------------------------------------------
+% 1. Minimal publishing style
+% --------------------------------------------------------------------------
+\pagecolor{white}
+\color{BookInk}
+{\small\sffamily\color{BookGray} CONVEX OPTIMIZATION \hfill 数学讲义 · 2026}\par
+\vspace{16mm}
+{\sffamily\bfseries\color{BookRed}\fontsize{13}{15}\selectfont CHAPTER 04}\par
+\vspace{2mm}
+{\bfseries\fontsize{30}{36}\selectfont 梯度法}\par
+{\large\itshape\color{BookGray} Gradient Methods}\par
+\vspace{3mm}
+{\color{BookRed}\rule{30mm}{1.4pt}}\par
+\vspace{8mm}
+
+梯度法沿目标函数下降最快的局部方向迭代。它结构简单，却是理解一阶优化方法、线搜索与收敛速度的基础。
+
+\vspace{5mm}
+{\sffamily\bfseries\color{BookRed} 4.1\quad 定义}\par
+{\color{BookGray}\rule{\linewidth}{0.4pt}}\par
+给定连续可微函数 $f:\mathbb{R}^n\to\mathbb{R}$，从初始点 $x_0$ 出发，梯度法按照下式产生迭代序列：
+\sampleformula
+
+\vspace{3mm}
+\begin{tikzpicture}
+  \node[
+    anchor=north west,
+    draw=BookGray,
+    line width=.45pt,
+    inner sep=10pt,
+    text width=.91\linewidth
+  ] {
+    {\sffamily\bfseries 定理 4.2（下降性质）}\par\smallskip
+    若 $\nabla f$ 是 $L$-Lipschitz 连续的，并取 $0<\alpha<2/L$，则除驻点外，每一步均使目标函数严格下降：
+    \[
+      f(x_{k+1})\le f(x_k)-\alpha\left(1-\frac{L\alpha}{2}\right)
+      \|\nabla f(x_k)\|^2.
+    \]
+  };
+\end{tikzpicture}
+
+\vspace{5mm}
+{\sffamily\bfseries\color{BookRed} 例 4.1}\quad
+对于二次函数 $f(x)=\tfrac12x^\top Qx-b^\top x$，梯度为 $Qx-b$。矩阵 $Q$ 的条件数决定了等高线的狭长程度，也影响梯度法的收敛速度。
+
+\pagefoot{BookGray}{1}
+\newpage
+
+% --------------------------------------------------------------------------
+% 2. Modern academic notes
+% --------------------------------------------------------------------------
+\pagecolor{white}
+\color{ModernNavy}
+\begingroup
+\setlength{\fboxsep}{10pt}
+\noindent\colorbox{ModernNavy}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}\sffamily
+    {\fontsize{34}{36}\selectfont\bfseries 04}\hfill
+    {\begin{minipage}[b]{.68\linewidth}
+      {\fontsize{23}{27}\selectfont\bfseries 梯度法}\par
+      {\small\color{white!75} GRADIENT METHODS · 一阶优化方法}
+    \end{minipage}}
+  }}
+\endgroup
+
+\vspace{6mm}
+{\small\sffamily\color{ModernBlue}\bfseries 本节目标}\quad
+理解下降方向、步长选择，以及光滑性如何控制算法的收敛行为。
+
+\vspace{3mm}
+\begin{tikzpicture}
+  \node[
+    anchor=north west,
+    fill=ModernPale,
+    draw=ModernBlue!45,
+    rounded corners=3pt,
+    line width=.7pt,
+    inner sep=11pt,
+    text width=.9\linewidth
+  ] {
+    {\sffamily\bfseries\color{ModernBlue} 定义 4.1\quad 梯度迭代}\par\smallskip
+    给定可微函数 $f$，负梯度 $-\nabla f(x_k)$ 是当前位置的最速下降方向。带精确线搜索的更新为：
+    \sampleformula
+  };
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{tikzpicture}
+  \node[
+    anchor=north west,
+    fill=ModernTeal!7,
+    draw=ModernTeal,
+    rounded corners=3pt,
+    line width=1pt,
+    inner sep=11pt,
+    text width=.9\linewidth
+  ] {
+    {\sffamily\bfseries\color{ModernTeal} 定理 4.2\quad 充分下降}\par\smallskip
+    若 $\nabla f$ 是 $L$-Lipschitz 连续的，并令 $0<\alpha<2/L$，则
+    \[
+      f(x_{k+1})\le f(x_k)-\alpha\left(1-\frac{L\alpha}{2}\right)
+      \|\nabla f(x_k)\|^2.
+    \]
+    因而只要 $\nabla f(x_k)\ne0$，新迭代点就会取得更小的目标函数值。
+  };
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{minipage}[t]{.47\linewidth}
+  {\sffamily\bfseries\color{ModernBlue} 直觉}\par
+  梯度决定方向，线搜索决定沿该方向走多远。过小的步长收敛缓慢，过大的步长则可能跨过谷底。
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}
+  {\sffamily\bfseries\color{ModernBlue} 关键条件}\par
+  光滑常数 $L$ 描述梯度变化速度；条件数 $\kappa=L/\mu$ 则刻画问题的困难程度。
+\end{minipage}
+
+\pagefoot{ModernBlue}{2}
+\newpage
+
+% --------------------------------------------------------------------------
+% 3. Warm personal notes
+% --------------------------------------------------------------------------
+\pagecolor{WarmPaper}
+\color{WarmInk}
+{\small\sffamily\color{WarmGreen} LUO YIDONG'S NOTES \hfill CONVEX OPTIMIZATION}\par
+\vspace{14mm}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east,text=WarmOrange!16,font=\bfseries\fontsize{72}{72}\selectfont]
+    at ([xshift=-18mm,yshift=-17mm]current page.north east) {04};
+\end{tikzpicture}
+{\kaishu\fontsize{29}{35}\selectfont\color{WarmOrange} 梯度法}\par
+{\itshape\large\color{WarmGreen} 从局部斜率出发，寻找一条通往低处的路。}\par
+\vspace{2mm}
+{\color{WarmOrange}\rule{18mm}{1.2pt}}\par
+
+\vspace{7mm}
+\begin{tikzpicture}
+  \node[
+    anchor=north west,
+    fill=WarmNote,
+    draw=WarmOrange!45,
+    rounded corners=1pt,
+    drop shadow={shadow xshift=1.2pt,shadow yshift=-1.2pt,opacity=.16},
+    inner sep=12pt,
+    text width=.88\linewidth
+  ] {
+    {\kaishu\bfseries\large\color{WarmOrange} 定义 · 梯度迭代}\par\smallskip
+    在 $x_k$ 处，函数增长最快的方向是 $\nabla f(x_k)$，因此我们沿相反方向移动：
+    \sampleformula
+  };
+\end{tikzpicture}
+
+\vspace{6mm}
+{\kaishu\bfseries\large\color{WarmGreen} 一个值得记住的结论}\par
+{\color{WarmGreen}\rule{\linewidth}{0.55pt}}\par
+若梯度是 $L$-Lipschitz 连续的，并选取合适步长，则函数值满足
+\[
+  f(x_{k+1})\le f(x_k)-\alpha\left(1-\frac{L\alpha}{2}\right)
+  \|\nabla f(x_k)\|^2.
+\]
+这说明：只要还没有到达驻点，每次迭代都会获得可量化的下降。
+
+\vspace{6mm}
+\begin{tikzpicture}
+  \node[
+    anchor=north west,
+    fill=WarmGreen!8,
+    draw=WarmGreen!55,
+    inner sep=10pt,
+    text width=.9\linewidth
+  ] {
+    {\kaishu\bfseries\color{WarmGreen} 小注}\quad
+    对狭长的二次函数等高线，负梯度方向会在谷底两侧来回摆动。尺度化或牛顿方向能够明显改善这一现象。
+  };
+\end{tikzpicture}
+
+\pagefoot{WarmGreen}{3}
+\newpage
+
+% --------------------------------------------------------------------------
+% 4. Technical handbook
+% --------------------------------------------------------------------------
+\pagecolor{TechBg}
+\color{TechText}
+\sffamily
+\begingroup
+\setlength{\fboxsep}{9pt}
+\noindent\colorbox{TechIndigo}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}
+    {\small OPTIMIZATION / FIRST-ORDER METHODS / CHAPTER 04}\par
+    \vspace{3mm}
+    {\fontsize{25}{30}\selectfont\bfseries 梯度法}\hfill
+    {\color{white!65}\bfseries GRADIENT METHODS}
+  }}
+\endgroup
+
+\vspace{4mm}
+{\color{TechPurple}\bfseries [ DEFINITION 4.1 ]}\quad
+{\color{TechCyan}\bfseries [ CORE ALGORITHM ]}\quad
+{\color{TechIndigo}\bfseries [ $C^1$ FUNCTION ]}
+
+\vspace{4mm}
+\begin{tikzpicture}
+  \node[
+    anchor=north west,
+    fill=white,
+    draw=TechPurple!45,
+    rounded corners=2pt,
+    line width=.8pt,
+    inner sep=11pt,
+    text width=.9\linewidth
+  ] {
+    {\bfseries\color{TechPurple} DEFINITION 4.1 / 梯度更新}\par\smallskip
+    在第 $k$ 次迭代中，算法选择下降方向 $d_k=-\nabla f(x_k)$，并通过线搜索确定步长 $\alpha_k$。
+    \sampleformula
+  };
+\end{tikzpicture}
+
+\vspace{4mm}
+\begingroup
+\setlength{\fboxsep}{10pt}
+\noindent\colorbox{TechIndigo}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}
+    {\small\bfseries KEY RESULT · SUFFICIENT DECREASE}\par
+    \[
+      \color{white}
+      f(x_{k+1})\le f(x_k)-\alpha\left(1-\frac{L\alpha}{2}\right)
+      \|\nabla f(x_k)\|^2
+    \]
+    {\small 条件：$\nabla f$ 为 $L$-Lipschitz 连续，且 $0<\alpha<2/L$。}
+  }}
+\endgroup
+
+\vspace{5mm}
+\begin{minipage}[t]{.48\linewidth}
+  \begin{tikzpicture}
+    \node[
+      anchor=north west,fill=white,draw=TechCyan!40,
+      rounded corners=2pt,inner sep=10pt,text width=.84\linewidth
+    ] {
+      {\bfseries\color{TechCyan} PROCEDURE}\par\smallskip
+      \textbf{01}\quad 计算 $g_k=\nabla f(x_k)$\par
+      \textbf{02}\quad 选择步长 $\alpha_k$\par
+      \textbf{03}\quad 更新 $x_{k+1}=x_k-\alpha_kg_k$\par
+      \textbf{04}\quad 检查 $\|g_k\|\le\varepsilon$
+    };
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+  \begin{tikzpicture}
+    \node[
+      anchor=north west,fill=white,draw=TechPurple!40,
+      rounded corners=2pt,inner sep=10pt,text width=.84\linewidth
+    ] {
+      {\bfseries\color{TechPurple} PARAMETERS}\par\smallskip
+      $L$\quad 梯度的光滑常数\par
+      $\mu$\quad 强凸参数\par
+      $\kappa=L/\mu$\quad 条件数\par
+      $\varepsilon$\quad 终止精度
+    };
+  \end{tikzpicture}
+\end{minipage}
+
+\pagefoot{TechIndigo}{4}
+
+\end{document}
