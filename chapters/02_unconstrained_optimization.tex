@@ -1,0 +1,173 @@
+\section{Unconstrained Optimization}
+
+\subsection{Definition (Stationary Point)}
+Let $f : U \to \mathbb{R}$ be defined on a set $U \subseteq \mathbb{R}^n$. Suppose that $\mathbf{x}^* \in \operatorname{int}(U)$ and that all the partial derivatives of $f$ are defined at $\mathbf{x}^*$. Then $\mathbf{x}^*$ is called a \textbf{stationary point} of $f$ if $\nabla f(\mathbf{x}^*) = \mathbf{0}$.
+
+\subsection{Example}
+\[
+\min \left\{ f(x, y) = \frac{x + y}{x^2 + y^2 + 1} : x, y \in \mathbb{R} \right\}
+\]
+
+\[
+\nabla f(x, y) = \frac{1}{(x^2 + y^2 + 1)^2} 
+\begin{pmatrix}
+(x^2 + y^2 + 1) - 2(x + y)x \\
+(x^2 + y^2 + 1) - 2(x + y)y
+\end{pmatrix}.
+\]
+
+Stationary points are those satisfying:
+\[
+\begin{aligned}
+    -x^2 - 2xy + y^2 &= -1, \\
+    x^2 - 2xy - y^2 &= -1.
+\end{aligned}
+\]
+
+Hence, the stationary points are: 
+\[
+\left( \frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}} \right), \left( -\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}} \right).
+\]
+
+\[
+\left( \frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}} \right) - \text{global maximizer}, \quad
+\left( -\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}} \right) - \text{global minimizer}.
+\]
+
+\subsection{Theorem (Second order differentiable)}
+Let $f : U \to \mathbb{R}$ be a function defined on an open set $U \subseteq \mathbb{R}^n$. Suppose that $f$ is twice continuously differentiable over $U$ and that $\mathbf{x}^*$ is a stationary point. Then
+\begin{enumerate}
+    \item If $\mathbf{x}^*$ is a local minimum point, then $\nabla^2 f(\mathbf{x}^*) \succeq 0$.
+    \item If $\mathbf{x}^*$ is a local maximum point, then $\nabla^2 f(\mathbf{x}^*) \preceq 0$.
+\end{enumerate}
+
+\subsection{Proof}
+\begin{enumerate}
+    \item \textbf{Stationary Point Condition:} \\
+    Since $\mathbf{x}^*$ is a stationary point, the first derivative (gradient) of $f$ at $\mathbf{x}^*$ is zero:
+    \[
+    \nabla f(\mathbf{x}^*) = 0
+    \]
+    
+    \item \textbf{Second-Order Taylor Expansion:} \\
+    For a twice continuously differentiable function $f$, the second-order Taylor expansion around $\mathbf{x}^*$ is:
+    \[
+    f(\mathbf{x}^* + \mathbf{h}) = f(\mathbf{x}^*) + \nabla f(\mathbf{x}^*)^\top \mathbf{h} + \frac{1}{2} \mathbf{h}^\top \nabla^2 f(\mathbf{x}^*) \mathbf{h} + o(\|\mathbf{h}\|^2)
+    \]
+    Given that $\nabla f(\mathbf{x}^*) = 0$, this simplifies to:
+    \[
+    f(\mathbf{x}^* + \mathbf{h}) = f(\mathbf{x}^*) + \frac{1}{2} \mathbf{h}^\top \nabla^2 f(\mathbf{x}^*) \mathbf{h} + o(\|\mathbf{h}\|^2)
+    \]
+
+    \item \textbf{Local Minimum Condition:} \\
+    Since $\mathbf{x}^*$ is a local minimum, for sufficiently small $\mathbf{h}$, the function satisfies:
+    \[
+    f(\mathbf{x}^* + \mathbf{h}) \geq f(\mathbf{x}^*)
+    \]
+    Substituting the Taylor expansion:
+    \[
+    \frac{1}{2} \mathbf{h}^\top \nabla^2 f(\mathbf{x}^*) \mathbf{h} + o(\|\mathbf{h}\|^2) \geq 0
+    \]
+    Dividing both sides by $\|\mathbf{h}\|^2$ (assuming $\mathbf{h} \neq 0$) and taking the limit as $\mathbf{h} \to 0$, the higher-order term $o(\|\mathbf{h}\|^2)$ becomes negligible:
+    \[
+    \frac{1}{2} \mathbf{h}^\top \nabla^2 f(\mathbf{x}^*) \mathbf{h} \geq 0
+    \]
+    This implies that:
+    \[
+    \mathbf{h}^\top \nabla^2 f(\mathbf{x}^*) \mathbf{h} \geq 0 \quad \text{for all} \quad \mathbf{h} \in \mathbb{R}^n
+    \]
+    By definition, this means that the Hessian matrix $\nabla^2 f(\mathbf{x}^*)$ is positive semidefinite, denoted as:
+    \[
+    \nabla^2 f(\mathbf{x}^*) \succeq 0
+    \]
+\end{enumerate}
+
+\subsection{Definition (Saddle Point)}
+Let $f: U \to \mathbb{R}$ be a continuously differentiable function defined on an open set $U \subseteq \mathbb{R}^n$. A stationary point $\mathbf{x}^* \in U$ is called a \textcolor{blue}{saddle point} of $f$ over $U$ if it is neither a local minimum point nor a local maximum point of $f$ over $U$.
+
+\subsection{Theorem (Saddle Point Condition)}
+Let $f : U \to \mathbb{R}$ be a function defined on an open set $U \subseteq \mathbb{R}^n$. Suppose that $f$ is twice continuously differentiable over $U$ and that $\mathbf{x}^*$ is a stationary point. If $\nabla^2 f(\mathbf{x}^*)$ is an indefinite matrix, then $\mathbf{x}^*$ is a saddle point of $f$ over $U$.
+
+\subsection{Theorem (Weierstrass Theorem)}
+Let $f$ be a continuous function defined over a nonempty compact set $C \subseteq \mathbb{R}^n$. Then there exists a global minimum point of $f$ over $C$ and a global maximum point of $f$ over $C$.
+
+\subsection{Definition (Coercive)}
+Let $f: \mathbb{R}^n \to \mathbb{R}$ be a continuous function over $\mathbb{R}^n$. $f$ is called \textcolor{blue}{coercive} if
+\[
+\lim_{\|\mathbf{x}\| \to \infty} f(\mathbf{x}) = \infty.
+\]
+
+\subsection{Theorem (Coercivity of Quadratic Functions)}
+Suppose that 
+\[
+f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} + 2\mathbf{b}^\top \mathbf{x} + c,
+\]
+where $A \in \mathbb{R}^{n \times n}$ is symmetric, $\mathbf{b} \in \mathbb{R}^n$, and $c \in \mathbb{R}$. Then $f$ is coercive if and only if $A \succ 0$.
+
+\subsection{Proof}
+
+\textbf{Sufficiency:} Assume $A \succ 0$, then using eigenvalue properties, we have
+\[
+\lambda_{\min}(A) \leq \frac{\mathbf{x}^\top A \mathbf{x}}{\|\mathbf{x}\|^2} \leq \lambda_{\max}(A),
+\]
+which implies
+\[
+\mathbf{x}^\top A \mathbf{x} \geq \alpha \|\mathbf{x}\|^2,
+\]
+where $\alpha = \lambda_{\min}(A) > 0$. Therefore,
+\[
+f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} + 2\mathbf{b}^\top \mathbf{x} + c \geq \alpha \|\mathbf{x}\|^2 - 2 \|\mathbf{b}\| \|\mathbf{x}\| + c.
+\]
+Using the Cauchy-Schwarz inequality and taking the limit as $\|\mathbf{x}\| \to \infty$, it follows that $f(\mathbf{x}) \to \infty$, showing that $f$ is coercive.    
+
+\textbf{Necessity:} Assume $f$ is coercive. We will prove that $A$ is positive definite. Suppose for contradiction that $A$ is not positive definite, then there exists an eigenvalue $\lambda \leq 0$ and an associated eigenvector $\mathbf{v} \neq 0 \in \mathbb{R}^n$ such that $A \mathbf{v} = \lambda \mathbf{v}$. Consider the function
+\[
+f(a\mathbf{v}) = a^2 \lambda \|\mathbf{v}\|^2 + 2 a (\mathbf{b}^\top \mathbf{v}) + c.
+\]
+If $\mathbf{b}^\top \mathbf{v} = 0$, then $f(a\mathbf{v}) \to c$, and if $\mathbf{b}^\top \mathbf{v} \neq 0$, $f(a\mathbf{v}) \to -\infty$ or $\infty$, contradicting the assumption that $f$ is coercive. Thus, $A$ must be positive definite.
+
+If $f$ is not a quadratic function but is strongly convex, then it is also coercive.
+
+\subsection{Theorem (Attainment of Global Optima Points for Coercive Functions)}
+Let $f: \mathbb{R}^n \to \mathbb{R}$ be a continuous and coercive function and let $S \subseteq \mathbb{R}^n$ be a nonempty closed set. Then $f$ attains a global minimum point on $S$.
+
+\subsection{Theorem (Global Optimality Condition)}
+Let $f$ be a twice continuously differentiable function defined over $\mathbb{R}^n$. Suppose that $\nabla^2 f(\mathbf{x}) \succeq 0$ for any $\mathbf{x} \in \mathbb{R}^n$. Let $\mathbf{x}^* \in \mathbb{R}^n$ be a stationary point of $f$. Then $\mathbf{x}^*$ is a global minimum point of $f$. Proof (using Taylor expansion)
+
+\subsection{Definition (Quadratic Function)}
+A \textbf{quadratic function} over $\mathbb{R}^n$ is a function of the form
+\[
+f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} + 2\mathbf{b}^\top \mathbf{x} + c,
+\]
+where $A \in \mathbb{R}^{n \times n}$ is symmetric, $\mathbf{b} \in \mathbb{R}^n$, and $c \in \mathbb{R}$.
+
+\[
+\nabla f(\mathbf{x}) = 2A\mathbf{x} + 2\mathbf{b}, \quad \nabla^2 f(\mathbf{x}) = 2A.
+\]
+
+\subsection{Lemma}
+Let $f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} + 2\mathbf{b}^\top \mathbf{x} + c \quad (A \in \mathbb{R}^{n \times n} \text{ sym.}, \, \mathbf{b} \in \mathbb{R}^n, \, c \in \mathbb{R})$.
+\begin{enumerate}
+    \item $\mathbf{x}$ is a stationary point of $f$ iff $A\mathbf{x} = -\mathbf{b}$.
+    \item If $A \succeq 0$, then $\mathbf{x}$ is a global minimum point of $f$ iff $A\mathbf{x} = -\mathbf{b}$.
+    \item If $A \succ 0$, then $\mathbf{x} = -A^{-1}\mathbf{b}$ is a strict global minimum point of $f$.
+\end{enumerate}
+
+\subsection{Lemma (coerciveness of quadratic functions)}
+Let $f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} + 2\mathbf{b}^\top \mathbf{x} + c$ where $A \in \mathbb{R}^{n \times n}$ is symmetric, $\mathbf{b} \in \mathbb{R}^n$ and $c \in \mathbb{R}$. Then $f$ is coercive if and only if $A \succ 0$.
+
+\subsection{Theorem (characterization of the nonnegativity of quadratic functions)}
+$f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} + c$ where $A \in \mathbb{R}^{n \times n}$ is symmetric, $\mathbf{b} \in \mathbb{R}^n$ and $c \in \mathbb{R}$. Then the following two claims are equivalent:
+\begin{itemize}
+    \item[(i)] $f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} + c \geq 0$ for all $\mathbf{x} \in \mathbb{R}^n$.
+    \item[(ii)] 
+    \[
+    \begin{pmatrix}
+    A & \mathbf{b} \\
+    \mathbf{b}^\top & c
+    \end{pmatrix}
+    \succeq 0.
+    \]
+\end{itemize}
+
+\clearpage

@@ -1,0 +1,459 @@
+\section{Optimality Conditions for Linearly Constrained Problems}
+
+\subsection{Theorem (Separation of a point from a closed and convex set)}
+Let $C \subset \mathbb{R}^n$ be a nonempty closed and convex set, and let $\mathbf{y} \notin C$. Then there exists $\mathbf{p} \in \mathbb{R}^n \setminus \{0\}$ and $\alpha \in \mathbb{R}$ such that
+\[
+\mathbf{p}^\top \mathbf{y} > \alpha \quad \text{and} \quad \mathbf{p}^\top \mathbf{x} \leq \alpha \quad \text{for all } \mathbf{x} \in C.
+\]
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig-separation-supporting.png}
+    \caption{(a) Separating a point from a convex set: the proof below takes $\mathbf{p}=\mathbf{y}-P_C(\mathbf{y})$, so the normal of the separating hyperplane is exactly the dotted projection direction. (b) Two disjoint convex sets can likewise be separated. (c) A supporting hyperplane touches $C$ at a boundary point $\mathbf{x}_0$ and keeps all of $C$ on one side.}
+    \label{fig:separation-supporting}
+\end{figure}
+
+\subsubsection{Proof}
+By the second orthogonal projection theorem, the vector $\bar{\mathbf{x}} = P_C(\mathbf{y}) \in C$ satisfies
+\[
+(\mathbf{y} - \bar{\mathbf{x}})^\top (\mathbf{x} - \bar{\mathbf{x}}) \leq 0 \quad \text{for all } \mathbf{x} \in C
+\]
+
+which is the same as
+\[
+(\mathbf{y} - \bar{\mathbf{x}})^\top \mathbf{x} \leq (\mathbf{y} - \bar{\mathbf{x}})^\top \bar{\mathbf{x}} \quad \text{for all } \mathbf{x} \in C.
+\]
+
+Denote $\mathbf{p} = \mathbf{y} - \bar{\mathbf{x}} \neq 0$ and $\alpha = (\mathbf{y} - \bar{\mathbf{x}})^\top \bar{\mathbf{x}}$. Then
+\[
+\mathbf{p}^\top \mathbf{x} \leq \alpha \quad \text{for all } \mathbf{x} \in C.
+\]
+
+On the other hand,
+\[
+\mathbf{p}^\top \mathbf{y} = (\mathbf{y} - \bar{\mathbf{x}})^\top \mathbf{y} = (\mathbf{y} - \bar{\mathbf{x}})^\top (\mathbf{y} - \bar{\mathbf{x}}) + (\mathbf{y} - \bar{\mathbf{x}})^\top \bar{\mathbf{x}} = \|\mathbf{y} - \bar{\mathbf{x}}\|^2 + \alpha > \alpha.
+\]
+
+\subsection{Lemma (Farkas Lemma)}
+Let $\mathbf{c} \in \mathbb{R}^n$ and $\mathbf{A} \in \mathbb{R}^{m \times n}$. Then \textcolor{blue}{exactly} one of the following systems has a solution:
+
+\begin{itemize}
+    \item[(i)] $\mathbf{A} \mathbf{x} \leq 0, \quad \mathbf{c}^\top \mathbf{x} > 0$
+    \item[(ii)] $\mathbf{A}^\top \mathbf{y} = \mathbf{c}, \quad \mathbf{y} \geq 0$
+\end{itemize}
+
+Or
+\\
+
+Let $\mathbf{c} \in \mathbb{R}^n$ and $\mathbf{A} \in \mathbb{R}^{m \times n}$. Then the following claims are equivalent:
+\begin{enumerate}
+    \item [(i)] The implication $\mathbf{A} \mathbf{x} \leq 0 \Rightarrow \mathbf{c}^\top \mathbf{x} \leq 0$ holds true.
+    \item [(ii)] There exists $\mathbf{y} \in \mathbb{R}_+^m$ such that $\mathbf{A}^\top \mathbf{y} = \mathbf{c}$.
+\end{enumerate}
+
+\subsection{Theorem (Gordans Alternative Theorem)}
+Let $\mathbf{A} \in \mathbb{R}^{m \times n}$. Then exactly one of the following systems has a solution:
+
+\begin{itemize}
+    \item[(i)] $\mathbf{A} \mathbf{x} < 0$
+    \item[(ii)] $\mathbf{p} \neq 0, \quad \mathbf{A}^\top \mathbf{p} = 0, \quad \mathbf{p} \geq 0$
+\end{itemize}
+
+\subsection{Theorem (KKT conditions for linearly constrained problems - necessary optimality conditions)}
+Consider the minimization problem
+\[
+\begin{array}{rl}
+(P) & \min f(\mathbf{x}) \\
+    & \text{s.t. } \mathbf{a}_i^\top \mathbf{x} \leq b_i, \quad i = 1, 2, \dots, m
+\end{array}
+\]
+
+where $f$ is continuously differentiable over $\mathbb{R}^n$, $\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m \in \mathbb{R}^n$, $b_1, b_2, \dots, b_m \in \mathbb{R}$ and let $\mathbf{x}^*$ be a local minimum point of $(P)$. Then there exist $\lambda_1, \lambda_2, \dots, \lambda_m \geq 0$ such that
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \mathbf{a}_i = 0 \tag{2}
+\]
+
+and
+\[
+\lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i) = 0, \quad i = 1, 2, \dots, m \tag{3}
+\]
+
+\subsubsection{Proof}
+
+\textbf{Step 1: Establish Directional Derivative Inequalities}
+
+Since $\mathbf{x}^*$ is a local minimum, for any feasible direction that satisfies the constraints, we have:
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{x} - \mathbf{x}^*) \geq 0 \quad \text{for all } \mathbf{x} \text{ satisfying } \mathbf{a}_i^\top \mathbf{x} \leq b_i.
+\]
+
+This shows that in the feasible region, the directional derivative of the objective function at $\mathbf{x}^*$ is non-negative.
+
+\textbf{Step 2: Define the Set of Active Constraints}
+
+Define the set of active constraints at $\mathbf{x}^*$ as:
+\[
+I(\mathbf{x}^*) = \{ i \mid \mathbf{a}_i^\top \mathbf{x}^* = b_i \}.
+\]
+
+These are the constraints that are equalities at $\mathbf{x}^*$.
+
+\textbf{Step 3: Variable Transformation}
+
+Make the change of variables:
+\[
+\mathbf{y} = \mathbf{x} - \mathbf{x}^*.
+\]
+
+Thus, $\mathbf{y}$ represents a direction starting from $\mathbf{x}^*$.
+
+\textbf{Step 4: Rewrite the Inequalities}
+
+Since $\mathbf{x} = \mathbf{x}^* + \mathbf{y}$, substitute into the constraints:
+\begin{itemize}
+    \item For $i \in I(\mathbf{x}^*)$: \\
+    $\mathbf{a}_i^\top (\mathbf{x}^* + \mathbf{y}) \leq b_i \Rightarrow \mathbf{a}_i^\top \mathbf{x}^* + \mathbf{a}_i^\top \mathbf{y} \leq b_i \Rightarrow b_i + \mathbf{a}_i^\top \mathbf{y} \leq b_i \Rightarrow \mathbf{a}_i^\top \mathbf{y} \leq 0$.
+    \item For $i \notin I(\mathbf{x}^*)$: \\
+    $\mathbf{a}_i^\top (\mathbf{x}^* + \mathbf{y}) \leq b_i \Rightarrow \mathbf{a}_i^\top \mathbf{x}^* + \mathbf{a}_i^\top \mathbf{y} \leq b_i \Rightarrow \mathbf{a}_i^\top \mathbf{y} \leq b_i - \mathbf{a}_i^\top \mathbf{x}^*$.
+\end{itemize}
+
+Since $\mathbf{a}_i^\top \mathbf{x}^* < b_i$ for $i \notin I(\mathbf{x}^*)$, it follows that $b_i - \mathbf{a}_i^\top \mathbf{x}^* > 0$.
+
+\textbf{Step 5: Simplify the Conditions}
+
+Thus, the inequalities can be simplified as:
+\[
+\text{For all } \mathbf{y} \text{ satisfying } \mathbf{a}_i^\top \mathbf{y} \leq 0 \quad (i \in I(\mathbf{x}^*)), \quad \nabla f(\mathbf{x}^*)^\top \mathbf{y} \geq 0.
+\]
+
+\textbf{Step 6: Remove the Influence of Inactive Constraints}
+
+For simplicity, we will consider only those directions $\mathbf{y}$ that satisfy $\mathbf{a}_i^\top \mathbf{y} \leq 0$ for $i \in I(\mathbf{x}^*)$ and ignore those with $i \notin I(\mathbf{x}^*)$.
+
+\textbf{Proof of Validity:}
+
+For $i \notin I(\mathbf{x}^*)$, $b_i - \mathbf{a}_i^\top \mathbf{x}^* > 0$. Therefore, we can find a small enough $\alpha > 0$ such that $\mathbf{a}_i^\top (\alpha \mathbf{y}) \leq b_i - \mathbf{a}_i^\top \mathbf{x}^*$.
+
+Thus, as long as $\alpha$ is sufficiently small, $\alpha \mathbf{y}$ will not violate the constraint. 
+
+Therefore, we can focus on directions $\mathbf{y}$ that satisfy $\mathbf{a}_i^\top \mathbf{y} \leq 0$ for $i \in I(\mathbf{x}^*)$.
+
+\textbf{Step 7: Establish an Inequality for $\mathbf{y}$}
+
+Now, we have:
+\[
+\text{If } \mathbf{a}_i^\top \mathbf{y} \leq 0 \text{ for all } i \in I(\mathbf{x}^*), \text{ then } \nabla f(\mathbf{x}^*)^\top \mathbf{y} \geq 0.
+\]
+
+This means that for directions $\mathbf{y}$ satisfying $\mathbf{a}_i^\top \mathbf{y} \leq 0$ (for $i \in I(\mathbf{x}^*)$), the gradient $\nabla f(\mathbf{x}^*)^\top \mathbf{y}$ is non-negative.
+
+\textbf{Step 8: Apply Farkas' Lemma}
+
+\textbf{Farkas' Lemma:} For given $\mathbf{c} \in \mathbb{R}^n$ and matrix $\mathbf{A} \in \mathbb{R}^{m \times n}$, exactly one of the following two systems has a solution:
+\begin{enumerate}
+    \item There exists $\mathbf{y} \in \mathbb{R}^n$ such that $\mathbf{A} \mathbf{y} \leq 0$ and $\mathbf{c}^\top \mathbf{y} < 0$.
+    \item There exists $\lambda \geq 0$ such that $\mathbf{A}^\top \lambda = \mathbf{c}$.
+\end{enumerate}
+
+In our case, let:
+\begin{itemize}
+    \item $\mathbf{A}$ be a matrix with rows $\mathbf{a}_i^\top$ (for $i \in I(\mathbf{x}^*)$).
+    \item $\mathbf{c} = -\nabla f(\mathbf{x}^*)$.
+\end{itemize}
+
+From the above, we have:
+\begin{itemize}
+    \item For all $\mathbf{y}$ satisfying $\mathbf{a}_i^\top \mathbf{y} \leq 0$, $\nabla f(\mathbf{x}^*)^\top \mathbf{y} \geq 0$.
+\end{itemize}
+
+\textbf{Applying Farkas' Lemma:}
+
+Since there does not exist a $\mathbf{y}$ such that $\mathbf{A} \mathbf{y} \leq 0$ and $\nabla f(\mathbf{x}^*)^\top \mathbf{y} < 0$, by Farkas' Lemma, there must exist $\lambda \geq 0$ (for $i \in I(\mathbf{x}^*)$) such that:
+\[
+\mathbf{A}^\top \lambda = -\nabla f(\mathbf{x}^*).
+\]
+
+This implies:
+\[
+-\nabla f(\mathbf{x}^*) = \sum_{i \in I(\mathbf{x}^*)} \lambda_i \mathbf{a}_i.
+\]
+
+\textbf{Step 9: Define the Lagrange Multipliers}
+
+Extend $\lambda$ for all $i = 1, 2, \dots, m$ as follows:
+\begin{itemize}
+    \item For $i \in I(\mathbf{x}^*)$, $\lambda_i \geq 0$ as derived.
+    \item For $i \notin I(\mathbf{x}^*)$, set $\lambda_i = 0$.
+\end{itemize}
+
+Then, in total, we have:
+\[
+-\nabla f(\mathbf{x}^*) = \sum_{i=1}^m \lambda_i \mathbf{a}_i,
+\]
+
+or equivalently:
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \mathbf{a}_i = 0.
+\]
+
+\textbf{Step 10: Verify Complementary Slackness}
+
+For $i \notin I(\mathbf{x}^*)$:
+\[
+\lambda_i = 0 \quad \text{and} \quad \mathbf{a}_i^\top \mathbf{x}^* < b_i.
+\]
+
+Thus:
+\[
+\lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i) = 0.
+\]
+
+For $i \in I(\mathbf{x}^*)$:
+\[
+\mathbf{a}_i^\top \mathbf{x}^* = b_i.
+\]
+
+Therefore:
+\[
+\lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i) = \lambda_i \times 0 = 0.
+\]
+
+\textbf{Step 11: Conclusion}
+
+In summary, we have proven the existence of $\lambda_i \geq 0$ (for $i = 1, 2, \dots, m$) such that:
+\begin{itemize}
+    \item Stationarity condition:
+    \[
+    \nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \mathbf{a}_i = 0
+    \]
+    \item Complementary slackness condition:
+    \[
+    \lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i) = 0, \quad i = 1, 2, \dots, m
+    \]
+\end{itemize}
+
+This is the specific form of the KKT conditions in this problem.
+
+
+\subsection{Theorem (KKT conditions for convex linearly constrained problems - necessary and sufficient optimality conditions)}
+Consider the minimization problem
+\[
+\begin{array}{rl}
+(P) & \min f(\mathbf{x}) \\
+    & \text{s.t. } \mathbf{a}_i^\top \mathbf{x} \leq b_i, \quad i = 1, 2, \dots, m
+\end{array}
+\]
+
+where $f$ is a \textcolor{blue}{convex} continuously differentiable function over $\mathbb{R}^n$, $\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m \in \mathbb{R}^n$, $b_1, b_2, \dots, b_m \in \mathbb{R}$ and let $\mathbf{x}^*$ be a feasible solution of $(P)$. Then $\mathbf{x}^*$ is an optimal solution \textcolor{blue}{if and only if} there exist $\lambda_1, \lambda_2, \dots, \lambda_m \geq 0$ such that
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \mathbf{a}_i = 0 \tag{4}
+\]
+
+and
+\[
+\lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i) = 0, \quad i = 1, 2, \dots, m \tag{5}
+\]
+
+\subsubsection{Proof}
+Necessity was proven.
+
+\textbf{Step 1: Define the Auxiliary Function $h(\mathbf{x})$}
+
+We define a new function $h : \mathbb{R}^n \rightarrow \mathbb{R}$ as:
+\[
+h(\mathbf{x}) = f(\mathbf{x}) + \sum_{i=1}^m \lambda_i (\mathbf{a}_i^\top \mathbf{x} - b_i)
+\]
+
+\textbf{Explanation:}
+\begin{itemize}
+    \item This is similar to the structure of a Lagrangian function, but here, we add the constraint terms directly to the objective function rather than forming a Lagrangian (typically written as $L(\mathbf{x}, \lambda) = f(\mathbf{x}) - \sum_{i=1}^m \lambda_i (\mathbf{a}_i^\top \mathbf{x} - b_i)$).
+    \item Since $\lambda_i \geq 0$, we can directly add the constraint terms to the objective function $f$ for subsequent analysis.
+\end{itemize}
+
+\textbf{Step 2: Compute the Gradient of $h$ at $\mathbf{x}^*$}
+
+We calculate the gradient of $h$ at $\mathbf{x}^*$:
+\[
+\nabla h(\mathbf{x}^*) = \nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \mathbf{a}_i
+\]
+
+Using the stationarity condition (4):
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \mathbf{a}_i = 0,
+\]
+
+we have:
+\[
+\nabla h(\mathbf{x}^*) = 0
+\]
+
+\textbf{Conclusion:}
+\begin{itemize}
+    \item $\mathbf{x}^*$ is a stationary point of $h$ (gradient is zero).
+    \item Since $f$ is convex and the constraints are linear (linear functions are also convex), $h$ is a convex function.
+\end{itemize}
+
+\textbf{Step 3: $\mathbf{x}^*$ is a Global Minimum of $h$}
+
+\textbf{Reasoning:}
+\begin{itemize}
+    \item For convex functions, any stationary point is a global minimum.
+    \item Since $h$ is convex and $\nabla h(\mathbf{x}^*) = 0$, we have:
+    \[
+    h(\mathbf{x}^*) \leq h(\mathbf{x}), \quad \forall \mathbf{x} \in \mathbb{R}^n
+    \]
+\end{itemize}
+
+\textbf{Step 4: Compare $h(\mathbf{x}^*)$ and $h(\mathbf{x})$}
+
+For any $\mathbf{x} \in \mathbb{R}^n$, we have:
+\[
+h(\mathbf{x}) = f(\mathbf{x}) + \sum_{i=1}^m \lambda_i (\mathbf{a}_i^\top \mathbf{x} - b_i)
+\]
+\[
+h(\mathbf{x}^*) = f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i)
+\]
+
+\textbf{Step 5: Using the Complementary Slackness Condition}
+
+From the complementary slackness condition (5):
+\[
+\lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i) = 0
+\]
+
+Therefore, each constraint term in $h(\mathbf{x}^*)$ vanishes, so:
+\[
+h(\mathbf{x}^*) = f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i) = f(\mathbf{x}^*) + 0 = f(\mathbf{x}^*)
+\]
+
+\textbf{Step 6: Since $\mathbf{x}$ is Feasible}
+
+Because $\mathbf{x}$ satisfies the constraint conditions, we have $\mathbf{a}_i^\top \mathbf{x} - b_i \leq 0$, and since $\lambda_i \geq 0$, it follows that:
+\[
+\lambda_i (\mathbf{a}_i^\top \mathbf{x} - b_i) \leq 0
+\]
+
+Thus, for any feasible $\mathbf{x}$:
+\[
+f(\mathbf{x}) + \sum_{i=1}^m \lambda_i (\mathbf{a}_i^\top \mathbf{x} - b_i) \leq f(\mathbf{x})
+\]
+
+\textbf{Step 7: Combine the Above Results}
+
+From Steps 4 through 6, we have:
+\[
+h(\mathbf{x}^*) = f(\mathbf{x}^*) \leq h(\mathbf{x}) = f(\mathbf{x}) + \sum_{i=1}^m \lambda_i (\mathbf{a}_i^\top \mathbf{x} - b_i) \leq f(\mathbf{x})
+\]
+
+Therefore:
+\[
+f(\mathbf{x}^*) \leq f(\mathbf{x}), \quad \forall \mathbf{x} \text{ satisfying } \mathbf{a}_i^\top \mathbf{x} \leq b_i
+\]
+
+\subsection{Theorem (KKT conditions for linearly constrained problems)}
+Consider the minimization problem
+\[
+\begin{array}{rl}
+(Q) & \min f(\mathbf{x}) \\
+    & \text{s.t. } \mathbf{a}_i^\top \mathbf{x} \leq b_i, \quad i = 1, 2, \dots, m \\
+    & \quad \ \ \mathbf{c}_j^\top \mathbf{x} = d_j, \quad j = 1, 2, \dots, p
+\end{array}
+\]
+
+where $f$ is continuously differentiable, $\mathbf{a}_i, \mathbf{c}_j \in \mathbb{R}^n$, $b_i, d_j \in \mathbb{R}$.
+
+\begin{itemize}
+    \item[(i)] (Necessity of the KKT conditions) If $\mathbf{x}^*$ is a local minimum of $(Q)$, then there exist $\lambda_1, \lambda_2, \dots, \lambda_m \geq 0$ and $\mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$ such that
+
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \mathbf{a}_i + \sum_{j=1}^p \mu_j \mathbf{c}_j = 0 \tag{6}
+\]
+
+and
+\[
+\lambda_i (\mathbf{a}_i^\top \mathbf{x}^* - b_i) = 0, \quad i = 1, 2, \dots, m \tag{7}
+\]
+
+    \item[(ii)] (Sufficiency in the convex case) If $f$ is \textcolor{blue}{convex} over $\mathbb{R}^n$ and $\mathbf{x}^*$ is a feasible solution of $(Q)$ for which there exist $\lambda_1, \dots, \lambda_m \geq 0$ and $\mu_1, \dots, \mu_p \in \mathbb{R}$ such that (6) and (7) are satisfied, then $\mathbf{x}^*$ is an optimal solution of $(Q)$.
+\end{itemize}
+
+\subsection{Lemma}
+Let $C$ be the affine space
+\[
+C = \{ \mathbf{x} \in \mathbb{R}^n : \mathbf{A} \mathbf{x} = \mathbf{b} \}
+\]
+
+where $\mathbf{A} \in \mathbb{R}^{m \times n}$ and $\mathbf{b} \in \mathbb{R}^m$. Assume the rows of $\mathbf{A}$ are linearly independent. Then
+\[
+P_C(\mathbf{y}) = \mathbf{y} - \mathbf{A}^\top (\mathbf{A} \mathbf{A}^\top)^{-1} (\mathbf{A} \mathbf{y} - \mathbf{b})
+\]
+
+Consider the hyperplane
+\[
+H = \{ \mathbf{x} \in \mathbb{R}^n : \mathbf{a}^\top \mathbf{x} = b \} \quad (0 \neq \mathbf{a} \in \mathbb{R}^n, \ b \in \mathbb{R})
+\]
+
+Then by the previous slide:
+\[
+P_H(\mathbf{y}) = \mathbf{y} - \mathbf{a}(\mathbf{a}^\top \mathbf{a})^{-1} (\mathbf{a}^\top \mathbf{y} - b) = \mathbf{y} - \frac{\mathbf{a}^\top \mathbf{y} - b}{\|\mathbf{a}\|^2} \mathbf{a}
+\]
+
+\subsection{Lemma (Distance of a point from a hyperplane)}
+Let $H = \{ \mathbf{x} \in \mathbb{R}^n : \mathbf{a}^\top \mathbf{x} = b \}$, where $0 \neq \mathbf{a} \in \mathbb{R}^n$ and $b \in \mathbb{R}$. Then
+\[
+d(\mathbf{y}, H) = \frac{|\mathbf{a}^\top \mathbf{y} - b|}{\|\mathbf{a}\|}
+\]
+
+
+\subsection{Orthogonal Regression}
+Let $\mathbf{a}_1, \dots, \mathbf{a}_m \in \mathbb{R}^n$.
+
+For a given $0 \neq \mathbf{x} \in \mathbb{R}^n$ and $y \in \mathbb{R}$, we define the hyperplane:
+\[
+H_{\mathbf{x}, y} := \{ \mathbf{a} \in \mathbb{R}^n : \mathbf{x}^\top \mathbf{a} = y \}
+\]
+
+In the \textcolor{blue}{orthogonal regression} problem, we seek to find a nonzero vector $\mathbf{x} \in \mathbb{R}^n$ and $y \in \mathbb{R}$ such that the sum of squared Euclidean distances between the points $\mathbf{a}_1, \dots, \mathbf{a}_m$ to $H_{\mathbf{x}, y}$ is minimal:
+\[
+\min_{\mathbf{x}, y} \left\{ \sum_{i=1}^m d(\mathbf{a}_i, H_{\mathbf{x}, y})^2 : 0 \neq \mathbf{x} \in \mathbb{R}^n, y \in \mathbb{R} \right\}
+\]
+
+where
+\[
+d(\mathbf{a}_i, H_{\mathbf{x}, y})^2 = \frac{(\mathbf{a}_i^\top \mathbf{x} - y)^2}{\|\mathbf{x}\|^2}, \quad i = 1, \dots, m.
+\]
+
+The Orthogonal Regression problem is the same as
+\[
+\min_{\mathbf{x}, y} \left\{ \sum_{i=1}^m \frac{(\mathbf{a}_i^\top \mathbf{x} - y)^2}{\|\mathbf{x}\|^2} : 0 \neq \mathbf{x} \in \mathbb{R}^n, y \in \mathbb{R} \right\}
+\]
+
+Fixing $\mathbf{x}$ and minimizing first with respect to $y$, we obtain that the optimal $y$ is given by $y = \frac{1}{m} \sum_{i=1}^m \mathbf{a}_i^\top \mathbf{x} = \frac{1}{m} \mathbf{e}^\top \mathbf{A} \mathbf{x}$, where $\mathbf{A} = [\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m]^\top$.
+
+Using the above expression for $y$, we obtain that
+\[
+\sum_{i=1}^m (\mathbf{a}_i^\top \mathbf{x} - y)^2 = \sum_{i=1}^m \left( \mathbf{a}_i^\top \mathbf{x} - \frac{1}{m} \mathbf{e}^\top \mathbf{A} \mathbf{x} \right)^2
+\]
+\[
+= \sum_{i=1}^m (\mathbf{a}_i^\top \mathbf{x})^2 - \frac{2}{m} \sum_{i=1}^m (\mathbf{e}^\top \mathbf{A} \mathbf{x})(\mathbf{a}_i^\top \mathbf{x}) + \frac{1}{m} (\mathbf{e}^\top \mathbf{A} \mathbf{x})^2
+\]
+\[
+= \mathbf{x}^\top \mathbf{A}^\top \left( \mathbf{I}_m - \frac{1}{m} \mathbf{e} \mathbf{e}^\top \right) \mathbf{A} \mathbf{x}
+\]
+
+Therefore, a reformulation of the problem is
+\[
+\min_{\mathbf{x}} \left\{ \frac{\mathbf{x}^\top \left[ \mathbf{A}^\top \left( \mathbf{I}_m - \frac{1}{m} \mathbf{e} \mathbf{e}^\top \right) \mathbf{A} \right] \mathbf{x}}{\|\mathbf{x}\|^2} : \mathbf{x} \neq 0 \right\}
+\]
+
+\subsubsection{Proposition}
+An optimal solution of the orthogonal regression problem is $(\mathbf{x}, y)$, where $\mathbf{x}$ is an eigenvector of $\mathbf{A}^\top \left( \mathbf{I}_m - \frac{1}{m} \mathbf{e} \mathbf{e}^\top \right) \mathbf{A}$ associated with the minimum eigenvalue and 
+\[
+y = \frac{1}{m} \sum_{i=1}^m \mathbf{a}_i^\top \mathbf{x}.
+\]
+
+The optimal function value of the problem is 
+\[
+\lambda_{\min} \left[ \mathbf{A}^\top \left( \mathbf{I}_m - \frac{1}{m} \mathbf{e} \mathbf{e}^\top \right) \mathbf{A} \right].
+\]
+

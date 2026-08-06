@@ -1,0 +1,276 @@
+\section{Optimization over a Convex Set}
+\[
+\begin{aligned}
+    (P) \quad & \min \quad f(\mathbf{x}) \\
+              & \text{s.t.} \quad \mathbf{x} \in C
+\end{aligned}
+\]
+\begin{itemize}
+    \item $C$: closed convex subset of $\mathbb{R}^n$.
+    \item $f$: continuously differentiable over $C$. Not necessarily convex.
+\end{itemize}
+
+\subsection{Theorem (Stationarity or Optimal Condition)}
+Let $f$ be a continuously differentiable function over a closed and convex set $C$. Then $\mathbf{x}^*$ is called a \textbf{stationary point} or \textbf{optimal point} of (P) if
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{x} - \mathbf{x}^*) \geq 0 \quad \text{for all} \quad \mathbf{x} \in C
+\]
+
+Note that it's different from unconstrained optimization since constraints should be met. \textbf{The inequality ensures that the directional derivative is non-negative in all possible directions.}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.62\linewidth]{figures/fig-optimality-convex-set.png}
+    \caption{Stationarity over a convex set. Here the unconstrained minimizer of $f$ lies outside $C$, so $\mathbf{x}^*$ sits on the boundary and $\nabla f(\mathbf{x}^*)\neq 0$. The condition $\nabla f(\mathbf{x}^*)^\top(\mathbf{x}-\mathbf{x}^*)\geq 0$ says that $\nabla f(\mathbf{x}^*)$ makes an angle of at most $90^\circ$ with \emph{every} feasible direction $\mathbf{x}-\mathbf{x}^*$, i.e.\ no feasible direction is a descent direction. When $C=\mathbb{R}^n$ every direction is feasible and the condition degenerates to $\nabla f(\mathbf{x}^*)=0$.}
+    \label{fig:optimality-convex-set}
+\end{figure}
+
+\subsection{Lemma}
+Let $f$ be a continuously differentiable function over a nonempty closed convex set $C$, and let $\mathbf{x}^*$ be a \textbf{local minimum} of (P). Then $\mathbf{x}^*$ is a \textbf{stationary point} of (P).
+
+\subsection{Explicit Stationarity Condition}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{feasible set} & \textbf{explicit stationarity condition} \\ \hline
+$\mathbb{R}^n$ & $\nabla f(\mathbf{x}^*) = 0$ \\ \hline
+$\mathbb{R}^n_+$ & 
+$\frac{\partial f}{\partial x_i}(\mathbf{x}^*) \begin{cases}
+= 0 & \text{if } x_i^* > 0 \\
+\geq 0 & \text{if } x_i^* = 0
+\end{cases}$ \\ \hline
+$\left\{ \mathbf{x} \in \mathbb{R}^n : \mathbf{e}^\top \mathbf{x} = 1 \right\}$ &
+$\frac{\partial f}{\partial x_1}(\mathbf{x}^*) = \dots = \frac{\partial f}{\partial x_n}(\mathbf{x}^*)$ \\ \hline
+$B[0,1]$ & 
+$\nabla f(\mathbf{x}^*) = 0 \quad \text{or} \quad \|\mathbf{x}^*\| = 1$ \\
+& $\text{and } \exists \lambda \leq 0 : \nabla f(\mathbf{x}^*) = \lambda \mathbf{x}^*$ \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Theorem (The Second Projection Theorem)}
+Let $C$ be a nonempty closed convex set and let $\mathbf{x} \in \mathbb{R}^n$. Then $\mathbf{z} = P_C(\mathbf{x})$ if and only if
+\[
+(\mathbf{x} - \mathbf{z})^\top (\mathbf{y} - \mathbf{z}) \leq 0 \quad \text{for any} \quad \mathbf{y} \in C. \tag{1}
+\]
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.62\linewidth]{figures/fig-projection-obtuse-angle.png}
+    \caption{The geometric content of (1): seen from the projection $\mathbf{z}=P_C(\mathbf{x})$, the direction towards $\mathbf{x}$ and the direction towards any $\mathbf{y}\in C$ make an obtuse angle. Equivalently, the hyperplane through $\mathbf{z}$ orthogonal to $\mathbf{x}-\mathbf{z}$ (dashed) supports $C$ --- if some $\mathbf{y}\in C$ were on the same side as $\mathbf{x}$, moving from $\mathbf{z}$ slightly towards $\mathbf{y}$ would get us closer to $\mathbf{x}$, contradicting optimality of $\mathbf{z}$.}
+    \label{fig:projection-obtuse-angle}
+\end{figure}
+
+\subsection{Theorem (Nonexpansivness)}
+Let $C$ be a nonempty closed and convex set.
+\begin{enumerate}
+    \item For any $\mathbf{v}, \mathbf{w} \in \mathbb{R}^n$:
+    \[
+    \left( P_C(\mathbf{v}) - P_C(\mathbf{w}) \right)^\top (\mathbf{v} - \mathbf{w}) 
+    \geq \left\| P_C(\mathbf{v}) - P_C(\mathbf{w}) \right\|^2. \tag{2}
+    \]
+    Projections at different points do not deviate too much from the relative positions of their original points
+    \item \textbf{(non-expansiveness)} For any $\mathbf{v}, \mathbf{w} \in \mathbb{R}^n$:
+    \[
+    \left\| P_C(\mathbf{v}) - P_C(\mathbf{w}) \right\| \leq \| \mathbf{v} - \mathbf{w} \|. \tag{3}
+    \]
+    The projection operation does not "magnify" the distance between two points
+\end{enumerate}
+
+\subsection{Theorem (Representation of Stationarity)}
+Let $f$ be a continuously differentiable function over the nonempty closed convex set $C$, and let $s > 0$. Then $\mathbf{x}^*$ is a stationary point of
+\[
+\begin{aligned}
+    (P) \quad & \min \quad f(\mathbf{x}) \\
+              & \text{s.t.} \quad \mathbf{x} \in C
+\end{aligned}
+\]
+if and only if
+\[
+\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right).
+\]
+
+\subsection{Proof}
+\subsubsection*{Direction 1: If $\mathbf{x}^*$ is a stationary point, then $\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right)$.}
+A point $\mathbf{x}^*$ is a stationary point if:
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{x} - \mathbf{x}^*) \geq 0, \quad \forall \mathbf{x} \in C. \tag{1}
+\]
+We want to show that:
+\[
+\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right).
+\]
+The \textbf{Projection Theorem} states that for any point $\mathbf{v} \in \mathbb{R}^n$, the projection $\mathbf{z} = P_C(\mathbf{v})$ onto a closed convex set $C$ satisfies:
+\[
+(\mathbf{v} - \mathbf{z})^\top (\mathbf{y} - \mathbf{z}) \leq 0, \quad \forall \mathbf{y} \in C. \tag{2}
+\]
+Assuming $\mathbf{x}^*$ is a stationary point, let:
+\[
+\mathbf{v} = \mathbf{x}^* - s \nabla f(\mathbf{x}^*), \quad \mathbf{z} = \mathbf{x}^*.
+\]
+We need to verify that $\mathbf{x}^*$ satisfies the projection condition. Substituting into (2), we get:
+\[
+\left( \mathbf{x}^* - s \nabla f(\mathbf{x}^*) - \mathbf{x}^* \right)^\top (\mathbf{y} - \mathbf{x}^*) \leq 0, \quad \forall \mathbf{y} \in C.
+\]
+The left-hand side simplifies to:
+\[
+\left( - s \nabla f(\mathbf{x}^*) \right)^\top (\mathbf{y} - \mathbf{x}^*).
+\]
+Thus, the inequality becomes:
+\[
+\left( - s \nabla f(\mathbf{x}^*) \right)^\top (\mathbf{y} - \mathbf{x}^*) \leq 0.
+\]
+Dividing both sides by $-s$ (note that $s > 0$), we obtain:
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{y} - \mathbf{x}^*) \geq 0, \quad \forall \mathbf{y} \in C.
+\]
+This is exactly the definition of a stationary point in (1). Therefore, $\mathbf{x}^*$ satisfies the projection condition, and we conclude that:
+\[
+\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right).
+\]
+\subsubsection*{Direction 2: If $\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right)$, then $\mathbf{x}^*$ is a stationary point.}
+Assume:
+\[
+\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right).
+\]
+Since $\mathbf{x}^*$ is the projection of $\mathbf{x}^* - s \nabla f(\mathbf{x}^*)$ onto $C$, the projection theorem implies:
+\[
+\left( \mathbf{x}^* - s \nabla f(\mathbf{x}^*) - \mathbf{x}^* \right)^\top (\mathbf{y} - \mathbf{x}^*) \leq 0, \quad \forall \mathbf{y} \in C.
+\]
+The left-hand side simplifies to:
+\[
+\left( - s \nabla f(\mathbf{x}^*) \right)^\top (\mathbf{y} - \mathbf{x}^*).
+\]
+Thus, the inequality becomes:
+\[
+\left( - s \nabla f(\mathbf{x}^*) \right)^\top (\mathbf{y} - \mathbf{x}^*) \leq 0.
+\]
+Dividing both sides by $-s$ (since $s > 0$), we get:
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{y} - \mathbf{x}^*) \geq 0, \quad \forall \mathbf{y} \in C.
+\]
+This is exactly the definition of a stationary point in (1). Therefore, $\mathbf{x}^*$ is a stationary point.
+
+\subsection{The Gradient Mapping}
+The \textcolor{blue}{gradient mapping} is defined as
+\[
+G_L(\mathbf{x}) = L \left[ \mathbf{x} - P_C\left(\mathbf{x} - \frac{1}{L} \nabla f(\mathbf{x})\right) \right]
+\]
+where $L > 0$.\\
+In the unconstrained case $G_L(\mathbf{x}) = \nabla f(\mathbf{x})$.\\
+$G_L(\mathbf{x}) = \mathbf{0}$ if and only if $\mathbf{x}$ is a stationary point of (P). This means that we can consider $\| G_L(\mathbf{x}) \|^2$ to be an \textcolor{blue}{optimality measure}.
+
+\subsection{Lemma (Sufficient decrease lemma for constrained problems)}
+Suppose that $f \in C_L^{1,1}(C)$ for some $L > 0$, where $C$ is a closed convex set. 
+Then for any $\mathbf{x} \in C$ and $t \in \left( 0, \frac{2}{L} \right)$ the following inequality holds:
+\[
+f(\mathbf{x}) - f\left( P_C\left( \mathbf{x} - t \nabla f(\mathbf{x}) \right) \right) 
+\geq t \left( 1 - \frac{Lt}{2} \right) \left\| \frac{1}{t} \left( \mathbf{x} - P_C\left( \mathbf{x} - t \nabla f(\mathbf{x}) \right) \right) \right\|^2.
+\]
+
+\subsubsection{Recall (Sufficient Decrease Lemma for unconstrained problems)}
+Suppose that $f \in C^{1,1}_L(D)$ for some $L > 0$. Then for any $\mathbf{x} \in \mathbb{R}^n$ and $t > 0$ 
+\[
+f(\mathbf{x}) - f(\mathbf{x} - t \nabla f(\mathbf{x})) \geq t \left( 1 - \frac{L t}{2} \right) \| \nabla f(\mathbf{x}) \|^2.
+\]
+
+\subsection{Convergence of the Gradient Projection Method}
+Let $\{ \mathbf{x}_k \}$ be the sequence generated by the gradient projection method for solving problem (P) with either a constant stepsize $\bar{t} \in \left( 0, \frac{2}{L} \right)$, where $L$ is a Lipschitz constant of $\nabla f$ or a backtracking stepsize strategy. Assume that $f$ is bounded below. Then
+\begin{enumerate}
+    \item The sequence $\{ f(\mathbf{x}_k) \}$ is nonincreasing.
+    \item $G_d(\mathbf{x}_k) \to 0 \text{ as } k \to \infty$, where
+    \[
+    d = 
+    \begin{cases}
+    \frac{1}{\bar{t}} & \text{constant stepsize,} \\
+    \frac{1}{s} & \text{backtracking.}
+    \end{cases}
+    \]
+\end{enumerate}
+
+\subsection{Theorem (Rate of convergence of the sequence of function values)}
+Consider the problem
+\[
+(P) \quad \min \quad f(\mathbf{x}) \quad \text{s.t.} \quad \mathbf{x} \in C,
+\]
+where $C$ is a nonempty closed and convex set, and $f \in C_L^{1,1}(C)$ is convex over $C$. Let $\{ \mathbf{x}_k \}_{k \geq 0}$ be generated by GPM for solving (P) with a constant stepsize $t_k = \bar{t} \in \left( 0, \frac{1}{L} \right]$. Assume the set of optimal solutions $X^*$ is nonempty, and let $f^*$ be the optimal value of (P). Then,
+\begin{enumerate}
+    \item For any $k \geq 0$ and $\mathbf{x}^* \in X^*$,
+    \[
+    2 \bar{t} \left( f(\mathbf{x}_{k+1}) - f(\mathbf{x}^*) \right) \leq \|\mathbf{x}_k - \mathbf{x}^*\|^2 - \|\mathbf{x}_{k+1} - \mathbf{x}^*\|^2,
+    \]
+    \item For any $n \geq 1$:
+    \[
+    f(\mathbf{x}_n) - f^* \leq \frac{\|\mathbf{x}_0 - \mathbf{x}^*\|^2}{2 \bar{t} n}.
+    \]
+\end{enumerate}
+
+\subsection{Theorem (Convergence of the sequence generated by the gradient projection method)}
+Under the same setting of the previous theorem, the sequence $\{ \mathbf{x}_k \}_{k \geq 0}$ 
+generated by the gradient projection method with a constant stepsize 
+$t_k = \bar{t} \in \left( 0, \frac{1}{L} \right]$ converges to an optimal solution.
+
+\subsection{Sparsity Constrained Problems}
+The sparsity constrained problem is given by
+\[
+(S) \quad \min \quad f(\mathbf{x}) \quad \text{s.t.} \quad \|\mathbf{x}\|_0 \leq s,
+\]
+\begin{itemize}
+    \item $f : \mathbb{R}^n \to \mathbb{R}$ is a lower-bounded continuously differentiable function.
+    \item $s > 0$ is an integer smaller than $n$.
+    \item $\|\mathbf{x}\|_0$ is the $\ell_0$ norm of $\mathbf{x}$, which counts the number of nonzero components in $\mathbf{x}$.
+    \item We do not assume that $f$ is a convex function. The constraint set is of course not convex.
+\end{itemize}
+
+\subsubsection{Notation}
+\begin{itemize}
+    \item $\mathcal{I}_1(\mathbf{x}) \equiv \{ i : x_i \neq 0 \}$ - the support set.
+    \item $\mathcal{I}_0(\mathbf{x}) \equiv \{ i : x_i = 0 \}$ - the off-support set.
+    \item $C_s = \{ \mathbf{x} : \|\mathbf{x}\|_0 \leq s \}$.
+    \item For a vector $\mathbf{x} \in \mathbb{R}^n$ and $i \in \{ 1, 2, \dots, n \}$, the $i$-th largest absolute value component in $\mathbf{x}$ is denoted by $M_i(\mathbf{x})$.
+\end{itemize}
+
+\subsection{Definition (Basic Feasibility)}
+A vector $\mathbf{x}^* \in C_s$ is called a basic feasible (BF) vector of (P) if:
+\begin{enumerate}
+    \item when $\|\mathbf{x}^*\|_0 < s$, $\nabla f(\mathbf{x}^*) = 0$;\\
+    $\mathbf{x}^*$ is a unconstrained critical point
+    \item when $\|\mathbf{x}^*\|_0 = s$, $\frac{\partial f}{\partial x_i}(\mathbf{x}^*) = 0$ for all $i \in \mathcal{I}_1(\mathbf{x}^*)$.\\
+    Only the gradients in the non-zero directions are required to be 0, ensuring that there is no room for further optimization in those directions
+\end{enumerate}
+
+\subsection{Theorem (BF is a necessary optimality condition)}
+Let $\mathbf{x}^*$ be an optimal solution of (P). Then $\mathbf{x}^*$ is a BF vector.
+
+\subsection{Definition (L-stationarity)}
+A vector $\mathbf{x}^* \in C_s$ is called an \textcolor{blue}{L-stationary point} of (S) if it satisfies the relation
+\[
+\text{[NC}_L\text{]} \quad \mathbf{x}^* \in P_{C_s} \left( \mathbf{x}^* - \frac{1}{L} \nabla f(\mathbf{x}^*) \right).
+\]
+
+\subsection{Lemma (Explicit Reformulation of L-stationarity)}
+For any $L > 0$, $\mathbf{x}^*$ satisfies [NC$_L$] if and only if $\|\mathbf{x}^*\|_0 \leq s$ and
+\[
+\left| \frac{\partial f}{\partial x_i}(\mathbf{x}^*) \right|
+\begin{cases}
+    \leq L M_s(\mathbf{x}^*) & \text{if } i \in \mathcal{I}_0(\mathbf{x}^*), \\
+    = 0 & \text{if } i \in \mathcal{I}_1(\mathbf{x}^*),
+\end{cases} \tag{6}
+\]
+
+\subsection{Theorem}
+Suppose that $f \in C_{L_f}^{1,1} \subseteq \mathbb{R}^n$, and that $L > L_f$. Let $\mathbf{x}^*$ be an optimal solution of (S). Then $\mathbf{x}^*$ is an $L$-stationary point.
+
+\subsection{The Iterative Hard-Thresholding (IHT) Method}
+\begin{algorithm}[H]
+\caption{The IHT method}
+\begin{algorithmic}[1]
+    \State \textbf{Input:} a constant $L \geq L_f$.
+    \State \textbf{Initialization:} Choose $\mathbf{x}_0 \in C_s$.
+    \State \textbf{General step:} $\mathbf{x}^{k+1} \in P_{C_s} \left( \mathbf{x}^k - \frac{1}{L} \nabla f(\mathbf{x}^k) \right), \quad (k = 0, 1, 2, \dots)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Theorem (convergence of IHT)}
+Suppose that $f \in C_{L_f}^{1,1}$ and let $\{ \mathbf{x}^k \}_{k \geq 0}$ be the sequence generated by the IHT method with stepsize $\frac{1}{L}$ where $L > L_f$. Then any accumulation point of $\{ \mathbf{x}^k \}_{k \geq 0}$ is an $L$-stationary point.
+

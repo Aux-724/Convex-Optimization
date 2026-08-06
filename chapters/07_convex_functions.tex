@@ -1,0 +1,298 @@
+\section{Convex Functions}
+
+\subsection{Definition}
+A function $f : C \to \mathbb{R}$ defined on a convex set $C \subseteq \mathbb{R}^n$ is called \textit{convex} (or \textit{convex over} $C$) if
+\[
+f(\lambda \mathbf{x} + (1 - \lambda) \mathbf{y}) \leq \lambda f(\mathbf{x}) + (1 - \lambda) f(\mathbf{y})
+\]
+for any $\mathbf{x}, \mathbf{y} \in C$, $\lambda \in [0, 1]$.
+
+\subsection{Examples}
+\textbf{Affine Functions.} \quad $f(\mathbf{x}) = \mathbf{a}^{\top} \mathbf{x} + \mathbf{b}$, \quad \text{where} \quad $\mathbf{a} \in \mathbb{R}^n$ \quad \text{and} \quad $ \mathbf{b} \in \mathbb{R}$.
+
+\textbf{Norms.} \quad $g(\mathbf{x}) = \|\mathbf{x}\|$.
+
+\subsection{Theorem (Jensen's Inequality)}
+Let $f : C \to \mathbb{R}$ be a convex function where $C \subseteq \mathbb{R}^n$ is a convex set. Then for any $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k \in C$ and $\lambda \in \Delta_k$, the following inequality holds:
+\[
+f\left( \sum_{i=1}^{k} \lambda_i \mathbf{x}_i \right) \leq \sum_{i=1}^{k} \lambda_i f(\mathbf{x}_i).
+\]
+
+One may visualize a convex function whose extreme values occur at the two endpoints.
+
+\subsection{Theorem (The Gradient Inequality)}
+Let $f : C \to \mathbb{R}$ be a \textcolor{blue}{continuously differentiable} function defined on a convex set $C \subseteq \mathbb{R}^n$. Then $f$ is convex over $C$ if and only if
+\[
+f(\mathbf{y}) \geq f(\mathbf{x}) + \nabla f(\mathbf{x})^{\top} (\mathbf{y} - \mathbf{x})  \quad \text{for any} \quad \mathbf{x}, \mathbf{y} \in C. \tag{1}
+\]
+
+\subsubsection{Proof}
+
+\textbf{Step 1: Using the definition of convex functions.}
+
+Let \( t \in (0, 1) \), and set \( z = x + t(y - x) \). By the convexity of \( f \), we have:
+\[
+f(z) = f(x + t(y - x)) \leq t f(y) + (1 - t)f(x).
+\]
+
+\textbf{Step 2: Using the differentiability of \( f \) at \( x \).}
+
+Since \( f \) is differentiable at \( x \), \( f(z) \) can be expanded as:
+\[
+f(z) = f(x + t(y - x)) = f(x) + \nabla f(x)^\top (t(y - x)) + o(t).
+\]
+
+Thus:
+\[
+f(x + t(y - x)) = f(x) + t \nabla f(x)^\top (y - x) + o(t).
+\]
+
+\textbf{Step 3: Combining Step 1 and Step 2.}
+
+From convexity:
+\[
+f(x) + t \nabla f(x)^\top (y - x) + o(t) \leq t f(y) + (1 - t)f(x).
+\]
+
+Rearranging terms:
+\[
+t \nabla f(x)^\top (y - x) + o(t) \leq t f(y) - t f(x).
+\]
+
+That is:
+\[
+t \nabla f(x)^\top (y - x) + o(t) \leq t(f(y) - f(x)).
+\]
+
+\textbf{Step 4: Eliminating \( t \) and taking the limit.}
+
+Divide through by \( t \) (noting \( t > 0 \)) to get:
+\[
+\nabla f(x)^\top (y - x) + \frac{o(t)}{t} \leq f(y) - f(x).
+\]
+
+As \( t \to 0^+ \), \( \frac{o(t)}{t} \to 0 \). Therefore:
+\[
+\nabla f(x)^\top (y - x) \leq f(y) - f(x).
+\]
+
+Reorganizing, we obtain:
+\[
+f(y) \geq f(x) + \nabla f(x)^\top (y - x).
+\]
+
+\subsection{Proposition}
+Let $f$ be a continuously differentiable function which is convex over a convex set $C \subseteq \mathbb{R}^n$. Suppose that $\nabla f(\mathbf{x}^*) = 0$ for some $\mathbf{x}^* \in C$. Then $\mathbf{x}^*$ is the global minimizer of $f$ over $C$.
+
+\subsection{Theorem}
+Let $f : \mathbb{R}^n \to \mathbb{R}$ be the quadratic function given by $f(\mathbf{x}) = \mathbf{x}^{\top} \mathbf{A} \mathbf{x} + 2 \mathbf{b}^{\top} \mathbf{x} + c$
+where $\mathbf{A} \in \mathbb{R}^{n \times n}$ is symmetric, $\mathbf{b} \in \mathbb{R}^n$ and $c \in \mathbb{R}$. Then $f$ is (strictly) convex if and only if $\mathbf{A} \succeq 0$ ($\mathbf{A} \succ 0$).
+
+\subsection{Theorem (Monotonicity of the Gradient)}
+Suppose that $f$ is a continuously differentiable function over a convex set $C \subseteq \mathbb{R}^n$. Then $f$ is convex over $C$ if and only if
+\[
+(\nabla f(\mathbf{x}) - \nabla f(\mathbf{y}))^{\top} (\mathbf{x} - \mathbf{y}) \geq 0 \quad \text{for any} \quad \mathbf{x}, \mathbf{y} \in C.
+\]
+
+The gradient of a convex function points toward increasing function values; equivalently, changes in the gradient cannot oppose the direction of displacement.
+
+\subsection{Theorem (Second-Order Characterization of Convexity)}
+Suppose that $f$ is a \textcolor{blue}{twice continuously differentiable} function over an open convex set $C \subseteq \mathbb{R}^n$. Then $f$ is convex over $C$ if and only if
+\[
+\nabla^2 f(\mathbf{x}) \succeq 0 \quad \text{for any} \quad \mathbf{x} \in C.
+\]
+
+\subsection{Theorem (Operations Preserving Convexity)}
+\begin{itemize}
+    \item Let $f$ be a convex function defined over a convex set $C \subseteq \mathbb{R}^n$ and let $\alpha \geq 0$. Then $\alpha f$ is a convex function over $C$.
+    \item Let $f_1, f_2, \dots, f_p$ be convex functions over a convex set $C \subseteq \mathbb{R}^n$. Then the sum function $f_1 + f_2 + \dots + f_p$ is convex over $C$.
+
+    \item Let $f$ be a convex function defined over a convex set $C \subseteq \mathbb{R}^n$. Let $\mathbf{A} \in \mathbb{R}^{n \times m}$ and $\mathbf{b} \in \mathbb{R}^n$. Then the function $g$ defined by
+ \[
+    g(\mathbf{y}) = f(\mathbf{A} \mathbf{y} + \mathbf{b})
+ \] 
+ 
+    is convex over the convex set $D = \{ \mathbf{y} \in \mathbb{R}^m : \mathbf{A} \mathbf{y} + \mathbf{b} \in C \}$.
+\end{itemize}
+
+\subsection{Definition (Perspective Transformation)}
+If \( f : \mathbb{R}^n \to \mathbb{R} \), then the \textbf{perspective} of \( f \) is the function \( g : \mathbb{R}^{n+1} \to \mathbb{R} \) defined by  
+\[
+g(x,t) = t f(x/t),
+\]
+
+with domain  
+\[
+\textbf{dom } g = \{(x,t) \mid x/t \in \textbf{dom } f, \ t > 0\}.
+\]
+
+The term ``perspective'' comes from geometric intuition. Imagine $\mathbf{x}$ in space, with $t$ playing the role of a focal length or viewing distance. Fixing a positive $t$ amounts to viewing the coordinates of $\mathbf{x}$ on a plane at depth $t$, producing the perspective-scaled value.
+
+\subsubsection{Using a Perspective Transformation to Obtain Convexity}
+
+Consider the following nonconvex constraint:
+\[
+\|x\|^2 \leq z^2, \quad z > 0.
+\]
+
+This constraint is nonconvex because $\|x\|^2 = z^2$ is the boundary of a cone, while the condition $z > 0$ makes it asymmetric.
+
+\textbf{Convexification via a perspective transformation:}
+
+Introduce a new variable $t > 0$ and define:
+\[
+\|x\|^2 \leq t^2 z, \quad t > 0.
+\]
+
+This can be rewritten as:
+\[
+\|x\| \leq \sqrt{tz}, \quad t > 0,
+\]
+
+This constraint can be expressed in second-order cone (SOC) form and is therefore convex.
+
+\subsection{Theorem (Convexity of Perspective Functions)}
+
+Let \( f: \mathbb{R}^n \to \mathbb{R} \) be a convex function such that \( f(\mathbf{x}) \geq 0 \) for all \( \mathbf{x} \in \mathbb{R}^n \). Then, its perspective transformation
+\[
+h(\mathbf{x}, t) = \frac{f(\mathbf{x})}{t}, \quad \text{for} \quad t > 0
+\]
+
+is a convex function over the set \( \{ (\mathbf{x}, t) \in \mathbb{R}^n \times \mathbb{R}_{>0} \} \). 
+
+Furthermore, if \( t(\mathbf{x}) = \mathbf{c}^{\top} \mathbf{x} + d \) is an affine function that is strictly positive over a domain \( D \subset \mathbb{R}^n \), then the composite function
+\[
+g(\mathbf{x}) = \frac{f(\mathbf{x})}{t(\mathbf{x})} = \frac{f(\mathbf{x})}{\mathbf{c}^{\top} \mathbf{x} + d}
+\]
+
+is convex over the domain \( D \).
+
+
+\subsection{Theorem (Preservation of Convexity under Composition)}
+
+Let $f : C \to \mathbb{R}$ be a convex function defined over the convex set $C \subseteq \mathbb{R}^n$.  
+
+Let $g : I \to \mathbb{R}$ be a one-dimensional nondecreasing convex function over the interval $I \subseteq \mathbb{R}$.  
+Assume that the image of $C$ under $f$ is contained in $I : f(C) \subseteq I$.  
+
+Then the composition of $g$ with $f$ defined by $h(\mathbf{x}) \equiv g(f(\mathbf{x}))$ is convex over $C$.
+
+\subsection{Theorem (Point-Wise Maximum of Convex Functions)}
+Let $f_1, f_2, \dots, f_p : C \to \mathbb{R}$ be $p$ convex functions over the convex set $C \subseteq \mathbb{R}^n$. Then the maximum function
+\[
+f(\mathbf{x}) \equiv \max_{i=1,2,\dots,p} \{ f_i(\mathbf{x}) \}
+\]
+
+is convex over $C$.
+
+\subsection{Theorem (Preservation of Convexity Under Partial Minimization)}
+Let $f : C \times D \to \mathbb{R}$ be a convex function defined over the set $C \times D$ where $C \subseteq \mathbb{R}^m$ and $D \subseteq \mathbb{R}^n$ are convex sets.  
+
+Let
+\[
+g(\mathbf{x}) = \min_{\mathbf{y} \in D} f(\mathbf{x}, \mathbf{y}), \quad \mathbf{x} \in C
+\]
+
+where we assume that the minimum is finite. Then $g$ is convex over $C$.
+
+\subsection{Definition (Level Sets)}
+Let $f : S \to \mathbb{R}$ be a function defined over a set $S \subseteq \mathbb{R}^n$. Then the \textcolor{blue}{level set} of $f$ with level $\alpha$ is given by
+\[
+\operatorname{Lev}(f, \alpha) = \{ \mathbf{x} \in S : f(\mathbf{x}) \leq \alpha \}.
+\]
+
+\subsection{Theorem (Level Sets)}
+Let $f : C \to \mathbb{R}$ be a convex function over the convex set $C \subseteq \mathbb{R}^n$. Then for any $\alpha \in \mathbb{R}$ the level set $\operatorname{Lev}(f, \alpha)$ is convex.
+
+$f$ convex $\implies$ $C_\alpha$ convex.
+
+The converse does not hold; a downward W-shaped function provides a counterexample.
+
+\subsection{Definition (Quasi-Convex Functions)}
+A function $f : C \to \mathbb{R}$ defined over the convex set $C \subseteq \mathbb{R}^n$ is called \textcolor{blue}{quasi-convex} if for any $\alpha \in \mathbb{R}$ the set $\operatorname{Lev}(f, \alpha)$ is convex.
+
+Or
+
+A function $f : C \to \mathbb{R}$ is called a quasi-convex function on the convex set $C \subseteq \mathbb{R}^n$ if, for any $\mathbf{x}, \mathbf{y} \in C$ and $t \in [0, 1]$, the following inequality holds:
+\[
+f(t \mathbf{x} + (1 - t) \mathbf{y}) \leq \max \{ f(\mathbf{x}), f(\mathbf{y}) \}.
+\]
+
+\subsection{Theorem (Lipschitz continuous on interior points)}
+Let $f : C \to \mathbb{R}$ be a convex function defined over a convex set $C \subseteq \mathbb{R}^n$.  
+Let $\mathbf{x}_0 \in \operatorname{int}(C)$. Then there exist $\epsilon > 0$ and $L > 0$ such that $B[\mathbf{x}_0, \epsilon] \subseteq C$ and
+\[
+|f(\mathbf{x}) - f(\mathbf{x}_0)| \leq L \|\mathbf{x} - \mathbf{x}_0\| \quad \text{for any} \quad \mathbf{x} \in B[\mathbf{x}_0, \epsilon].
+\]
+
+\subsection{Theorem (Existence of Directional Derivatives of Convex Functions)}
+Let $f : C \to \mathbb{R}$ be a convex function over the convex set $C \subseteq \mathbb{R}^n$. Let $\mathbf{x} \in \operatorname{int}(C)$. Then for any $\mathbf{d} \neq \mathbf{0}$, the directional derivative $f'(\mathbf{x}; \mathbf{d})$ exists.
+
+\subsection{Properties of Extended-Valued Functions}
+The \textcolor{blue}{effective domain} of an extended real-valued function is the set of vectors for which the function takes a real value:
+\[
+\operatorname{dom}(f) = \{ \mathbf{x} \in \mathbb{R}^n : f(\mathbf{x}) < \infty \}.
+\]
+
+An extended real-valued function $f : \mathbb{R}^n \to \mathbb{R}$ is called \textcolor{blue}{proper} if it is not always equal to infinity, meaning that there exists $\mathbf{x}_0 \in \mathbb{R}^n$ such that $f(\mathbf{x}_0) < \infty$.
+
+An extended real-valued function is convex if and only if  
+$\operatorname{dom}(f)$ is a convex set and the restriction of $f$ to its effective domain  
+is a convex real-valued function over $\operatorname{dom}(f)$.
+
+\subsection{Definition (The Epigraph)}
+Let $f : \mathbb{R}^n \to \mathbb{R} \cup \{ \infty \}$. Then its \textcolor{blue}{epigraph} $\operatorname{epi}(f) \subseteq \mathbb{R}^{n+1}$ is defined to be the set
+\[
+\operatorname{epi}(f) = \{ (\mathbf{x}, t) : f(\mathbf{x}) \leq t \}.
+\]
+
+An extended real-valued function $f$ is convex if and only if its epigraph set epi$(f)$ is convex.
+
+\subsection{Proposition}
+If \( \operatorname{epi} f \) is a convex set, then at some point \( (x_0, f(x_0)) \), we can find a supporting hyperplane:
+
+\[
+a^T (x - x_0) + b [t - f(x_0)] \leq 0,
+\]
+
+which holds for all \( (x,t) \) satisfying \( t \geq f(x) \).  Here, \( (a,b) \in \mathbb{R}^n \times \mathbb{R} \) is the normal vector of the hyperplane (nonzero).
+
+
+\subsection{Theorem (Preservation of Convexity Under Supremum)}
+Let $f_i : \mathbb{R}^n \to \mathbb{R}$ be an extended real-valued convex function for any $i \in I$  
+($I$ being an arbitrary index set). Then the function $f(\mathbf{x}) = \sup_{i \in I} f_i(\mathbf{x})$  
+is an extended real-valued convex function.
+
+\subsection{Theorem (Maximum of a Convex Function over a Compact Convex Set)}
+Let $f : C \to \mathbb{R}$ be convex and continuous over the nonempty convex and compact set $C \subseteq \mathbb{R}^n$.  
+Then there exists at least one maximizer of $f$ over $C$ that is an extreme point of $C$.
+
+\subsection{Conclusion of Convexity Check}
+\begin{itemize}
+    \item Use the definition, $\operatorname{epi}(f)$, or slices
+    \item Use the second-order condition
+    \item Convexity preservation ($f$ is convex)
+    \begin{itemize}
+        \item Nonnegative weighted sums $\sum \alpha_i f_j$
+        \item Composition $f \circ g$ with non-decreasing $f$ and convex $g$ or $g$ is affine
+        \item Pointwise maximum $\max f_i$
+        \item Partial maximization $g(x) = \sup_{y\in C} f(x, y)$, where $C$ is arbitrary
+        \item Partial minimization $g(x) = \inf_{y\in C} f(x, y)$ when $f$ is jointly convex in $x$ and $y$ and $C$ is convex
+    \end{itemize}
+\end{itemize}
+
+\subsection{Conjugate Function}
+Let \( f : \mathbb{R}^n \to \mathbf{R} \). The function \( f^* : \mathbb{R}^n \to \mathbf{R} \), defined as  
+
+\[
+f^*(y) = \sup_{x \in \operatorname{dom} f} \left( y^T x - f(x) \right), 
+\]
+
+is called the \textit{conjugate} of the function \( f \). The domain of the conjugate function consists of \( y \in \mathbb{R}^n \) for which the supremum is finite, \textit{i.e.}, for which the difference \( y^T x - f(x) \) is bounded above on \( \operatorname{dom} f \). This definition is illustrated in figure.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fig-conjugate-function.png}
+\end{figure}
+
+

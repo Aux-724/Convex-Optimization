@@ -1,0 +1,289 @@
+\section{凸函数（Convex Functions）}
+
+\subsection{定义（Definition）}
+定义在凸集 $C \subseteq \mathbb{R}^n$ 上的函数 $f : C \to \mathbb{R}$ 称为\textit{凸函数}（或称在 $C$ 上凸），若对任意 $\mathbf{x}, \mathbf{y} \in C$、$\lambda \in [0, 1]$ 有
+\[
+f(\lambda \mathbf{x} + (1 - \lambda) \mathbf{y}) \leq \lambda f(\mathbf{x}) + (1 - \lambda) f(\mathbf{y}).
+\]
+
+\subsection{例子（Examples）}
+\textbf{仿射函数。} \quad $f(\mathbf{x}) = \mathbf{a}^{\top} \mathbf{x} + \mathbf{b}$，其中 $\mathbf{a} \in \mathbb{R}^n$，$ \mathbf{b} \in \mathbb{R}$。
+
+\textbf{范数。} \quad $g(\mathbf{x}) = \|\mathbf{x}\|$。
+
+\subsection{定理（Jensen 不等式，Jensen's Inequality）}
+设 $f : C \to \mathbb{R}$ 是凸函数，$C \subseteq \mathbb{R}^n$ 是凸集。则对任意 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k \in C$ 与 $\lambda \in \Delta_k$ 有：
+\[
+f\left( \sum_{i=1}^{k} \lambda_i \mathbf{x}_i \right) \leq \sum_{i=1}^{k} \lambda_i f(\mathbf{x}_i).
+\]
+
+想象一个两端含有极端值的凸函数。
+
+\subsection{定理（梯度不等式，The Gradient Inequality）}
+设 $f : C \to \mathbb{R}$ 是定义在凸集 $C \subseteq \mathbb{R}^n$ 上的\textcolor{blue}{连续可微}函数。则 $f$ 在 $C$ 上凸当且仅当
+\[
+f(\mathbf{y}) \geq f(\mathbf{x}) + \nabla f(\mathbf{x})^{\top} (\mathbf{y} - \mathbf{x})  \quad \text{对任意} \quad \mathbf{x}, \mathbf{y} \in C. \tag{1}
+\]
+
+\subsubsection{证明（Proof）}
+
+\textbf{第 1 步：利用凸函数的定义。}
+
+取 \( t \in (0, 1) \)，令 \( z = x + t(y - x) \)。由 \( f \) 的凸性有：
+\[
+f(z) = f(x + t(y - x)) \leq t f(y) + (1 - t)f(x).
+\]
+
+\textbf{第 2 步：利用 \( f \) 在 \( x \) 处的可微性。}
+
+由于 \( f \) 在 \( x \) 处可微，\( f(z) \) 可展开为：
+\[
+f(z) = f(x + t(y - x)) = f(x) + \nabla f(x)^\top (t(y - x)) + o(t).
+\]
+
+即：
+\[
+f(x + t(y - x)) = f(x) + t \nabla f(x)^\top (y - x) + o(t).
+\]
+
+\textbf{第 3 步：结合第 1、2 步。}
+
+由凸性可得：
+\[
+f(x) + t \nabla f(x)^\top (y - x) + o(t) \leq t f(y) + (1 - t)f(x).
+\]
+
+整理得：
+\[
+t \nabla f(x)^\top (y - x) + o(t) \leq t f(y) - t f(x).
+\]
+
+即：
+\[
+t \nabla f(x)^\top (y - x) + o(t) \leq t(f(y) - f(x)).
+\]
+
+\textbf{第 4 步：消去 \( t \) 并取极限。}
+
+两边同除以 \( t \)（注意 \( t > 0 \)）得：
+\[
+\nabla f(x)^\top (y - x) + \frac{o(t)}{t} \leq f(y) - f(x).
+\]
+
+当 \( t \to 0^+ \) 时 \( \frac{o(t)}{t} \to 0 \)。因此：
+\[
+\nabla f(x)^\top (y - x) \leq f(y) - f(x).
+\]
+
+整理即得：
+\[
+f(y) \geq f(x) + \nabla f(x)^\top (y - x).
+\]
+
+\subsection{命题（Proposition）}
+设 $f$ 是在凸集 $C \subseteq \mathbb{R}^n$ 上凸的连续可微函数。若对某个 $\mathbf{x}^* \in C$ 有 $\nabla f(\mathbf{x}^*) = 0$，则 $\mathbf{x}^*$ 是 $f$ 在 $C$ 上的全局最小点。
+
+\subsection{定理（Theorem）}
+设 $f : \mathbb{R}^n \to \mathbb{R}$ 是二次函数 $f(\mathbf{x}) = \mathbf{x}^{\top} \mathbf{A} \mathbf{x} + 2 \mathbf{b}^{\top} \mathbf{x} + c$，其中 $\mathbf{A} \in \mathbb{R}^{n \times n}$ 对称，$\mathbf{b} \in \mathbb{R}^n$，$c \in \mathbb{R}$。则 $f$ （严格）凸当且仅当 $\mathbf{A} \succeq 0$（$\mathbf{A} \succ 0$）。
+
+\subsection{定理（梯度的单调性，Monotonicity of the Gradient）}
+设 $f$ 是凸集 $C \subseteq \mathbb{R}^n$ 上的连续可微函数。则 $f$ 在 $C$ 上凸当且仅当
+\[
+(\nabla f(\mathbf{x}) - \nabla f(\mathbf{y}))^{\top} (\mathbf{x} - \mathbf{y}) \geq 0 \quad \text{对任意} \quad \mathbf{x}, \mathbf{y} \in C.
+\]
+
+一个凸函数的梯度总是“指向更高的位置”，或者说梯度的变化不会与路径的方向相反。
+
+\subsection{定理（凸性的二阶刻画，Second-Order Characterization of Convexity）}
+设 $f$ 是开凸集 $C \subseteq \mathbb{R}^n$ 上的\textcolor{blue}{二次连续可微}函数。则 $f$ 在 $C$ 上凸当且仅当
+\[
+\nabla^2 f(\mathbf{x}) \succeq 0 \quad \text{对任意} \quad \mathbf{x} \in C.
+\]
+
+\subsection{定理（保持凸性的运算，Operations Preserving Convexity）}
+\begin{itemize}
+    \item 设 $f$ 是定义在凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数，$\alpha \geq 0$。则 $\alpha f$ 在 $C$ 上是凸函数。
+    \item 设 $f_1, f_2, \dots, f_p$ 是凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数。则和函数 $f_1 + f_2 + \dots + f_p$ 在 $C$ 上凸。
+
+    \item 设 $f$ 是定义在凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数，$\mathbf{A} \in \mathbb{R}^{n \times m}$，$\mathbf{b} \in \mathbb{R}^n$。则由
+ \[
+    g(\mathbf{y}) = f(\mathbf{A} \mathbf{y} + \mathbf{b})
+ \]
+
+    定义的函数 $g$ 在凸集 $D = \{ \mathbf{y} \in \mathbb{R}^m : \mathbf{A} \mathbf{y} + \mathbf{b} \in C \}$ 上凸。
+\end{itemize}
+
+\subsection{定义（透视变换，Perspective Transformation）}
+若 \( f : \mathbb{R}^n \to \mathbb{R} \)，则 \( f \) 的\textbf{透视函数（perspective）}是由
+\[
+g(x,t) = t f(x/t)
+\]
+定义的函数 \( g : \mathbb{R}^{n+1} \to \mathbb{R} \)，其定义域为
+\[
+\textbf{dom } g = \{(x,t) \mid x/t \in \textbf{dom } f, \ t > 0\}.
+\]
+
+``Perspective'' 一词来源于几何直观：想象 \( \mathbf{x} \) 在一个“空间”中，\( t \) 相当于焦距或相机的视角距离；当我们固定一个正的 \( t \) 时，就相当于在“深度” \( t \) 的平面上看 \( \mathbf{x} \) 的坐标，从而得到“透视”后的值。
+
+\subsubsection{透视变换可以把非凸函数转换成凸函数}
+
+考虑以下非凸约束：
+\[
+\|x\|^2 \leq z^2, \quad z > 0.
+\]
+
+这个约束是非凸的，因为 \(\|x\|^2 = z^2\) 是一个锥体的边界，而 \(z > 0\) 的条件使其不对称。
+
+\textbf{通过透视变换凸化：}
+
+引入一个新变量 \(t > 0\)，定义：
+\[
+\|x\|^2 \leq t^2 z, \quad t > 0.
+\]
+
+转换为：
+\[
+\|x\| \leq \sqrt{tz}, \quad t > 0,
+\]
+
+该约束可以转化为二阶锥（second-order cone, SOC）形式，从而成为凸约束。
+
+\subsection{定理（透视函数的凸性，Convexity of Perspective Functions）}
+
+设 \( f: \mathbb{R}^n \to \mathbb{R} \) 是凸函数且对所有 \( \mathbf{x} \in \mathbb{R}^n \) 有 \( f(\mathbf{x}) \geq 0 \)。则其透视变换
+\[
+h(\mathbf{x}, t) = \frac{f(\mathbf{x})}{t}, \quad \text{其中} \quad t > 0
+\]
+
+在集合 \( \{ (\mathbf{x}, t) \in \mathbb{R}^n \times \mathbb{R}_{>0} \} \) 上是凸函数。
+
+进一步，若 \( t(\mathbf{x}) = \mathbf{c}^{\top} \mathbf{x} + d \) 是在区域 \( D \subset \mathbb{R}^n \) 上严格为正的仿射函数，则复合函数
+\[
+g(\mathbf{x}) = \frac{f(\mathbf{x})}{t(\mathbf{x})} = \frac{f(\mathbf{x})}{\mathbf{c}^{\top} \mathbf{x} + d}
+\]
+
+在区域 \( D \) 上是凸函数。
+
+
+\subsection{定理（复合运算下凸性的保持，Preservation of Convexity under Composition）}
+
+设 $f : C \to \mathbb{R}$ 是定义在凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数。
+
+设 $g : I \to \mathbb{R}$ 是区间 $I \subseteq \mathbb{R}$ 上单调不减的一维凸函数，
+并假设 $C$ 在 $f$ 下的像包含于 $I$：$f(C) \subseteq I$。
+
+则复合函数 $h(\mathbf{x}) \equiv g(f(\mathbf{x}))$ 在 $C$ 上凸。
+
+\subsection{定理（凸函数的逐点最大值，Point-Wise Maximum of Convex Functions）}
+设 $f_1, f_2, \dots, f_p : C \to \mathbb{R}$ 是凸集 $C \subseteq \mathbb{R}^n$ 上的 $p$ 个凸函数。则最大值函数
+\[
+f(\mathbf{x}) \equiv \max_{i=1,2,\dots,p} \{ f_i(\mathbf{x}) \}
+\]
+
+在 $C$ 上凸。
+
+\subsection{定理（部分最小化下凸性的保持，Preservation of Convexity Under Partial Minimization）}
+设 $f : C \times D \to \mathbb{R}$ 是定义在 $C \times D$ 上的凸函数，其中 $C \subseteq \mathbb{R}^m$ 与 $D \subseteq \mathbb{R}^n$ 均为凸集。
+
+设
+\[
+g(\mathbf{x}) = \min_{\mathbf{y} \in D} f(\mathbf{x}, \mathbf{y}), \quad \mathbf{x} \in C,
+\]
+
+且假设该最小值有限。则 $g$ 在 $C$ 上凸。
+
+\subsection{定义（水平集，Level Sets）}
+设 $f : S \to \mathbb{R}$ 是定义在集合 $S \subseteq \mathbb{R}^n$ 上的函数。则 $f$ 关于水平 $\alpha$ 的\textcolor{blue}{水平集}为
+\[
+\operatorname{Lev}(f, \alpha) = \{ \mathbf{x} \in S : f(\mathbf{x}) \leq \alpha \}.
+\]
+
+\subsection{定理（水平集，Level Sets）}
+设 $f : C \to \mathbb{R}$ 是凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数。则对任意 $\alpha \in \mathbb{R}$，水平集 $\operatorname{Lev}(f, \alpha)$ 是凸集。
+
+即 $f$ 凸 $\implies$ $C_\alpha$ 凸。
+
+反过来说并不成立。
+
+\subsection{定义（拟凸函数，Quasi-Convex Functions）}
+定义在凸集 $C \subseteq \mathbb{R}^n$ 上的函数 $f : C \to \mathbb{R}$ 称为\textcolor{blue}{拟凸（quasi-convex）}的，若对任意 $\alpha \in \mathbb{R}$，集合 $\operatorname{Lev}(f, \alpha)$ 都是凸集。
+
+或者：
+
+函数 $f : C \to \mathbb{R}$ 称为凸集 $C \subseteq \mathbb{R}^n$ 上的拟凸函数，若对任意 $\mathbf{x}, \mathbf{y} \in C$ 与 $t \in [0, 1]$ 有：
+\[
+f(t \mathbf{x} + (1 - t) \mathbf{y}) \leq \max \{ f(\mathbf{x}), f(\mathbf{y}) \}.
+\]
+
+\subsection{定理（在内点处的 Lipschitz 连续性，Lipschitz continuous on interior points）}
+设 $f : C \to \mathbb{R}$ 是定义在凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数，$\mathbf{x}_0 \in \operatorname{int}(C)$。则存在 $\epsilon > 0$ 与 $L > 0$ 使得 $B[\mathbf{x}_0, \epsilon] \subseteq C$ 且
+\[
+|f(\mathbf{x}) - f(\mathbf{x}_0)| \leq L \|\mathbf{x} - \mathbf{x}_0\| \quad \text{对任意} \quad \mathbf{x} \in B[\mathbf{x}_0, \epsilon].
+\]
+
+\subsection{定理（凸函数方向导数的存在性，Existence of Directional Derivatives of Convex Functions）}
+设 $f : C \to \mathbb{R}$ 是凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数，$\mathbf{x} \in \operatorname{int}(C)$。则对任意 $\mathbf{d} \neq \mathbf{0}$，方向导数 $f'(\mathbf{x}; \mathbf{d})$ 存在。
+
+\subsection{广义实值函数的性质（Properties of Extended-Valued Functions）}
+广义实值函数的\textcolor{blue}{有效定义域}是使函数取实值的向量集合：
+\[
+\operatorname{dom}(f) = \{ \mathbf{x} \in \mathbb{R}^n : f(\mathbf{x}) < \infty \}.
+\]
+
+广义实值函数 $f : \mathbb{R}^n \to \mathbb{R}$ 称为\textcolor{blue}{正常的（proper）}，若它不恒等于无穷，即存在 $\mathbf{x}_0 \in \mathbb{R}^n$ 使得 $f(\mathbf{x}_0) < \infty$。
+
+广义实值函数是凸的，当且仅当 $\operatorname{dom}(f)$ 是凸集，且 $f$ 在其有效定义域上的限制是 $\operatorname{dom}(f)$ 上的实值凸函数。
+
+\subsection{定义（上境图，The Epigraph）}
+设 $f : \mathbb{R}^n \to \mathbb{R} \cup \{ \infty \}$。则其\textcolor{blue}{上境图（epigraph）} $\operatorname{epi}(f) \subseteq \mathbb{R}^{n+1}$ 定义为集合
+\[
+\operatorname{epi}(f) = \{ (\mathbf{x}, t) : f(\mathbf{x}) \leq t \}.
+\]
+
+广义实值函数 $f$ 是凸的当且仅当其上境图 $\operatorname{epi}(f)$ 是凸集。
+
+\subsection{命题（Proposition）}
+若 \( \operatorname{epi} f \) 是凸集，则在某点 \( (x_0, f(x_0)) \) 处可以找到一个支撑超平面：
+
+\[
+a^T (x - x_0) + b [t - f(x_0)] \leq 0,
+\]
+
+它对所有满足 \( t \geq f(x) \) 的 \( (x,t) \) 都成立。这里 \( (a,b) \in \mathbb{R}^n \times \mathbb{R} \) 是该超平面的法向量（非零）。
+
+
+\subsection{定理（上确界下凸性的保持，Preservation of Convexity Under Supremum）}
+设对任意 $i \in I$（$I$ 为任意指标集），$f_i : \mathbb{R}^n \to \mathbb{R}$ 都是广义实值凸函数。则函数 $f(\mathbf{x}) = \sup_{i \in I} f_i(\mathbf{x})$ 也是广义实值凸函数。
+
+\subsection{定理（凸函数在紧凸集上的最大值，Maximum of a Convex Function over a Compact Convex Set）}
+设 $f : C \to \mathbb{R}$ 在非空紧凸集 $C \subseteq \mathbb{R}^n$ 上凸且连续。则 $f$ 在 $C$ 上至少存在一个最大值点是 $C$ 的极端点。
+
+\subsection{凸性判定小结（Conclusion of Convexity Check）}
+\begin{itemize}
+    \item 定义法，或用 $\operatorname{epi}(f)$，或用切片（slices）
+    \item 二阶导法
+    \item 凸性保持运算（已知 $f$ 为凸）
+    \begin{itemize}
+        \item 非负加权 $\sum \alpha_i f_j$
+        \item 复合 $f \circ g$：$f$ 单调不减且 $g$ 凸，或 $g$ 为仿射
+        \item 最大值 $\max f_i$
+        \item 固定参数最大化 $g(x) = \sup_{y\in C} f(x, y)$，$C$ 任意
+        \item 固定参数最小化：当 $f$ 关于 $x$ 与 $y$ 联合凸且 $C$ 为凸集时，$g(x) = \inf_{y\in C} f(x, y)$ 凸
+    \end{itemize}
+\end{itemize}
+
+\subsection{共轭函数（Conjugate Function）}
+设 \( f : \mathbb{R}^n \to \mathbf{R} \)。由
+
+\[
+f^*(y) = \sup_{x \in \operatorname{dom} f} \left( y^T x - f(x) \right)
+\]
+
+定义的函数 \( f^* : \mathbb{R}^n \to \mathbf{R} \) 称为函数 \( f \) 的\textit{共轭函数}。共轭函数的定义域由使上确界有限的 \( y \in \mathbb{R}^n \) 组成，即使差 \( y^T x - f(x) \) 在 \( \operatorname{dom} f \) 上有上界的那些 \( y \)。该定义如图所示。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fig-conjugate-function.png}
+\end{figure}
+
+

@@ -1,0 +1,261 @@
+\section{凸集上的优化（Optimization over a Convex Set）}
+\[
+\begin{aligned}
+    (P) \quad & \min \quad f(\mathbf{x}) \\
+              & \text{s.t.} \quad \mathbf{x} \in C
+\end{aligned}
+\]
+\begin{itemize}
+    \item $C$：$\mathbb{R}^n$ 的闭凸子集。
+    \item $f$：在 $C$ 上连续可微，不必是凸的。
+\end{itemize}
+
+\subsection{定理（稳定性/最优性条件，Stationarity or Optimal Condition）}
+设 $f$ 是闭凸集 $C$ 上的连续可微函数。若
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{x} - \mathbf{x}^*) \geq 0 \quad \text{对所有} \quad \mathbf{x} \in C
+\]
+成立，则称 $\mathbf{x}^*$ 是 (P) 的\textbf{驻点}或\textbf{最优点}。
+
+注意这与无约束优化不同，因为必须满足约束。\textbf{该不等式保证了在所有可行方向上方向导数都非负。}
+
+\subsection{引理（Lemma）}
+设 $f$ 是非空闭凸集 $C$ 上的连续可微函数，$\mathbf{x}^*$ 是 (P) 的\textbf{局部极小点}。则 $\mathbf{x}^*$ 是 (P) 的\textbf{驻点}。
+
+\subsection{显式的驻点条件（Explicit Stationarity Condition）}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{可行集} & \textbf{显式驻点条件} \\ \hline
+$\mathbb{R}^n$ & $\nabla f(\mathbf{x}^*) = 0$ \\ \hline
+$\mathbb{R}^n_+$ &
+$\frac{\partial f}{\partial x_i}(\mathbf{x}^*) \begin{cases}
+= 0 & \text{若 } x_i^* > 0 \\
+\geq 0 & \text{若 } x_i^* = 0
+\end{cases}$ \\ \hline
+$\left\{ \mathbf{x} \in \mathbb{R}^n : \mathbf{e}^\top \mathbf{x} = 1 \right\}$ &
+$\frac{\partial f}{\partial x_1}(\mathbf{x}^*) = \dots = \frac{\partial f}{\partial x_n}(\mathbf{x}^*)$ \\ \hline
+$B[0,1]$ &
+$\nabla f(\mathbf{x}^*) = 0 \quad \text{或} \quad \|\mathbf{x}^*\| = 1$ \\
+& $\text{且 } \exists \lambda \leq 0 : \nabla f(\mathbf{x}^*) = \lambda \mathbf{x}^*$ \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{定理（第二投影定理，The Second Projection Theorem）}
+设 $C$ 是非空闭凸集，$\mathbf{x} \in \mathbb{R}^n$。则 $\mathbf{z} = P_C(\mathbf{x})$ 当且仅当
+\[
+(\mathbf{x} - \mathbf{z})^\top (\mathbf{y} - \mathbf{z}) \leq 0 \quad \text{对任意} \quad \mathbf{y} \in C. \tag{1}
+\]
+
+\subsection{定理（非扩张性，Nonexpansiveness）}
+设 $C$ 是非空闭凸集。
+\begin{enumerate}
+    \item 对任意 $\mathbf{v}, \mathbf{w} \in \mathbb{R}^n$：
+    \[
+    \left( P_C(\mathbf{v}) - P_C(\mathbf{w}) \right)^\top (\mathbf{v} - \mathbf{w})
+    \geq \left\| P_C(\mathbf{v}) - P_C(\mathbf{w}) \right\|^2. \tag{2}
+    \]
+    即不同点的投影不会过多偏离其原始点的相对位置。
+    \item \textbf{（非扩张性）} 对任意 $\mathbf{v}, \mathbf{w} \in \mathbb{R}^n$：
+    \[
+    \left\| P_C(\mathbf{v}) - P_C(\mathbf{w}) \right\| \leq \| \mathbf{v} - \mathbf{w} \|. \tag{3}
+    \]
+    即投影运算不会“放大”两点之间的距离。
+\end{enumerate}
+
+\subsection{定理（驻点的表示，Representation of Stationarity）}
+设 $f$ 是非空闭凸集 $C$ 上的连续可微函数，$s > 0$。则 $\mathbf{x}^*$ 是问题
+\[
+\begin{aligned}
+    (P) \quad & \min \quad f(\mathbf{x}) \\
+              & \text{s.t.} \quad \mathbf{x} \in C
+\end{aligned}
+\]
+的驻点，当且仅当
+\[
+\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right).
+\]
+
+\subsection{证明（Proof）}
+\subsubsection*{方向 1：若 $\mathbf{x}^*$ 是驻点，则 $\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right)$。}
+点 $\mathbf{x}^*$ 是驻点当且仅当：
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{x} - \mathbf{x}^*) \geq 0, \quad \forall \mathbf{x} \in C. \tag{1}
+\]
+我们要证明：
+\[
+\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right).
+\]
+\textbf{投影定理}指出：对任意点 $\mathbf{v} \in \mathbb{R}^n$，其在闭凸集 $C$ 上的投影 $\mathbf{z} = P_C(\mathbf{v})$ 满足：
+\[
+(\mathbf{v} - \mathbf{z})^\top (\mathbf{y} - \mathbf{z}) \leq 0, \quad \forall \mathbf{y} \in C. \tag{2}
+\]
+设 $\mathbf{x}^*$ 是驻点，令：
+\[
+\mathbf{v} = \mathbf{x}^* - s \nabla f(\mathbf{x}^*), \quad \mathbf{z} = \mathbf{x}^*.
+\]
+我们需要验证 $\mathbf{x}^*$ 满足投影条件。代入 (2) 得：
+\[
+\left( \mathbf{x}^* - s \nabla f(\mathbf{x}^*) - \mathbf{x}^* \right)^\top (\mathbf{y} - \mathbf{x}^*) \leq 0, \quad \forall \mathbf{y} \in C.
+\]
+左端化简为：
+\[
+\left( - s \nabla f(\mathbf{x}^*) \right)^\top (\mathbf{y} - \mathbf{x}^*).
+\]
+于是不等式变为：
+\[
+\left( - s \nabla f(\mathbf{x}^*) \right)^\top (\mathbf{y} - \mathbf{x}^*) \leq 0.
+\]
+两边同除以 $-s$（注意 $s > 0$）得：
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{y} - \mathbf{x}^*) \geq 0, \quad \forall \mathbf{y} \in C.
+\]
+这正是 (1) 中驻点的定义。因此 $\mathbf{x}^*$ 满足投影条件，从而：
+\[
+\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right).
+\]
+\subsubsection*{方向 2：若 $\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right)$，则 $\mathbf{x}^*$ 是驻点。}
+设：
+\[
+\mathbf{x}^* = P_C\left(\mathbf{x}^* - s \nabla f(\mathbf{x}^*)\right).
+\]
+由于 $\mathbf{x}^*$ 是 $\mathbf{x}^* - s \nabla f(\mathbf{x}^*)$ 在 $C$ 上的投影，由投影定理有：
+\[
+\left( \mathbf{x}^* - s \nabla f(\mathbf{x}^*) - \mathbf{x}^* \right)^\top (\mathbf{y} - \mathbf{x}^*) \leq 0, \quad \forall \mathbf{y} \in C.
+\]
+左端化简为：
+\[
+\left( - s \nabla f(\mathbf{x}^*) \right)^\top (\mathbf{y} - \mathbf{x}^*).
+\]
+于是不等式变为：
+\[
+\left( - s \nabla f(\mathbf{x}^*) \right)^\top (\mathbf{y} - \mathbf{x}^*) \leq 0.
+\]
+两边同除以 $-s$（因为 $s > 0$）得：
+\[
+\nabla f(\mathbf{x}^*)^\top (\mathbf{y} - \mathbf{x}^*) \geq 0, \quad \forall \mathbf{y} \in C.
+\]
+这正是 (1) 中驻点的定义。因此 $\mathbf{x}^*$ 是驻点。
+
+\subsection{梯度映射（The Gradient Mapping）}
+\textcolor{blue}{梯度映射}定义为
+\[
+G_L(\mathbf{x}) = L \left[ \mathbf{x} - P_C\left(\mathbf{x} - \frac{1}{L} \nabla f(\mathbf{x})\right) \right]
+\]
+其中 $L > 0$。\\
+在无约束情形下 $G_L(\mathbf{x}) = \nabla f(\mathbf{x})$。\\
+$G_L(\mathbf{x}) = \mathbf{0}$ 当且仅当 $\mathbf{x}$ 是 (P) 的驻点。这说明可以把 $\| G_L(\mathbf{x}) \|^2$ 视为一种\textcolor{blue}{最优性度量}。
+
+\subsection{引理（约束问题的充分下降引理，Sufficient decrease lemma for constrained problems）}
+设对某个 $L > 0$ 有 $f \in C_L^{1,1}(C)$，其中 $C$ 是闭凸集。
+则对任意 $\mathbf{x} \in C$ 与 $t \in \left( 0, \frac{2}{L} \right)$ 有：
+\[
+f(\mathbf{x}) - f\left( P_C\left( \mathbf{x} - t \nabla f(\mathbf{x}) \right) \right)
+\geq t \left( 1 - \frac{Lt}{2} \right) \left\| \frac{1}{t} \left( \mathbf{x} - P_C\left( \mathbf{x} - t \nabla f(\mathbf{x}) \right) \right) \right\|^2.
+\]
+
+\subsubsection{回顾（无约束问题的充分下降引理）}
+设对某个 $L > 0$ 有 $f \in C^{1,1}_L(D)$。则对任意 $\mathbf{x} \in \mathbb{R}^n$ 与 $t > 0$ 有
+\[
+f(\mathbf{x}) - f(\mathbf{x} - t \nabla f(\mathbf{x})) \geq t \left( 1 - \frac{L t}{2} \right) \| \nabla f(\mathbf{x}) \|^2.
+\]
+
+\subsection{梯度投影法的收敛性（Convergence of the Gradient Projection Method）}
+设 $\{ \mathbf{x}_k \}$ 是用梯度投影法求解问题 (P) 所生成的序列，步长取常数 $\bar{t} \in \left( 0, \frac{2}{L} \right)$（其中 $L$ 是 $\nabla f$ 的 Lipschitz 常数）或采用回溯步长策略。假设 $f$ 有下界。则
+\begin{enumerate}
+    \item 序列 $\{ f(\mathbf{x}_k) \}$ 单调不增。
+    \item 当 $k \to \infty$ 时 $G_d(\mathbf{x}_k) \to 0$，其中
+    \[
+    d =
+    \begin{cases}
+    \frac{1}{\bar{t}} & \text{常数步长,} \\
+    \frac{1}{s} & \text{回溯法.}
+    \end{cases}
+    \]
+\end{enumerate}
+
+\subsection{定理（函数值序列的收敛速度，Rate of convergence of the sequence of function values）}
+考虑问题
+\[
+(P) \quad \min \quad f(\mathbf{x}) \quad \text{s.t.} \quad \mathbf{x} \in C,
+\]
+其中 $C$ 是非空闭凸集，$f \in C_L^{1,1}(C)$ 且在 $C$ 上凸。设 $\{ \mathbf{x}_k \}_{k \geq 0}$ 由梯度投影法（GPM）以常数步长 $t_k = \bar{t} \in \left( 0, \frac{1}{L} \right]$ 求解 (P) 生成。假设最优解集 $X^*$ 非空，$f^*$ 为 (P) 的最优值。则
+\begin{enumerate}
+    \item 对任意 $k \geq 0$ 与 $\mathbf{x}^* \in X^*$，
+    \[
+    2 \bar{t} \left( f(\mathbf{x}_{k+1}) - f(\mathbf{x}^*) \right) \leq \|\mathbf{x}_k - \mathbf{x}^*\|^2 - \|\mathbf{x}_{k+1} - \mathbf{x}^*\|^2,
+    \]
+    \item 对任意 $n \geq 1$：
+    \[
+    f(\mathbf{x}_n) - f^* \leq \frac{\|\mathbf{x}_0 - \mathbf{x}^*\|^2}{2 \bar{t} n}.
+    \]
+\end{enumerate}
+
+\subsection{定理（梯度投影法所生成序列的收敛性，Convergence of the sequence generated by the gradient projection method）}
+在上一定理的相同设定下，梯度投影法以常数步长 $t_k = \bar{t} \in \left( 0, \frac{1}{L} \right]$ 生成的序列 $\{ \mathbf{x}_k \}_{k \geq 0}$ 收敛到一个最优解。
+
+\subsection{稀疏约束问题（Sparsity Constrained Problems）}
+稀疏约束问题为
+\[
+(S) \quad \min \quad f(\mathbf{x}) \quad \text{s.t.} \quad \|\mathbf{x}\|_0 \leq s,
+\]
+\begin{itemize}
+    \item $f : \mathbb{R}^n \to \mathbb{R}$ 是有下界的连续可微函数。
+    \item $s > 0$ 是小于 $n$ 的整数。
+    \item $\|\mathbf{x}\|_0$ 是 $\mathbf{x}$ 的 $\ell_0$ 范数，即 $\mathbf{x}$ 中非零分量的个数。
+    \item 我们并不假设 $f$ 是凸函数；约束集当然也不是凸集。
+\end{itemize}
+
+\subsubsection{记号（Notation）}
+\begin{itemize}
+    \item $\mathcal{I}_1(\mathbf{x}) \equiv \{ i : x_i \neq 0 \}$ —— 支撑集。
+    \item $\mathcal{I}_0(\mathbf{x}) \equiv \{ i : x_i = 0 \}$ —— 非支撑集。
+    \item $C_s = \{ \mathbf{x} : \|\mathbf{x}\|_0 \leq s \}$。
+    \item 对向量 $\mathbf{x} \in \mathbb{R}^n$ 与 $i \in \{ 1, 2, \dots, n \}$，$\mathbf{x}$ 中第 $i$ 大的绝对值分量记作 $M_i(\mathbf{x})$。
+\end{itemize}
+
+\subsection{定义（基本可行性，Basic Feasibility）}
+向量 $\mathbf{x}^* \in C_s$ 称为 (P) 的基本可行（BF）向量，若：
+\begin{enumerate}
+    \item 当 $\|\mathbf{x}^*\|_0 < s$ 时，$\nabla f(\mathbf{x}^*) = 0$；\\
+    即 $\mathbf{x}^*$ 是无约束意义下的临界点。
+    \item 当 $\|\mathbf{x}^*\|_0 = s$ 时，对所有 $i \in \mathcal{I}_1(\mathbf{x}^*)$ 有 $\frac{\partial f}{\partial x_i}(\mathbf{x}^*) = 0$。\\
+    即只要求非零方向上的梯度为 0，保证在这些方向上没有进一步优化的余地。
+\end{enumerate}
+
+\subsection{定理（BF 是必要最优性条件，BF is a necessary optimality condition）}
+设 $\mathbf{x}^*$ 是 (P) 的最优解，则 $\mathbf{x}^*$ 是 BF 向量。
+
+\subsection{定义（L-稳定性，L-stationarity）}
+向量 $\mathbf{x}^* \in C_s$ 称为 (S) 的 \textcolor{blue}{L-驻点（L-stationary point）}，若它满足关系
+\[
+\text{[NC}_L\text{]} \quad \mathbf{x}^* \in P_{C_s} \left( \mathbf{x}^* - \frac{1}{L} \nabla f(\mathbf{x}^*) \right).
+\]
+
+\subsection{引理（L-稳定性的显式重述，Explicit Reformulation of L-stationarity）}
+对任意 $L > 0$，$\mathbf{x}^*$ 满足 [NC$_L$] 当且仅当 $\|\mathbf{x}^*\|_0 \leq s$ 且
+\[
+\left| \frac{\partial f}{\partial x_i}(\mathbf{x}^*) \right|
+\begin{cases}
+    \leq L M_s(\mathbf{x}^*) & \text{若 } i \in \mathcal{I}_0(\mathbf{x}^*), \\
+    = 0 & \text{若 } i \in \mathcal{I}_1(\mathbf{x}^*),
+\end{cases} \tag{6}
+\]
+
+\subsection{定理（Theorem）}
+设 $f \in C_{L_f}^{1,1} \subseteq \mathbb{R}^n$ 且 $L > L_f$。设 $\mathbf{x}^*$ 是 (S) 的最优解，则 $\mathbf{x}^*$ 是 $L$-驻点。
+
+\subsection{迭代硬阈值法（The Iterative Hard-Thresholding, IHT）}
+\begin{algorithm}[H]
+\caption{IHT 方法（The IHT method）}
+\begin{algorithmic}[1]
+    \State \textbf{输入：} 常数 $L \geq L_f$。
+    \State \textbf{初始化：} 选取 $\mathbf{x}_0 \in C_s$。
+    \State \textbf{一般步：} $\mathbf{x}^{k+1} \in P_{C_s} \left( \mathbf{x}^k - \frac{1}{L} \nabla f(\mathbf{x}^k) \right), \quad (k = 0, 1, 2, \dots)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{定理（IHT 的收敛性，convergence of IHT）}
+设 $f \in C_{L_f}^{1,1}$，$\{ \mathbf{x}^k \}_{k \geq 0}$ 是 IHT 方法以步长 $\frac{1}{L}$（$L > L_f$）生成的序列。则 $\{ \mathbf{x}^k \}_{k \geq 0}$ 的任意聚点都是 $L$-驻点。
+

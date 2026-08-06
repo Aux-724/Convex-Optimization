@@ -1,0 +1,232 @@
+\section{对偶性（Duality）}
+
+\subsection{定义（Definition）}
+\[
+\begin{aligned}
+    f^* = \ & \min f(x) \\
+    \text{s.t.} \ & g_i(x) \leq 0, \quad i = 1, 2, \dots, m, \\
+    & h_j(x) = 0, \quad j = 1, 2, \dots, p, \\
+    & x \in X
+\end{aligned}
+\tag{1}
+\]
+
+其中 $f$、$g_i$、$h_j$（$i = 1, 2, \dots, m$，$j = 1, 2, \dots, p$）是定义在集合 $X \subseteq \mathbb{R}^n$ 上的函数。
+
+问题 (1) 称为\textcolor{blue}{原问题（primal problem）}。
+
+\textcolor{blue}{对偶目标函数} $q : \mathbb{R}_+^m \times \mathbb{R}^p \to \mathbb{R} \cup \{-\infty\}$ 定义为
+\[
+q(\lambda, \mu) = \min_{x \in X} L(x, \lambda, \mu).\tag{2}
+\]
+
+对偶目标函数的定义域为
+\[
+\operatorname{dom}(q) = \{(\lambda, \mu) \in \mathbb{R}_+^m \times \mathbb{R}^p : q(\lambda, \mu) > -\infty\}.
+\]
+
+\textcolor{blue}{对偶问题（dual problem）}为
+\[
+q^* = \max q(\lambda, \mu) \quad \text{s.t.} \quad (\lambda, \mu) \in \operatorname{dom}(q). \tag{3}
+\]
+
+
+\subsection{定理（Theorem）}
+考虑问题 (1)，其中 $f$、$g_i$、$h_j$（$i = 1, 2, \dots, m$，$j = 1, 2, \dots, p$）是定义在集合 $X \subseteq \mathbb{R}^n$ 上的函数，$q$ 是 (2) 中定义的对偶函数。则
+
+\begin{itemize}
+    \item[(a)] $\operatorname{dom}(q)$ 是凸集。
+    \item[(b)] $q$ 在 $\operatorname{dom}(q)$ 上是凹函数。
+\end{itemize}
+
+\subsection{弱对偶定理（The Weak Duality Theorem）}
+考虑原问题 (1) 及其对偶问题 (3)。则
+\[
+q^* \leq f^*,
+\]
+
+其中 $f^*$、$q^*$ 分别是原问题与对偶问题的最优值。
+
+\subsubsection{备注（Remark）}
+
+对任意 \(\lambda \geq 0\) 与任意 \(\nu\)，若 \(x\) 是原问题的可行解（即满足 \(g_i(x) \leq 0\) 与 \(h_j(x) = 0\)），则
+
+\[
+L(x, \lambda, \nu) = f(x) + \sum_i \lambda_i g_i(x) + \sum_j \nu_j h_j(x) \leq f(x)
+\]
+
+因为当 \(x\) 可行时 \(\lambda_i g_i(x) \leq 0\) 且 \(\nu_j h_j(x) = 0\)，故对任意可行的 \(x\) 有
+
+\[
+L(x, \lambda, \nu) \leq f(x).
+\]
+
+对所有可行解取下确界（即得到原问题的最优值 \(p^*\)），可得
+
+\[
+g(\lambda, v) \triangleq
+\inf_{x} L(x, \lambda, \nu) \leq p^*.
+\]
+
+\subsection{余正锥（Copositive cone）}
+定义：
+\[
+C = \{ X \in S^n \mid v^T X v \geq 0,\ \forall v \in \mathbb{R}^n_+ \}
+\]
+
+\begin{itemize}
+  \item $S^n$ 表示所有 $n \times n$ \textbf{对称矩阵}的集合。
+  \item $\mathbb{R}_+^n = \{ v \in \mathbb{R}^n \mid v_i \geq 0,\ i = 1, \dots, n \}$ 表示\textbf{非负向量}的集合。
+  \item $v^T X v \geq 0$ 表示矩阵 $X$ 沿所有非负方向（即半空间的交）都是半正定的。
+\end{itemize}
+
+\textbf{注意：} 余正锥不同于通常的半正定（PSD）锥。后者要求对所有 $v \in \mathbb{R}^n$ 都有 $v^T X v \geq 0$，而余正锥只要求对非负向量 $v$ 成立。
+
+\bigskip
+
+对固定的 $v \in \mathbb{R}_+^n$，定义半空间：
+\[
+H_v = \{ X \in S^n \mid v^T X v \geq 0 \}
+\]
+
+\begin{itemize}
+  \item 则 $C = \bigcap_{v \in \mathbb{R}_+^n} H_v$：余正锥是这些半空间的交，因而是\textbf{凸的}、\textbf{闭的}、是一个\textbf{锥}，并且是\textbf{尖的（pointed）}。
+\end{itemize}
+
+\bigskip
+
+\subsubsection{余正锥的对偶锥 $C^*$}
+
+定义：
+\[
+C^* = \{ Y \in S^n \mid \langle X, Y \rangle \geq 0,\ \forall X \in C \}
+\]
+
+其中内积定义为 $\langle X, Y \rangle = \mathrm{trace}(XY) = \sum_{i,j} X_{ij} Y_{ij}$。
+
+\bigskip
+
+\subsection{完全正锥（Completely positive cone, CP）}
+
+\[
+CP = \left\{ Y \in S^n \mid Y = \sum_{k=1}^m u_k u_k^T,\ u_k \in \mathbb{R}_+^n \right\}
+\]
+
+\begin{itemize}
+  \item 等价地，$Y = U U^T$，其中 $U$ 的每一列都非负。
+  \item 容易验证 $CP \subseteq S_+^n \subseteq C$。
+\end{itemize}
+
+\bigskip
+
+\subsection{$CP = C^*$ 的证明}
+
+(i) $CP \subseteq C^*$
+\begin{itemize}
+  \item 取 $Y \in CP$，则 $Y = \sum_k u_k u_k^T$。
+  \item 对任意 $X \in C$，
+  \[
+  \langle X, Y \rangle = \sum_k \mathrm{trace}(X u_k u_k^T) = \sum_k u_k^T X u_k \geq 0,
+  \]
+  因为 $X \in C$ 蕴含 $u_k^T X u_k \geq 0$。
+  \item 因此 $Y \in C^*$。
+\end{itemize}
+
+(ii) $C^* \subseteq CP$
+\begin{itemize}
+  \item 反证法：设 $Y \in C^*$ 但 $Y \notin CP$。
+  \item 由分离定理，存在某个 $X \in S_+^n \subseteq C$ 使得 $\langle X, Y \rangle < 0$。
+  \item 这与 $X \in C$（即对所有 $v \geq 0$ 有 $v^T X v \geq 0$）矛盾。
+  \item 因此这样的 $Y$ 不存在，即 $C^* \subseteq CP$。
+\end{itemize}
+
+
+
+
+
+
+
+\subsection{定理（支撑超平面定理，Supporting Hyperplane Theorem）}
+设 $C \subseteq \mathbb{R}$ 为凸集，$\mathbf{y} \notin C$。则存在 $\mathbf{0} \neq \mathbf{p} \in \mathbb{R}^n$ 使得
+\[
+\mathbf{p}^T \mathbf{x} \leq \mathbf{p}^T \mathbf{y} \quad \text{对任意} \quad \mathbf{x} \in C.
+\]
+
+\subsection{两个凸集的分离（Separation of Two Convex Sets）}
+
+设 $C_1, C_2 \subseteq \mathbb{R}^n$ 是两个非空凸集且 $C_1 \cap C_2 = \emptyset$。则存在 $0 \neq \mathbf{p} \in \mathbb{R}^n$ 使得
+\[
+\mathbf{p}^\top \mathbf{x} \leq \mathbf{p}^\top \mathbf{y} \quad \text{对任意 } \mathbf{x} \in C_1, \ \mathbf{y} \in C_2.
+\]
+
+\subsection{非线性 Farkas 引理（The Nonlinear Farkas' Lemma）}
+设 $X \subseteq \mathbb{R}^n$ 为凸集，$f, g_1, g_2, \dots, g_m$ 是 $X$ 上的凸函数。假设存在 $\hat{x} \in X$ 使得
+\[
+g_1(\hat{x}) < 0, \ g_2(\hat{x}) < 0, \ \dots, \ g_m(\hat{x}) < 0.
+\]
+
+设 $c \in \mathbb{R}$。则下列两个命题等价：
+\begin{itemize}
+    \item[(a)] 下述蕴含关系成立：
+    \[
+    \mathbf{x} \in X, \ g_i(\mathbf{x}) \leq 0, \ i = 1, 2, \dots, m \implies f(\mathbf{x}) \geq c.
+    \]
+    \item[(b)] 存在 $\lambda_1, \lambda_2, \dots, \lambda_m \geq 0$ 使得
+    \[
+    \min_{\mathbf{x} \in X} \left\{ f(\mathbf{x}) + \sum_{i=1}^m \lambda_i g_i(\mathbf{x}) \right\} \geq c. \tag{5}
+    \]
+\end{itemize}
+
+\subsection{凸不等式约束问题的强对偶（Strong Duality of Convex Problems with Inequality Constraints）}
+考虑优化问题
+\[
+\begin{aligned}
+    f^* = \ & \min f(\mathbf{x}) \\
+    & \text{s.t.} \quad g_i(\mathbf{x}) \leq 0, \ i = 1, 2, \dots, m,\\
+    & \mathbf{x} \in X
+\end{aligned} \tag{7}
+\]
+
+其中 $X$ 是凸集，$f, g_i, \ i = 1, 2, \dots, m$ 是 $X$ 上的凸函数。假设存在 $\hat{\mathbf{x}} \in X$ 使得 $g_i(\hat{\mathbf{x}}) < 0, \ i = 1, 2, \dots, m$。若问题 (7) 的最优值有限，则
+\begin{itemize}
+    \item[(a)] 对偶问题的最优值可以取到；
+    \item[(b)] $f^* = q^*$。
+\end{itemize}
+
+\subsection{互补松弛条件（Complementary Slackness Conditions）}
+考虑优化问题
+\[
+f^* = \min\{f(\mathbf{x}) : g_i(\mathbf{x}) \leq 0, \, i = 1, 2, \dots, m, \, \mathbf{x} \in X\}, \tag{8}
+\]
+并假设 $f^* = q^*$，其中 $q^*$ 是对偶问题的最优值。设 $\mathbf{x}^*, \lambda^*$ 分别是原问题与对偶问题的可行解。则 $\mathbf{x}^*, \lambda^*$ 分别是原问题与对偶问题的\textbf{\textcolor{blue}{最优}}解，当且仅当
+\[
+\mathbf{x}^* \in \argmin_{\mathbf{x} \in X} L(\mathbf{x}, \lambda^*), \tag{9}
+\]
+\[
+\lambda_i^* g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m. \tag{10}
+\]
+
+\subsection{更一般的强对偶定理（A More General Strong Duality Theorem）}
+考虑优化问题
+\[
+\begin{aligned}
+f^* = & \min_{\mathbf{x} \in \mathbf{X}} f(\mathbf{x}) \\
+\text{s.t.} \quad
+& g_i(\mathbf{x}) \leq 0, \quad i = 1, 2, \dots, m, \\
+& h_j(\mathbf{x}) \leq 0, \quad j = 1, 2, \dots, p, \\
+& s_k(\mathbf{x}) = 0, \quad k = 1, 2, \dots, q.\\
+& \mathbf{x} \in \mathbf{X}
+\end{aligned} \tag{11}
+\]
+
+
+其中 $X$ 是凸集，$f, g_i, \, i = 1, 2, \dots, m$ 是 $X$ 上的凸函数，函数 $h_j, s_k$ 是仿射函数。假设存在 $\hat{\mathbf{x}} \in \text{int}(X)$ 使得 $g_i(\hat{\mathbf{x}}) < 0, h_j(\hat{\mathbf{x}}) \leq 0, s_k(\hat{\mathbf{x}}) = 0$。则若问题 (11) 的最优值有限，对偶问题
+\[
+q^* = \max\{q(\lambda, \eta, \mu) : (\lambda, \eta, \mu) \in \text{dom}(q)\},
+\]
+的最优值可以取到，其中
+\[
+q(\lambda, \eta, \mu) = \min_{\mathbf{x} \in X} \left[ f(\mathbf{x}) + \sum_{i=1}^m \lambda_i g_i(\mathbf{x}) + \sum_{j=1}^p \eta_j h_j(\mathbf{x}) + \sum_{k=1}^q \mu_k s_k(\mathbf{x}) \right],
+\]
+且 $f^* = q^*$。
+

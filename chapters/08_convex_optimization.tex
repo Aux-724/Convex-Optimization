@@ -1,0 +1,840 @@
+\section{Convex Optimization}
+\subsection{Definition}
+A \textcolor{blue}{convex optimization} problem (or just a \textcolor{blue}{convex problem}) is a problem consisting of minimizing a convex function over a convex set:
+\[
+\begin{aligned}
+    &\min \quad f(\mathbf{x}) \\
+    &\text{s.t.} \quad \mathbf{x} \in C
+\end{aligned}
+\tag{1}
+\]
+
+\begin{itemize}
+    \item $C$: convex set.
+    \item $f$: convex function over $C$.
+\end{itemize}
+
+A \textcolor{blue}{functional form} of a convex problem can be written as
+\[
+\begin{aligned}
+    &\min \quad f(\mathbf{x}) \\
+    &\text{s.t.} \quad g_i(\mathbf{x}) \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, h_j(\mathbf{x}) = 0, \quad j = 1, 2, \dots, p.
+\end{aligned}
+\]
+
+\[
+f, g_1, \dots, g_m : \mathbb{R}^n \to \mathbb{R} \quad \text{are convex functions and} \quad
+h_1, h_2, \dots, h_p : \mathbb{R}^m \to \mathbb{R} \quad \text{are affine functions}.
+\]
+
+\subsection{Theorem (Global Minimum of Convex Function)}
+Let $f : C \to \mathbb{R}$ be a convex function defined on the convex set $C \subseteq \mathbb{R}^n$.  
+Let $\mathbf{x}^* \in C$ be a local minimum of $f$ over $C$.  
+Then $\mathbf{x}^*$ is a global minimum of $f$ over $C$.
+
+\subsection{Theorem}
+Let $f : C \to \mathbb{R}$ be a strictly convex function defined on the convex set $C$.  
+Let $\mathbf{x}^* \in C$ be a local minimum of $f$ over $C$.  
+Then $\mathbf{x}^*$ is a strict global minimum of $f$ over $C$.
+
+\subsection{Theorem (Optimal Solution)}
+Let $f : C \to \mathbb{R}$ be a convex function defined on the convex set $C \subseteq \mathbb{R}^n$.  
+Then the set of optimal solutions of the problem
+\[
+\min \{ f(\mathbf{x}) : \mathbf{x} \in C \}
+\]
+
+is convex. If, in addition, $f$ is strictly convex over $C$, then there exists at most one optimal solution of the problem.
+
+\subsubsection*{Proof}
+\textbf{Part I: The optimal solution set is convex}
+
+\textbf{Goal:} Prove that the optimal solution set $S = \{\mathbf{x} \in C : f(\mathbf{x}) = f^*\}$ is convex, where $f^* = \min\{f(\mathbf{x}) : \mathbf{x} \in C\}$.
+
+\textbf{Proof:}
+
+\begin{enumerate}
+    \item \textbf{Define the optimal solution set:}\\
+    Let $S = \{\mathbf{x} \in C : f(\mathbf{x}) = f^*\}$, where $f^* = \min\{f(\mathbf{x}) : \mathbf{x} \in C\}$.
+    
+    \item \textbf{Choose any two points:}\\
+    Let $\mathbf{x}_1, \mathbf{x}_2 \in S$.
+
+    \item \textbf{Consider an arbitrary convex combination:}\\
+    For any $\lambda \in [0, 1]$, let
+    \[
+    \mathbf{x}_\lambda = \lambda \mathbf{x}_1 + (1 - \lambda) \mathbf{x}_2.
+    \]
+    Since $C$ is convex, $\mathbf{x}_\lambda \in C$.
+
+    \item \textbf{Apply the definition of convexity:}\\
+    Since $f$ is convex,
+    \[
+    f(\mathbf{x}_\lambda) \leq \lambda f(\mathbf{x}_1) + (1 - \lambda) f(\mathbf{x}_2).
+    \]
+    Because $\mathbf{x}_1, \mathbf{x}_2 \in S$, we have $f(\mathbf{x}_1) = f(\mathbf{x}_2) = f^*$, and hence
+    \[
+    f(\mathbf{x}_\lambda) \leq \lambda f^* + (1 - \lambda) f^* = f^*.
+    \]
+
+    \item \textbf{Establish optimality:}\\
+    Since $f^*$ is the minimum value,
+    \[
+    f(\mathbf{x}_\lambda) \geq f^*.
+    \]
+    Combining the two inequalities gives
+    \[
+    f(\mathbf{x}_\lambda) = f^*.
+    \]
+    Therefore, $\mathbf{x}_\lambda \in S$.
+
+    \item \textbf{Conclusion:}\\
+    Every convex combination of two optimal solutions remains in $S$, so $S$ is convex.
+\end{enumerate}
+
+\textbf{Part II: Strict convexity implies uniqueness}
+
+\textbf{Goal:} If $f$ is strictly convex on $C$, show that the optimization problem
+\[
+\min \{f(\mathbf{x}) : \mathbf{x} \in C\}
+\]
+
+has at most one optimal solution.
+
+\textbf{Proof:}
+
+\begin{enumerate}
+    \item \textbf{Assume that two distinct optimal solutions exist:}\\
+    Suppose $\mathbf{x}_1, \mathbf{x}_2 \in S$ and $\mathbf{x}_1 \neq \mathbf{x}_2$.
+
+    \item \textbf{Consider the midpoint:}\\
+    Let $\lambda = \frac{1}{2}$. Then
+    \[
+    \mathbf{x}_\lambda = \frac{1}{2} \mathbf{x}_1 + \frac{1}{2} \mathbf{x}_2.
+    \]
+    Since $C$ is convex, $\mathbf{x}_\lambda \in C$.
+
+    \item \textbf{Apply strict convexity:}\\
+    Since $f$ is strictly convex,
+    \[
+    f(\mathbf{x}_\lambda) < \frac{1}{2} f(\mathbf{x}_1) + \frac{1}{2} f(\mathbf{x}_2).
+    \]
+    Since $\mathbf{x}_1, \mathbf{x}_2 \in S$, we have $f(\mathbf{x}_1) = f(\mathbf{x}_2) = f^*$, so
+    \[
+    f(\mathbf{x}_\lambda) < \frac{1}{2} f^* + \frac{1}{2} f^* = f^*.
+    \]
+
+    \item \textbf{Derive a contradiction:}\\
+    This contradicts the minimality of $f^*$ because $\mathbf{x}_\lambda \in C$ and
+    \[
+    f(\mathbf{x}_\lambda) < f^*,
+    \]
+    Thus $\mathbf{x}_\lambda$ is feasible and has an objective value smaller than $f^*$, contradicting the definition of $f^*$.
+
+    \item \textbf{Conclusion:}\\
+    Therefore, two distinct optimal solutions cannot exist, and the optimal solution is unique when $f$ is strictly convex.
+\end{enumerate}
+
+
+\subsection{Linear Programming}
+\[
+\text{(LP):} \quad 
+\begin{aligned}
+    &\min \quad \mathbf{c}^\top \mathbf{x} \\
+    &\text{s.t.} \quad \mathbf{A} \mathbf{x} \leq \mathbf{b} \\
+    &\quad \quad \, \mathbf{B} \mathbf{x} = \mathbf{g}
+\end{aligned}
+\]
+
+When the feasible set $C$ is compact (i.e., closed and bounded) and nonempty, \textbf{the Weierstrass theorem} guarantees that the convex optimization problem has at least one optimal solution.
+
+\subsection{Convex quadratic problems}
+\[
+\begin{aligned}
+    &\min \quad \mathbf{x}^\top \mathbf{Q} \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} \\
+    &\text{s.t.} \quad \mathbf{A} \mathbf{x} \leq \mathbf{c}
+\end{aligned}
+\]
+\[
+\mathbf{Q} \in \mathbb{R}^{n \times n} \quad \text{is positive semidefinite}, \quad 
+\mathbf{b} \in \mathbb{R}^n, \quad \mathbf{A} \in \mathbb{R}^{m \times n}, \quad \mathbf{c} \in \mathbb{R}^m.
+\]
+
+\subsection{Conic Programming}
+Conic programming is a special type of convex optimization problem, whose standard form is usually written as
+
+\[
+\begin{aligned}
+    \min_{x \in \mathbb{R}^n} \quad & c^T x \\
+    \text{s.t.} \quad & Ax = b, \\
+    & x \in \mathcal{K},
+\end{aligned}
+\]
+
+where:
+
+\begin{itemize}
+    \item \( x \in \mathbb{R}^n \) is the decision variable;
+    \item \( c \in \mathbb{R}^n \) is the coefficient vector of the objective function;
+    \item \( A \in \mathbb{R}^{m \times n} \) and \( b \in \mathbb{R}^m \) define the linear equality constraints;
+    \item \( \mathcal{K} \) is a convex cone, meaning that if \( x \in \mathcal{K} \) and \( \alpha \geq 0 \), then \( \alpha x \in \mathcal{K} \), and for any \( x, y \in \mathcal{K} \), we have \( x + y \in \mathcal{K} \).
+\end{itemize}
+
+\subsubsection{Uniformity and Generalization:}
+
+The form of conic programming problems covers many common convex optimization problems. For example:
+
+\begin{itemize}
+    \item When \( \mathcal{K} = \mathbb{R}^n_+ \), the problem reduces to a standard \textbf{linear programming problem}.
+    \item When \( \mathcal{K} \) is a second-order cone, i.e., 
+    \[
+    \mathcal{Q} = \{(t, x) \in \mathbb{R} \times \mathbb{R}^{n-1} \mid \|x\|_2 \leq t\},
+    \]
+    
+    the problem becomes a \textbf{second-order cone programming (SOCP) problem}.
+    \item When \( \mathcal{K} \) is a semidefinite cone, i.e.,
+    \[
+    \mathcal{S}^n_+ = \{X \in \mathbb{R}^{n \times n} \mid X = X^T, X \succeq 0\},
+    \]
+    
+    the problem becomes a \textbf{semidefinite programming (SDP) problem}.
+\end{itemize}
+
+\subsection{Robust LP}
+
+Robust Linear Programming (Robust LP) mainly deals with situations where parameters in linear programming (LP) problems are uncertain. The general form is:
+
+\[
+\min_{x} \quad c^T x
+\]
+
+\[
+\text{s.t.} \quad a_i^T x \leq b_i, \quad i = 1, \dots, m
+\]
+
+where \( a_i \) are \textbf{uncertain parameters}.
+
+To ensure that the decision variable \( x \) satisfies the constraints under all possible scenarios, we typically consider the \textbf{worst-case} scenario for each constraint:
+
+\[
+\max_{a_i \in \mathcal{E}_i} a_i^T x \leq b_i,
+\]
+
+which means we need to find the most difficult-to-satisfy coefficient \( a_i \) in the given set \( \mathcal{E}_i \).
+
+\subsubsection{Example 1 When the uncertainty set is an \textbf{ellipsoid}}
+
+When the uncertainty set is an ellipsoid, it is typically defined as:
+
+\[
+\mathcal{E}_i = \{a_i \mid a_i = \bar{a}_i + P_i u, \ \| u \|_2 \leq 1\}
+\]
+
+where:
+\begin{itemize}
+    \item \( \bar{a}_i \) is the nominal value of the parameter;
+    \item \( P_i \) is the matrix defining the uncertainty ellipsoid;
+    \item \( u \) is an arbitrary unit vector within a unit ball, describing the range of parameter uncertainty.
+\end{itemize}
+
+Through computation, we obtain:
+
+\[
+\max_{\| u \|_2 \leq 1} (\bar{a}_i + P_i u)^T x = \bar{a}_i^T x + \| P_i^T x \|_2.
+\]
+
+Thus, the original problem can be reformulated as a \textbf{second-order cone} constraint:
+
+\[
+\bar{a}_i^T x + \| P_i^T x \|_2 \leq b_i.
+\]
+
+\subsubsection{Example 2 \textbf{Probability}-based constraints}
+
+Consider the following probabilistic problem:
+
+\[
+\min_{x} \quad c^T x
+\]
+
+\[
+\text{s.t.} \quad \mathbb{P}(a_i^T x \leq b_i) \geq \eta.
+\]
+
+Assume that the random variable \( a_i \) follows a normal distribution:
+
+\[
+a_i \sim \mathcal{N}(\bar{a}_i, \Sigma_i).
+\]
+
+This means
+
+\[
+\mathbb{P} \left( \frac{b_i - \bar{a}_i^T x}{\sqrt{x^T \Sigma_i x}} \geq z \right) = \Phi(z) \geq \eta.
+\]
+
+Rearranging, we obtain the deterministic equivalent form of the probabilistic constraint:
+
+\[
+\frac{b_i - \bar{a}_i^T x}{\sqrt{x^T \Sigma_i x}} \geq \Phi^{-1}(\eta),
+\]
+
+which leads to:
+
+\[
+\bar{a}_i^T x + \Phi^{-1}(\eta) \| \Sigma_i^{\frac{1}{2}} x \|_2 \leq b_i.
+\]
+
+Again, we obtain a \textbf{second-order cone} constraint.
+
+
+
+\subsection{Quadratically Constrained Quadratic Problems:}
+\[
+\begin{aligned}
+    &\text{(QCQP)} \quad \min \quad \mathbf{x}^\top \mathbf{A}_0 \mathbf{x} + 2 \mathbf{b}_0^\top \mathbf{x} + c_0 \\
+    &\text{s.t.} \quad \mathbf{x}^\top \mathbf{A}_i \mathbf{x} + 2 \mathbf{b}_i^\top \mathbf{x} + c_i \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, \mathbf{x}^\top \mathbf{A}_j \mathbf{x} + 2 \mathbf{b}_j^\top \mathbf{x} + c_j = 0, \quad j = m + 1, m + 2, \dots, m + p.
+\end{aligned}
+\]
+\[
+\mathbf{A}_0, \dots, \mathbf{A}_{m+p} - n \times n \, \text{symmetric}, \quad 
+\mathbf{b}_0, \dots, \mathbf{b}_{m+p} \in \mathbb{R}^n, \quad 
+c_0, \dots, c_{m+p} \in \mathbb{R}.
+\]
+
+QCQPs are not necessarily convex problems. When there are no equality constraints $(p = 0)$ and all the matrices are positive semidefinite:  
+
+$\mathbf{A}_i \succeq 0, \quad i = 0, 1, \dots, m$, the problem is convex, and is therefore called a \textcolor{blue}{convex QCQP}.
+
+\subsection{Relaxation of QCQP}
+
+\[
+\begin{aligned}
+    &\min_{x \in \mathbb{R}^n} && x^T Q_0 x, \\
+    &\text{subject to} && x^T Q_i x \leq b_i, \quad i = 1,2,\dots,m,
+\end{aligned}
+\]
+
+where  
+
+\begin{itemize}
+    \item \( Q_0, Q_1, \dots, Q_m \) are given symmetric matrices (sometimes nonsymmetric matrices are considered, but they are generally symmetrized using \( \frac{Q_i + Q_i^T}{2} \));
+    \item \( b_i \) are given scalars;
+    \item \( x \in \mathbb{R}^n \) is the optimization variable.
+\end{itemize}
+
+This is a \textbf{non-convex problem} (unless all \( Q_i \) are positive semidefinite and the objective function is convex), so solving it is generally difficult and classified as an NP-hard problem.
+
+\subsubsection{SDP Relaxation}
+To better handle this problem, a common approach is to "lift" the vector \( x \) to a matrix \( X \), defining  
+
+\[
+X = xx^T.
+\]
+
+Thus, the original quadratic form can be expressed using the \textbf{matrix inner product}:  
+
+\[
+x^T Q_i x = \langle Q_i, xx^T \rangle = \langle Q_i, X \rangle.
+\]
+
+As a result, the original problem can be rewritten as  
+
+\[
+\min \quad \langle Q_0, X \rangle,
+\]
+
+subject to  
+
+\[
+\langle Q_i, X \rangle \leq b_i, \quad i = 1, \dots, m,
+\]
+
+\[
+X = xx^T.
+\]
+
+However, the key constraint is \( X = xx^T \), which also implies:  
+
+\begin{enumerate}
+    \item \( X \) is positive semidefinite: \( X \succeq 0 \) (since all eigenvalues of \( xx^T \) are non-negative).
+    \item \( \operatorname{rank}(X) = 1 \), because the rank of \( X \) is equal to the dimension of vector \( x \), which is 1.
+\end{enumerate}
+
+\textbf{Relaxation Approach}  
+
+In the process of semidefinite relaxation (SDP relaxation), we often keep only the constraint \( X \succeq 0 \) and remove the rank constraint \( \operatorname{rank}(X) = 1 \). This leads to a tractable \textbf{semidefinite program}:  
+
+\[
+\min_{X \in \mathbb{R}^{n \times n}} \quad \langle Q_0, X \rangle,
+\]
+
+subject to  
+
+\[
+\langle Q_i, X \rangle \leq b_i, \quad i = 1, \dots, m,
+\]
+
+\[
+X \succeq 0.
+\]
+
+Since the rank constraint is removed, the new problem becomes a \textbf{convex optimization problem} (SDP), which can be efficiently solved using many existing algorithms, such as interior-point methods.
+
+\subsubsection{Effect of Removing the Rank Constraint}
+\begin{itemize}
+    \item \textbf{Advantage}: The resulting SDP is a convex optimization problem that can be solved in polynomial time, making it easier to handle than the original QCQP.
+    \item \textbf{Disadvantage}: After removing the rank constraint, the resulting solution $X^*$ need not satisfy $\operatorname{rank}(X^*) = 1$. In other words, the optimal solution of the relaxation may not be expressible directly as $x^*(x^*)^T$, so a feasible solution $x^*$ of the original problem may not be recovered directly.
+\end{itemize}
+
+Therefore, a semidefinite relaxation generally provides only a \textbf{lower bound for a minimization problem} or an \textbf{upper bound for a maximization problem}. If the optimal solution happens to be a rank-one matrix, a corresponding vector $x^*$ can be recovered, yielding a globally optimal solution to the original problem. Otherwise, further \textbf{rounding} or heuristic methods are required.
+
+\subsection{SDP Reformulation of Spectral Norm Minimization Problem}
+
+\subsubsection{Original Problem}
+
+\[
+\min_{x \in \mathbb{R}^n} \|A(x)\|_2
+\]
+
+where the matrix \( A(x) \) depends linearly on \( x \):
+
+\[
+A(x) = A_0 + x_1 A_1 + \dots + x_n A_n.
+\]
+
+Here, \( \|A(x)\|_2 \) is the spectral norm of the matrix (i.e., the largest singular value).
+
+\subsubsection{Key Equivalences}
+
+\begin{itemize}
+    \item \textbf{Spectral norm and maximum eigenvalue}:
+    \[
+    \|A(x)\|_2 = \sigma_{\max}(A(x)) = \sqrt{\lambda_{\max}(A^T(x) A(x))}.
+    \]
+    \item \textbf{Introducing a relaxation variable} \( t \):
+    \[
+    \min \|A(x)\|_2 \quad \Longleftrightarrow \quad \min t \quad \text{s.t.} \quad \lambda_{\max}(A^T(x) A(x)) \leq t.
+    \]
+    \item \textbf{Equivalent Semidefinite Constraint}:
+    \[
+    \lambda_{\max}(A^T(x) A(x)) \leq t \quad \Longleftrightarrow \quad A^T(x) A(x) \preceq t I.
+    \]
+
+    (For a symmetric matrix $M$, $\lambda_{\max}(M) \leq c \Leftrightarrow M \preceq cI$.)
+\end{itemize}
+
+\subsubsection{Semidefinite Programming (SDP) Formulation}
+
+To obtain a standard SDP, we typically use:
+
+\[
+\min t, \quad \text{s.t.} \quad A^T(x) A(x) \preceq tI.
+\]
+
+Alternatively, using the \textbf{Schur complement}, the equivalent transformation is:
+
+\[
+\begin{bmatrix}
+tI & A(x) \\
+A^T(x) & tI
+\end{bmatrix} \succeq 0.
+\]
+
+\subsubsection{Final SDP Formulation}
+
+\[
+\min \quad t
+\]
+
+\[
+\text{s.t.} \quad 
+\begin{bmatrix}
+tI & A(x) \\
+A^T(x) & tI
+\end{bmatrix} \succeq 0, \quad t \geq 0.
+\]
+
+\subsection{Geometric Programming}
+\subsubsection{Problem Formulation}
+
+A typical geometric programming problem (taking minimization as an example) is usually written as:
+
+\[
+\begin{aligned}
+    &\min_{x \in \mathbb{R}_{++}^{n}} f_0(x) \\
+    &\text{subject to} \quad f_i(x) \leq 1, \quad i = 1,2,\dots,m, \\
+    &\quad \quad \quad \quad \quad h_j(x) = 1, \quad j = 1,2,\dots,p,
+\end{aligned}
+\]
+
+where:
+
+\begin{itemize}
+    \item \( f_0(x) \) and all inequality constraints \( f_i(x) \) are \textbf{posynomial} functions (see the definition below).
+    \item Equality constraints \( h_j(x) \) are \textbf{monomial} functions.
+    \item \( x \in \mathbb{R}_{++}^{n} \) means all components of \( x \) must be positive.
+\end{itemize}
+
+\subsubsection{Monomial and Posynomial}
+\textbf{1. Monomial}
+
+A monomial function has the form:
+
+\[
+f(x) = c x_1^{a_1} x_2^{a_2} \dots x_n^{a_n},
+\]
+
+where:
+\begin{itemize}
+    \item \( c > 0 \) is a positive constant;
+    \item \( a_i \in \mathbb{R} \) can be any real number;
+    \item The variables \( x_i \) must take positive values (\( x_i > 0 \)).
+\end{itemize}
+
+\textbf{2. Posynomial (Pos- means positive)}
+
+A posynomial function has the form:
+
+\[
+f(x) = \sum_{k=1}^{K} c_k x_1^{a_{1k}} x_2^{a_{2k}} \dots x_n^{a_{nk}},
+\]
+
+where:
+\begin{itemize}
+    \item Each term is a monomial;
+    \item Coefficients \( c_k > 0 \);
+    \item Exponents \( a_{ik} \in \mathbb{R} \);
+    \item Variables \( x_i \) must take positive values.
+\end{itemize}
+
+\textbf{Note:}
+\begin{itemize}
+    \item The definitions of "monomial" and "posynomial" here differ from traditional polynomials, as exponents \( a_i \) are not restricted to non-negative integers and can be any real number.
+    \item The prefix "pos-" in "posynomial" indicates that all term coefficients are positive.
+\end{itemize}
+
+\subsubsection{Transformation to a Convex Optimization Problem}
+
+Let \( y_i = \ln x_i \), then \( x_i = e^{y_i} \). By replacing all occurrences of \( x_i \) in posynomial or monomial functions with \( e^{y_i} \), the original multiplication and division expressions transform into addition and constants, which may enable the reformulation of the problem into a convex optimization problem.
+
+\textbf{Example:}
+\begin{itemize}
+    \item For a monomial function:
+
+    \[
+    f(x) = c x_1^{a_1} \dots x_n^{a_n}
+    \]
+
+    Taking the logarithm:
+
+    \[
+    \ln f(x) = \ln c + a_1 \ln x_1 + \dots + a_n \ln x_n = \ln c + a_1 y_1 + \dots + a_n y_n.
+    \]
+
+    This is a linear function in terms of \( y \).
+
+    \item For a posynomial function:
+
+    \[
+    f(x) = \sum_{k=1}^{K} c_k x_1^{a_{1k}} \dots x_n^{a_{nk}}
+    \]
+
+    Taking the logarithm:
+
+    \[
+    \ln f(x) = \ln \left( \sum_{k=1}^{K} c_k e^{a_{1k} y_1 + \dots + a_{nk} y_n} \right).
+    \]
+
+    This is a combination of logarithm and exponential functions, forming a \textbf{log-sum-exp} structure, which is a convex function in convex optimization.
+\end{itemize}
+
+\textbf{Transformation Steps:}
+\begin{itemize}
+    \item Convert inequality constraints \( f_i(x) \leq 1 \) into \( \ln f_i(x) \leq 0 \).
+    \item Convert equality constraints \( h_j(x) = 1 \) into \( \ln h_j(x) = 0 \).
+    \item The objective function \( \min f_0(x) \) can be transformed into \( \min \ln f_0(x) \) (since \( \ln \) is a monotonic function, minimization is equivalent).
+\end{itemize}
+
+Thus, the geometric programming problem is converted into a \textbf{convex optimization problem}, which can be solved using convex optimization techniques (e.g., interior-point methods).
+
+\subsection{Linear Fractional Programming}
+\textbf{Linear Fractional Programming} (LFP) refers to an optimization problem where the objective function is in a \textbf{linear fractional} form. For example:  
+\[
+\min_{x} \quad \frac{c^T x + d}{e^T x + f}, \quad \text{subject to} \quad Gx \leq h, Ax = b,
+\]
+
+where:  
+
+\(e^Tx +d > 0\)
+
+\begin{itemize}
+    \item Define $z=\frac{1}{e^T x+f}$, where $z \in \mathbb{R}_{+}(z>0)$.
+    \item Let $y=\frac{x}{e^T x+f}$, where $y \in \mathbb{R}^n$.
+\end{itemize}
+
+Since $y=\frac{x}{e^T x+f}$, $x=y\left(e^T x+f\right)$. Combining this with $z=\frac{1}{e^T x+f}$ gives $e^T x+f=\frac{1}{z}$. Thus, $x=y \cdot \frac{1}{z}$, i.e., $x=\frac{y}{z}$ when $z \neq 0$.
+
+After this change of variables, the original problem becomes the following linear program:
+
+$$
+\min c^T y+d z
+$$
+
+subject to:
+\begin{itemize}
+    \item $G y \leq h z$
+    \item $A y=b z$
+    \item $z>0$
+    \item $e^T y+f z=1$
+\end{itemize}
+
+
+\subsection{Chebyshev Center Problem}
+Given $m$ points $\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m$ in $\mathbb{R}^n$. The objective is to find the center of the minimum radius closed ball containing all the points.
+\[
+\begin{aligned}
+    &\min_{x, r} \quad r \\
+    &\text{s.t.} \quad \mathbf{a}_i \in B[\mathbf{x}, r], \quad i = 1, 2, \dots, n
+\end{aligned}
+\]
+
+\subsection{Portfolio Selection Problem}
+We are given $n$ assets numbered as $1, 2, \dots, n$.  Let $Y_j \, (j = 1, 2, \dots, n)$ be the random variable representing the return from asset $j$.  
+
+Assume the expected returns are known:
+\[
+\mu_j = E(Y_j), \quad j = 1, 2, \dots, n
+\]
+
+and that the covariances of all the pairs of variables are also known:
+\[
+\sigma_{i,j} = \operatorname{COV}(Y_i, Y_j), \quad i, j = 1, 2, \dots, n.
+\]
+
+Let $x_j \, (j = 1, 2, \dots, n)$ be the proportion of the budget invested in asset $j$. 
+
+The decision variables are constrained to satisfy $\mathbf{x} \in \Delta_n$. 
+
+The overall return is the random variable:
+\[
+R = \sum_{j=1}^n x_j Y_j,
+\]
+
+whose expectation and variance are given by:
+\[
+E(R) = \boldsymbol{\mu}^\top \mathbf{x}, \quad V(R) = \mathbf{x}^\top \mathbf{C} \mathbf{x},
+\]
+
+where
+\[
+\boldsymbol{\mu} = (\mu_1, \mu_2, \dots, \mu_n)^\top \quad \text{and} \quad \mathbf{C} \text{ is the covariance matrix:} \quad C_{i,j} = \sigma_{i,j}.
+\]
+
+\subsubsection{The Markowitz Model}
+Minimizing the risk under a minimal return level:
+\[
+\begin{aligned}
+    &\min \quad \mathbf{x}^\top \mathbf{C} \mathbf{x} \\
+    &\text{s.t.} \quad \boldsymbol{\mu}^\top \mathbf{x} \geq \alpha, \quad \mathbf{e}^\top \mathbf{x} = 1, \quad \mathbf{x} \geq 0
+\end{aligned}
+\]
+
+Maximize the expected return subject to a bounded risk constraint:
+\[
+\begin{aligned}
+    &\max \quad \boldsymbol{\mu}^\top \mathbf{x} \\
+    &\text{s.t.} \quad \mathbf{x}^\top \mathbf{C} \mathbf{x} \leq \beta, \quad \mathbf{e}^\top \mathbf{x} = 1, \quad \mathbf{x} \geq 0
+\end{aligned}
+\]
+
+A penalty approach:
+\[
+\begin{aligned}
+    &\min \quad -\boldsymbol{\mu}^\top \mathbf{x} + \gamma \left(\mathbf{x}^\top \mathbf{C} \mathbf{x}\right) \\
+    &\text{s.t.} \quad \mathbf{e}^\top \mathbf{x} = 1, \quad \mathbf{x} \geq 0
+\end{aligned}
+\]
+
+\subsection{The Orthogonal Projection Operator}
+Given a nonempty closed convex set $C$, the \textbf{orthogonal projection} operator 
+$P_C : \mathbb{R}^n \to C$ is defined by
+\[
+P_C(\mathbf{x}) = \arg\min \{ \|\mathbf{y} - \mathbf{x} \|^2 : \mathbf{y} \in C \}.
+\]
+
+\subsection{Theorem (The First Projection Theorem)}
+Let $C \subseteq \mathbb{R}^n$ be a nonempty closed and convex set. 
+
+Then for any $\mathbf{x} \in \mathbb{R}^n$, the orthogonal projection $P_C(\mathbf{x})$ exists and is unique.
+
+See Figure~\ref{fig:projection-obtuse-angle} for the geometry of $P_C$; the characterization proved there (the second projection theorem) is what makes most of the later arguments work.
+
+\subsection{Linear Classification}
+Suppose that we are given two types of points in $\mathbb{R}^n$: type A and type B points.
+\[
+\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_m \in \mathbb{R}^n \quad \text{- type A.}
+\]
+\[
+\mathbf{x}_{m+1}, \mathbf{x}_{m+2}, \dots, \mathbf{x}_{m+p} \in \mathbb{R}^n \quad \text{- type B.}
+\]
+
+The objective is to find a \textbf{linear separator}, which is a hyperplane of the form
+\[
+H(\mathbf{w}, \beta) = \left\{ \mathbf{x} \in \mathbb{R}^n : \mathbf{w}^{\top} \mathbf{x} + \beta = 0 \right\}
+\]
+
+for which the type A and type B points are in its opposite sides:
+\[
+\mathbf{w}^{\top} \mathbf{x}_i + \beta < 0, \quad i = 1, 2, \dots, m
+\]
+\[
+\mathbf{w}^{\top} \mathbf{x}_i + \beta > 0, \quad i = m+1, m+2, \dots, m+p
+\]
+
+\textbf{Underlying Assumption:} The two sets of points are \textbf{linearly separable}, meaning that the set of inequalities has a solution.
+
+The orientation of a half-space can be determined by testing the origin, or by noting that the half-space lies on the side opposite to the normal vector $\mathbf{a}$.
+
+\subsubsection{Lemma (Margin)}
+Let \( H(\mathbf{a}, b) = \left\{ \mathbf{x} \in \mathbb{R}^n : \mathbf{a}^{\top} \mathbf{x} = b \right\} \), where \( \mathbf{0} \neq \mathbf{a} \in \mathbb{R}^n \) and \( b \in \mathbb{R} \). Let \( \mathbf{y} \in \mathbb{R}^n \). Then the distance between \( \mathbf{y} \) and the set \( H \) is given by
+\[
+d(\mathbf{y}, H(\mathbf{a}, b)) = \frac{\left| \mathbf{a}^{\top} \mathbf{y} - b \right|}{\|\mathbf{a}\|}.
+\]
+
+\subsubsection{Mathematical Formulation}
+\[
+\max \left\{ \min_{i = 1, 2, \dots, m + p} \frac{\left| \mathbf{w}^{\top} \mathbf{x}_i + \beta \right|}{\|\mathbf{w}\|} \right\}
+\]
+\[
+\text{s.t.} \quad \mathbf{w}^{\top} \mathbf{x}_i + \beta < 0, \quad i = 1, 2, \dots, m
+\]
+\[
+\mathbf{w}^{\top} \mathbf{x}_i + \beta > 0, \quad i = m + 1, m + 2, \dots, m + p
+\]
+
+The problem has a degree of freedom in the sense that if $(\mathbf{w}, \beta)$ is an optimal solution, then so is any nonzero multiplier of it, that is, $(\alpha \mathbf{w}, \alpha \beta)$ for $\alpha \neq 0$. We can therefore decide that
+\[
+\min_{i = 1, 2, \dots, m + p} \left| \mathbf{w}^{\top} \mathbf{x}_i + \beta \right| = 1
+\]
+\textbf{Problem Reformulation:}
+
+Thus, the problem can be written as:
+\[
+\max \frac{1}{\| \mathbf{w} \|}
+\quad \text{s.t.} \quad \min_{i = 1, 2, \ldots, m + p} \left| \mathbf{w}^\top \mathbf{x}_i + \beta \right| = 1
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta < 0, \quad i = 1, 2, \ldots, m
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta > 0, \quad i = m + 1, m + 2, \ldots, m + p
+\]
+
+\textbf{Equivalent Quadratic Problem:}
+
+This can also be written as:
+\[
+\min \frac{1}{2} \| \mathbf{w} \|^2
+\quad \text{s.t.} \quad \min_{i = 1, 2, \ldots, m + p} \left| \mathbf{w}^\top \mathbf{x}_i + \beta \right| = 1
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta \leq -1, \quad i = 1, 2, \ldots, m
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta \geq 1, \quad i = m + 1, m + 2, \ldots, m + p
+\]
+
+\textbf{Dropping Redundant Constraints:}
+
+Since the first constraint can be dropped, the equivalent form becomes:
+\[
+\min \frac{1}{2} \| \mathbf{w} \|^2
+\quad \text{s.t.} \quad \mathbf{w}^\top \mathbf{x}_i + \beta \leq -1, \quad i = 1, 2, \ldots, m
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta \geq 1, \quad i = m + 1, m + 2, \ldots, m + p
+\]
+
+\subsection{Trust Region Subproblem (TRS) Reformulation as a Convex Optimization Problem}
+
+\subsubsection{Problem Definition: Trust Region Subproblem (TRS)}
+
+\textbf{Problem (TRS):}
+\[
+\begin{aligned}
+    &\min \quad \mathbf{x}^\top \mathbf{A} \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} + c \\
+    &\text{subject to} \quad \| \mathbf{x} \|^2 \leq 1
+\end{aligned}
+\]
+
+where:
+\begin{itemize}
+    \item \( \mathbf{A} \in \mathbb{R}^{n \times n} \) is a symmetric matrix.
+    \item \( \mathbf{b} \in \mathbb{R}^n \) is a vector.
+    \item \( c \in \mathbb{R} \) is a constant.
+\end{itemize}
+
+\textbf{Nonconvexity:} This problem is generally nonconvex unless \( \mathbf{A} \) is positive semidefinite.
+
+\subsubsection{Application of the Spectral Decomposition Theorem}
+
+\textbf{Spectral Decomposition:} Any symmetric matrix \( \mathbf{A} \) can be decomposed as:
+\[
+\mathbf{A} = \mathbf{U} \mathbf{D} \mathbf{U}^\top,
+\]
+
+where:
+\begin{itemize}
+    \item \( \mathbf{U} \in \mathbb{R}^{n \times n} \) is an orthogonal matrix.
+    \item \( \mathbf{D} = \text{diag}(d_1, d_2, \ldots, d_n) \) is a diagonal matrix containing the eigenvalues of \( \mathbf{A} \).
+\end{itemize}
+
+Applying this decomposition to the TRS, the problem becomes:
+\[
+\min \left\{ \mathbf{x}^\top \mathbf{U} \mathbf{D} \mathbf{U}^\top \mathbf{x} + 2 \mathbf{b}^\top \mathbf{U} \mathbf{U}^\top \mathbf{x} + c : \| \mathbf{U}^\top \mathbf{x} \|^2 \leq 1 \right\}.
+\]
+
+\subsubsection{Linear Change of Variables}
+\textbf{Linear Transformation:} Let \( \mathbf{y} = \mathbf{U}^\top \mathbf{x} \). Then:
+\[
+\| \mathbf{y} \|^2 = \| \mathbf{U}^\top \mathbf{x} \|^2 = \| \mathbf{x} \|^2 \leq 1.
+\]
+The problem in terms of \( \mathbf{y} \) becomes:
+\[
+\min \left\{ \mathbf{y}^\top \mathbf{D} \mathbf{y} + 2 \mathbf{b}^\top \mathbf{U} \mathbf{y} + c : \| \mathbf{y} \|^2 \leq 1 \right\}.
+\]
+\textbf{Simplification:} Let \( \mathbf{f} = \mathbf{U}^\top \mathbf{b} \). The problem simplifies to:
+\[
+\min \sum_{i=1}^n d_i y_i^2 + 2 \sum_{i=1}^n f_i y_i + c, 
+\quad \text{s.t.} \quad \sum_{i=1}^n y_i^2 \leq 1.
+\]
+
+\subsubsection{Normalization and Reformulation}
+\textbf{Lemma:} If \( \mathbf{y}^* \) is an optimal solution, then \( f_i y_i^* \leq 0 \) for all \( i = 1, 2, \ldots, n \).\\
+\textbf{Variable Transformation:}
+\[
+y_i = -\operatorname{sgn}(f_i) \sqrt{z_i}, \quad z_i \geq 0.
+\]
+The optimization problem becomes:
+\[
+\min \sum_{i=1}^{n} d_i z_i - 2 \sum_{i=1}^{n} |f_i| \sqrt{z_i} + c
+\]
+\[
+\text{s.t.} \quad \sum_{i=1}^{n} z_i \leq 1, \quad z_i \geq 0.
+\]
+
+\subsubsection{Convexity Analysis of the Reformulated Problem}
+\textbf{Objective Function:}
+\begin{itemize}
+    \item The term \( \sum_{i=1}^{n} d_i z_i \) is linear, hence convex.
+    \item The term \( -2 \sum_{i=1}^{n} |f_i| \sqrt{z_i} \) is convex because \( \sqrt{z_i} \) is concave, and the negative of a concave function is convex.
+\end{itemize}
+\textbf{Constraints:}
+\begin{itemize}
+    \item The constraint \( \sum_{i=1}^{n} z_i \leq 1 \) is linear, hence defines a convex set.
+    \item The nonnegativity constraints \( z_i \geq 0 \) are also linear and convex.
+\end{itemize}
+

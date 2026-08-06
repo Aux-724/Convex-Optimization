@@ -1,0 +1,222 @@
+\section{Convex Sets}
+
+\subsection{Definition}
+A set $C \subseteq \mathbb{R}^n$ is called convex if for any $\mathbf{x}, \mathbf{y} \in C$ and $\lambda \in [0,1]$, the point $\lambda \mathbf{x} + (1 - \lambda) \mathbf{y}$ belongs to $C$.
+
+\subsection{Theorem (Convexity Preservation)}
+\begin{enumerate}
+    \item Let $C_1, C_2, \dots, C_k \subseteq \mathbb{R}^n$ be convex sets and let $\mu_1, \mu_2, \dots, \mu_k \in \mathbb{R}$. Then the set $\mu_1 C_1 + \mu_2 C_2 + \dots + \mu_k C_k$ is convex.
+    
+    \item Let $C_i \subseteq \mathbb{R}^{k_i}$, $i = 1, 2, \dots, m$ be convex sets. Then the Cartesian product
+    \[
+    C_1 \times C_2 \times \dots \times C_m = \{ (\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_m) : \mathbf{x}_i \in C_i, \, i = 1, 2, \dots, m \}
+    \]
+    is convex.
+    
+    \item Let $M \subseteq \mathbb{R}^n$ be a convex set and let $\mathbf{A} \in \mathbb{R}^{m \times n}$. Then the set
+    \[
+    \mathbf{A}(M) = \{ \mathbf{A} \mathbf{x} : \mathbf{x} \in M \}
+    \]
+    is convex.
+    
+    \item Let $D \subseteq \mathbb{R}^m$ be a convex set and let $\mathbf{A} \in \mathbb{R}^{m \times n}$. Then the set
+    \[
+    \mathbf{A}^{-1}(D) = \{ \mathbf{x} \in \mathbb{R}^n : \mathbf{A} \mathbf{x} \in D \}
+    \]
+    is convex.
+\end{enumerate}
+
+\subsection{Theorem (Convex Combinations)}
+Let $C \subseteq \mathbb{R}^n$ be a convex set and let $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_m \in C$. Then for any $\lambda \in \Delta_m$, the relation $\sum_{i=1}^{m} \lambda_i \mathbf{x}_i \in C$ holds.
+
+\subsection{Definition (Convex Hull)}
+Let $S \subseteq \mathbb{R}^n$. The convex hull of $S$, denoted by $\operatorname{conv}(S)$, is the set comprising all the convex combinations of vectors from $S$:
+\[
+\operatorname{conv}(S) \equiv \left\{ \sum_{i=1}^{k} \lambda_i \mathbf{x}_i : \mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k \in S, \lambda \in \Delta_k, k \in \mathbb{N} \right\}.
+\]
+
+\subsection{Lemma}
+Let $S \subseteq \mathbb{R}^n$. If $S \subseteq T$ for some convex set $T$, then $\operatorname{conv}(S) \subseteq T$.
+
+(The convex hull $\operatorname{conv}(S)$ is the ``smallest'' convex set containing $S$.)
+
+\subsection{Theorem (Caratheodory Theorem)}
+Let $S \subseteq \mathbb{R}^n$ and let $\mathbf{x} \in \operatorname{conv}(S)$. Then there exist $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_{n+1} \in S$ such that $\mathbf{x} \in \operatorname{conv}(\{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_{n+1}\})$, that is, there exist $\lambda \in \Delta_{n+1}$ such that
+\[
+\mathbf{x} = \sum_{i=1}^{n+1} \lambda_i \mathbf{x}_i.
+\]
+
+\textbf{The central idea of Carathéodory's theorem}: In an $n$-dimensional space, every point $x$ in a convex hull can be represented as a convex combination of at most $n + 1$ points. Even if the original set $S$ is very large, at most $n + 1$ points are needed to describe $x$.
+
+Why are $n+1$ points needed? Forming a $d$-dimensional convex body imposes the constraint that the convex weights sum to one, so $d+1$ points are needed in general.
+
+\subsection{Definition (Cones)}
+A set $S$ is called a \textit{cone} if it satisfies the following property: 
+For any $\mathbf{x} \in S$ and $\lambda \geq 0$, the inclusion $\lambda \mathbf{x} \in S$ is satisfied.
+
+It follows immediately that every cone contains the origin.
+
+\subsection{Lemma}
+A set $S$ is a convex cone if and only if the following properties hold:
+\begin{enumerate}
+    \item $\mathbf{x}, \mathbf{y} \in S \implies \mathbf{x} + \mathbf{y} \in S.$
+    \item $\mathbf{x} \in S, \lambda \geq 0 \implies \lambda \mathbf{x} \in S.$
+\end{enumerate}
+
+\subsection{Examples}
+
+\begin{itemize}
+    \item The \textbf{convex polyhedron}
+\[
+C = \{\mathbf{x} \in \mathbb{R}^n : \mathbf{A} \mathbf{x} \leq 0\}
+\]
+where $\mathbf{A} \in \mathbb{R}^{m \times n}$.
+    \item The\textbf{ Lorenz cone}, or \textbf{ice cream cone}, is given by
+\[
+L^n = \left\{ \begin{pmatrix} \mathbf{x} \\ t \end{pmatrix} \in \mathbb{R}^{n+1} : \|\mathbf{x}\| \leq t, \mathbf{x} \in \mathbb{R}^n, t \in \mathbb{R} \right\}.
+\]
+    \item \textbf{Nonnegative polynomials}: set consisting of all possible coefficients of polynomials of degree $n-1$ which are nonnegative over $\mathbb{R}$:
+\[
+K^n = \left\{ \mathbf{x} \in \mathbb{R}^n : x_1 t^{n-1} + x_2 t^{n-2} + \dots + x_n \geq 0, \forall t \in \mathbb{R} \right\}.
+\]
+
+\end{itemize}
+
+\subsection{Definition (Conic Combination)}
+Given $m$ points $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_m \in \mathbb{R}^n$, a \textit{conic combination} of these $m$ points is a vector of the form
+\[
+\lambda_1 \mathbf{x}_1 + \lambda_2 \mathbf{x}_2 + \dots + \lambda_m \mathbf{x}_m,
+\]
+
+where $\lambda \in \mathbb{R}^m_+$.
+
+\subsection{Three Kinds of Combination}
+\begin{itemize}
+    \item Affine: affine set: $\theta x + (1 - \theta) x $
+    \item Convex: convex set: $\theta \in [0,1]$
+    \item Conic: convex cone: $\theta_1 x + \theta_2 y$
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig-three-combinations.png}
+    \caption{The three kinds of combination of two points $\mathbf{x},\mathbf{y}$: the affine combination sweeps out the whole line, the convex combination only the segment between them, and the conic combination the wedge they span from the origin.}
+    \label{fig:three-combinations}
+\end{figure}
+
+
+\subsection{Definition (The Conic Hull)}
+Let $S \subseteq \mathbb{R}^n$. Then the \textbf{conic hull} of $S$, denoted by $\operatorname{cone}(S)$, is the set comprising all the conic combinations of vectors from $S$:
+\[
+\operatorname{cone}(S) \equiv \left\{ \sum_{i=1}^{k} \lambda_i \mathbf{x}_i : \mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k \in S, \lambda \in \mathbb{R}^k_+ \right\}.
+\]
+
+Note the distinction between a conic hull and a convex hull.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig-convex-set-hull-cone.png}
+    \caption{(a) A set is convex iff the segment joining any two of its points stays inside it. (b) $\operatorname{conv}(S)$ is the smallest convex set containing $S$; only the extreme points (red) matter. (c) A cone is closed under nonnegative scaling, so it always contains $\mathbf{0}$ and is unbounded. (d) $\operatorname{cone}(S)$ allows arbitrary nonnegative weights and is therefore much larger than $\operatorname{conv}(S)$, which forces the weights to sum to one.}
+    \label{fig:convex-set-hull-cone}
+\end{figure}
+
+\subsection{Lemma}
+Let $S \subseteq \mathbb{R}^n$. If $S \subseteq T$ for some convex cone $T$, then $\operatorname{cone}(S) \subseteq T$.
+
+(The conic hull of a set S is the smallest convex cone containing S.)
+
+\subsection{Theorem (Conic Representation Theorem)}
+Let $S \subseteq \mathbb{R}^n$ and let $\mathbf{x} \in \operatorname{cone}(S)$. Then there exist $k$ linearly independent vectors $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k \in S$ such that $\mathbf{x} \in \operatorname{cone}(\{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k\})$, that is, there exist $\lambda \in \mathbb{R}_+^k$ such that
+\[
+\mathbf{x} = \sum_{i=1}^{k} \lambda_i \mathbf{x}_i.
+\]
+
+In particular, $k \leq n$.
+
+\subsection{Definition (Basic Feasible Solutions of LP)}
+
+Consider the convex polyhedron.
+
+\[
+P = \{ x \in \mathbb{R}^n : A x = b, \, x \geq 0 \}, \quad (A \in \mathbb{R}^{m \times n}, \, b \in \mathbb{R}^m)
+\]
+
+The rows of \textbf{A} are assumed to be linearly independent. The above is a standard formulation of the constraints of a linear programming problem.
+
+$\bar{\mathbf{x}}$ is a basic feasible solution (bfs) of $P$ if the columns of $\mathbf{A}$ corresponding to the indices of the positive values of $\bar{\mathbf{x}}$ are linearly independent. This linear independence ensures that the solution is an extreme point.
+
+\subsection{Proof}
+If $P \neq \emptyset$, then there exists $\mathbf{x} \in P$, meaning that $\mathbf{A} \mathbf{x} = \mathbf{b}$ and $\mathbf{x} \geq 0$. This implies that $\mathbf{b} \in \operatorname{cone}(\{\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_n\})$, where $\mathbf{a}_i$ denotes the $i$-th column of $\mathbf{A}$.
+
+By the conic representation theorem, there exist indices $i_1 < i_2 < \dots < i_k$ and $k$ numbers $y_{i_1}, y_{i_2}, \dots, y_{i_k} \geq 0$ such that
+\[
+\mathbf{b} = \sum_{j=1}^{k} y_{i_j} \mathbf{a}_{i_j} \quad \text{and} \quad \mathbf{a}_{i_1}, \mathbf{a}_{i_2}, \dots, \mathbf{a}_{i_k} \text{ are linearly independent}.
+\]
+
+Now, define $\bar{\mathbf{x}} = \sum_{j=1}^{k} y_j \mathbf{e}_{i_j}$, where $\mathbf{e}_{i_j}$ is the $i_j$-th standard unit vector in $\mathbb{R}^n$. Clearly, $\bar{\mathbf{x}} \geq 0$ and
+\[
+\mathbf{A} \bar{\mathbf{x}} = \sum_{j=1}^{k} y_j \mathbf{A} \mathbf{e}_{i_j} = \sum_{j=1}^{k} y_j \mathbf{a}_{i_j} = \mathbf{b}.
+\]
+
+Therefore, $\bar{\mathbf{x}}$ is contained in $P$, and since the columns of $\mathbf{A}$ corresponding to the positive components of $\bar{\mathbf{x}}$ are linearly independent, it follows that $\bar{\mathbf{x}}$ is a basic feasible solution.
+
+\subsection{Theorem}
+Let $C \subseteq \mathbb{R}^n$ be a convex set. Then $\operatorname{cl}(C)$ is a convex set.
+
+\subsection{Proof}
+Let $\mathbf{x}, \mathbf{y} \in \operatorname{cl}(C)$ and let $\lambda \in [0,1]$.
+
+Since $\mathbf{x}, \mathbf{y} \in \operatorname{cl}(C)$, there exist sequences $\{\mathbf{x}_k\}_{k \geq 0} \subseteq C$ and $\{\mathbf{y}_k\}_{k \geq 0} \subseteq C$ such that $\mathbf{x}_k \to \mathbf{x}$ and $\mathbf{y}_k \to \mathbf{y}$ as $k \to \infty$.
+
+Define $\mathbf{z}_k = \lambda \mathbf{x}_k + (1 - \lambda) \mathbf{y}_k$. Since $C$ is convex, we know that:
+\[
+\mathbf{z}_k \in C \quad \forall k.
+\]
+
+Next, we compute the limit of $\mathbf{z}_k$:
+\[
+\lim_{k \to \infty} \mathbf{z}_k = \lambda \mathbf{x} + (1 - \lambda) \mathbf{y}.
+\]
+
+Since $C \subseteq \operatorname{cl}(C)$ and $\operatorname{cl}(C)$ is closed, the limit of the sequence $\mathbf{z}_k \in C$ also lies in $\operatorname{cl}(C)$. Therefore:
+\[
+\lambda \mathbf{x} + (1 - \lambda) \mathbf{y} \in \operatorname{cl}(C).
+\]
+
+Thus, $\operatorname{cl}(C)$ is convex. \qed
+
+\subsection{Theorem (The Line Segment Principle)}
+Let $C$ be a convex set and assume that $\operatorname{int}(C) \neq \emptyset$. Suppose that $\mathbf{x} \in \operatorname{int}(C)$ and $\mathbf{y} \in \operatorname{cl}(C)$. Then $(1 - \lambda) \mathbf{x} + \lambda \mathbf{y} \in \operatorname{int}(C)$ for any $\lambda \in [0,1)$.
+
+\subsection{Theorem (Convexity of the Interior)}
+Let $C \subseteq \mathbb{R}^n$ be a convex set. Then $\operatorname{int}(C)$ is convex.
+
+\subsection{Lemma (Combination of Closure and Interior)}
+Let $C$ be a convex set with a nonempty interior. Then
+\begin{enumerate}
+    \item $\operatorname{cl}(\operatorname{int}(C)) = \operatorname{cl}(C)$.
+    \item $\operatorname{int}(\operatorname{cl}(C)) = \operatorname{int}(C)$.
+\end{enumerate}
+
+\subsection{Theorem (Compactness of the Convex Hull of a Compact Set)}
+Let $S \subseteq \mathbb{R}^n$ be a compact set. Then $\operatorname{conv}(S)$ is compact.
+
+\subsection{Definition (Extreme Points)}
+Let $S \subseteq \mathbb{R}^n$ be a convex set. A point $\mathbf{x} \in S$ is called an extreme point of $S$ if there do not exist $\mathbf{x}_1, \mathbf{x}_2 \in S$ $(\mathbf{x}_1 \neq \mathbf{x}_2)$ and $\lambda \in (0, 1)$, such that
+\[
+\mathbf{x} = \lambda \mathbf{x}_1 + (1 - \lambda) \mathbf{x}_2.
+\]
+
+The set of extreme points is denoted by $\operatorname{ext}(S)$.
+
+For example, the set of extreme points of a convex polytope (bounded polyhedron) consists of all its vertices.
+
+\subsection{Theorem (Equivalence Between bfs’s and Extreme Points)}
+Let $P = \{\mathbf{x} \in \mathbb{R}^n : \mathbf{A} \mathbf{x} = \mathbf{b}, \mathbf{x} \geq 0\}$, where $\mathbf{A} \in \mathbb{R}^{m \times n}$ has linearly independent rows and $\mathbf{b} \in \mathbb{R}^m$. Then $\bar{\mathbf{x}}$ is a basic feasible solution of $P$ if and only if it is an extreme point of $P$.
+
+\subsection{Theorem (Krein-Milman Theorem)}
+Let $S \subseteq \mathbb{R}^n$ be a compact convex set. Then
+\[
+S = \operatorname{conv}(\operatorname{ext}(S)).
+\]
+

@@ -1,0 +1,557 @@
+\section{Mathematical Basis}
+\subsection{Definition (Mathematical Formulation)}
+
+\begin{equation}
+\begin{aligned}
+&\text{minimize}&&  f(\mathbf{x})\\
+&\text{subject to}&& g_i(\mathbf{x})\leq 0,\quad i=1,\ldots,m \\
+&&&\mathbf{x}\in C
+\end{aligned}
+\end{equation}
+
+Vector $\mathbf{x}=(x_1,\ldots,x_n)^\top$ represents \textbf{optimization (decision) variables}.  
+
+Function $f:\mathbb{R}^n\to\mathbb{R}$ is an \textbf{objective function}.  
+
+Functions $g_i:\mathbb{R}^n\to\mathbb{R},i=1,\ldots,m$ are \textbf{constraint functions} (representing inequality constraints).  
+
+Set $C\subseteq\mathbb{R}^n$ is a \textbf{constraint set}.  
+
+
+\subsection{Open and Close Line}     
+
+If $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$, the closed line segment between $\mathbf{x}$ and $\mathbf{y}$ is given by:
+\[
+[\mathbf{x}, \mathbf{y}] = \left\{ \mathbf{x} + \alpha(\mathbf{y} - \mathbf{x}) : \alpha \in [0,1] \right\}.
+\]
+
+The open line segment $(\mathbf{x}, \mathbf{y})$ is similarly defined as:
+\[
+(\mathbf{x}, \mathbf{y}) = \left\{ \mathbf{x} + \alpha(\mathbf{y} - \mathbf{x}) : \alpha \in (0,1) \right\}
+\]
+
+for $\mathbf{x} \neq \mathbf{y}$ and $(\mathbf{x}, \mathbf{x}) = \emptyset$.
+
+\subsection{Unit-Simplex}
+
+\[
+\Delta_n = \left\{ \mathbf{x} \in \mathbb{R}^n : \mathbf{x} \geq 0, \mathbf{e}^\top \mathbf{x} = 1, \text{where} \quad \mathbf{e} = [1, 1, \cdots]^T \right\}.
+\]
+
+\subsection{Norms}    
+
+The $\ell_p$-norm $(p \geq 1)$ is defined by:
+\[
+\|\mathbf{x}\|_p = \left( \sum_{i=1}^n |x_i|^p \right)^{\frac{1}{p}}.
+\]
+
+The $\ell_1$-norm (Manhattan norm or Taxicab Norm) is:
+\[
+\|\mathbf{x}\|_1 = \sum_{i=1}^n |x_i|.
+\]
+
+The $\ell_2$-norm (Euclidean norm) is :
+\[
+\|\mathbf{x}\| = \|\mathbf{x}\|_2 = \sqrt{\sum_{i=1}^n x_i^2}.
+\]
+
+The $\ell_\infty$-norm (infinity norm) is:
+\[
+\|\mathbf{x}\|_\infty = \max_{i=1,2,\dots,n} |x_i|.
+\]
+
+\subsection{Cauchy-Schwarz Inequality}
+
+For any $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$:
+\[
+|\mathbf{x}^\top \mathbf{y}| \leq \|\mathbf{x}\|_2 \cdot \|\mathbf{y}\|_2.
+\]
+
+\subsection{Matrix Norm}
+
+A norm $\|\cdot\|$ on $\mathbb{R}^{m \times n}$ is a function $\|\cdot\| : \mathbb{R}^{m \times n} \to \mathbb{R}$ satisfying:
+\begin{itemize}
+    \item (Nonnegativity) $\|\mathbf{A}\| \geq 0$ for any $\mathbf{A} \in \mathbb{R}^{m \times n}$ and $\|\mathbf{A}\| = 0$ if and only if $\mathbf{A} = \mathbf{0}$.
+    \item (Positive homogeneity) $\|\lambda \mathbf{A}\| = |\lambda| \|\mathbf{A}\|$ for any $\mathbf{A} \in \mathbb{R}^{m \times n}$ and $\lambda \in \mathbb{R}$.
+    \item (Triangle inequality) $\|\mathbf{A} + \mathbf{B}\| \leq \|\mathbf{A}\| + \|\mathbf{B}\|$ for any $\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times n}$.
+    \item (Submultiplicativity) $\|\mathbf{A}\mathbf{B}\| \leq \|\mathbf{A}\| \|\mathbf{B}\|$ for any compatible $\mathbf{A}, \mathbf{B}$.
+\end{itemize}
+
+
+\subsubsection{Frobenius Norm}
+The Frobenius norm of a matrix $\mathbf{A}$ is given by:
+\[
+\|\mathbf{A}\|_F = \sqrt{\sum_{i=1}^m\sum_{j=1}^n A_{i,j}^2}, \quad \mathbf{A} \in \mathbb{R}^{m\times n}.
+\]
+
+The Frobenius norm is not an induced norm.
+
+\subsubsection{Spectral Norm}
+
+If $\|\cdot\|_a = \|\cdot\|_b = \|\cdot\|_2$, the induced $(2,2)$-norm of a matrix $\mathbf{A} \in \mathbb{R}^{m \times n}$ is the maximum singular value of $\mathbf{A}$:
+\[
+\|\mathbf{A}\|_2 = \|\mathbf{A}\|_{2,2} = \sqrt{\lambda_{\max}(\mathbf{A}^\top \mathbf{A})} \equiv \sigma_{\max}(\mathbf{A}).
+\]
+
+Singular values can be understood as the factors by which a matrix stretches vectors along different orthogonal directions. The largest singular value is the greatest such stretch factor.
+
+\begin{itemize}
+    \item $\ell_1$-norm:
+    When $\|\cdot\|_a = \|\cdot\|_b = \|\cdot\|_1$, the induced $(1,1)$-matrix norm of a matrix $\mathbf{A} \in \mathbb{R}^{m \times n}$ is given by
+\[
+\|\mathbf{A}\|_1 = \max_{j=1,2,\dots,n} \sum_{i=1}^m |A_{i,j}|.
+\]
+    \item $\ell_\infty$-norm:
+    When $\|\cdot\|_a = \|\cdot\|_b = \|\cdot\|_\infty$, the induced $(\infty,\infty)$-matrix norm of a matrix $\mathbf{A} \in \mathbb{R}^{m \times n}$ is given by
+\[
+\|\mathbf{A}\|_\infty = \max_{i=1,2,\dots,m} \sum_{j=1}^n |A_{i,j}|.
+\]
+\end{itemize}
+
+\subsubsection{Induced Matrix Norm}
+
+Given a matrix $\mathbf{A} \in \mathbb{R}^{m \times n}$ and two norms $\|\cdot\|_a$ and $\|\cdot\|_b$ on $\mathbb{R}^n$ and $\mathbb{R}^m$ respectively, the induced matrix norm $\|\mathbf{A}\|_{a,b}$ (called $(a, b)$-norm) is defined by:
+\[
+\|\mathbf{A}\|_{a,b} = \max_{\mathbf{x}} \{\|\mathbf{A} \mathbf{x}\|_b : \|\mathbf{x}\|_a \leq 1\}.
+\]
+Conclusion:
+\[
+\|\mathbf{A} \mathbf{x}\|_b \leq \|\mathbf{A}\|_{a,b} \|\mathbf{x}\|_a.
+\]
+
+
+\subsubsection{Basic Properties}
+
+\begin{enumerate}
+    \item The Frobenius norm is related to the trace of the matrix:
+    \[
+    \|\mathbf{A}\|_F^2 = \text{trace}(\mathbf{A}^\top \mathbf{A}).
+    \]
+
+    \item The Frobenius norm is related to the singular values $\sigma_i$ of the matrix:
+    \[
+    \|\mathbf{A}\|_F^2 = \sum_{i=1}^{\min(m, n)} \sigma_i^2,
+    \]
+    
+    where $\sigma_i$ are the singular values of the matrix.
+
+    \item If the matrix is symmetric positive definite, the Frobenius norm is related to the eigenvalues $\lambda_i$ of the matrix:
+    \[
+    \|\mathbf{A}\|_F^2 = \sum_{i=1}^n \lambda_i^2,
+    \]
+    
+    where $\lambda_i$ are the eigenvalues of the matrix.
+\end{enumerate}
+
+\subsubsection{Calculation Techniques}
+
+\textbf{Matrix Decompositions}
+\begin{itemize}
+    \item \textbf{Singular Value Decomposition (SVD):} If the SVD of $\mathbf{A}$ is $\mathbf{A} = \mathbf{U} \Sigma \mathbf{V}^\top$, where $\Sigma$ is diagonal, then:
+    \[
+    \|\mathbf{A}\|_F^2 = \mathrm{trace}(\Sigma^2) = \sum_i \sigma_i^2.
+    \]
+    
+    This is efficient when computing singular values is faster than element-wise computation.
+    \item \textbf{QR Decomposition:} If $\mathbf{A} = \mathbf{QR}$, where $\mathbf{Q}$ is orthogonal, then:
+    \[
+    \|\mathbf{A}\|_F^2 = \|\mathbf{R}\|_F^2.
+    \]
+    
+    This is suitable for sparse matrices.
+    \item \textbf{Eigenvalue Decomposition (for Symmetric Matrices):} For symmetric matrices:
+    \[
+    \|\mathbf{A}\|_F^2 = \sum_{i=1}^n \lambda_i^2,
+    \]
+    
+    where $\lambda_i$ are the eigenvalues of $\mathbf{A}$.
+\end{itemize}
+
+\textbf{Trace Property}
+
+Using the trace property of the Frobenius norm:
+\[
+\|\mathbf{A}\|_F^2 = \mathrm{trace}(\mathbf{A}^\top \mathbf{A}).
+\]
+
+Only the diagonal elements of $\mathbf{A}^\top \mathbf{A}$ need to be computed:
+\[
+\|\mathbf{A}\|_F^2 = \sum_{i=1}^m \sum_{j=1}^n A_{ij}^2.
+\]
+
+\textbf{Block Matrices}
+
+For a block matrix:
+\[
+\mathbf{A} = \begin{bmatrix}
+    \mathbf{A}_1 & \mathbf{A}_2 \\
+    \mathbf{A}_3 & \mathbf{A}_4
+\end{bmatrix},
+\]
+
+the Frobenius norm is:
+\[
+\|\mathbf{A}\|_F^2 = \|\mathbf{A}_1\|_F^2 + \|\mathbf{A}_2\|_F^2 + \|\mathbf{A}_3\|_F^2 + \|\mathbf{A}_4\|_F^2.
+\]
+
+\textbf{Vectorization}
+
+Using matrix vectorization:
+\[
+\|\mathbf{A}\|_F^2 = \|\mathrm{vec}(\mathbf{A})\|_2^2,
+\]
+
+where $\mathrm{vec}(\mathbf{A})$ stacks the columns of $\mathbf{A}$ into a vector. In matrix form:
+\[
+\|\mathbf{A}\|_F^2 = \mathbf{A}(:)^\top \mathbf{A}(:),
+\]
+
+where $\mathbf{A}(:)$ denotes the vectorized form of $\mathbf{A}$.
+
+\textbf{Low-Rank Matrices}
+
+If $\mathbf{A}$ is a low-rank matrix and can be factorized as $\mathbf{A} = \mathbf{UV}^\top$ (where $\mathbf{U}$ and $\mathbf{V}$ are small or column matrices), then:
+\[
+\|\mathbf{A}\|_F^2 = \|\mathbf{U}\|_F^2 \cdot \|\mathbf{V}\|_F^2.
+\]
+
+This greatly reduces computational complexity.
+
+\subsection{Eigenvalues and Eigenvectors}
+
+Let $\mathbf{A} \in \mathbb{R}^{n \times n}$. Then a nonzero vector $\mathbf{v} \in \mathbb{R}^n$ is called an eigenvector of $\mathbf{A}$ if there exists a $\lambda \in \mathbb{C}$ for which
+\[
+\mathbf{A} \mathbf{v} = \lambda \mathbf{v}.
+\]
+
+The scalar $\lambda$ is the eigenvalue corresponding to the eigenvector $\mathbf{v}$.
+
+In general, real-valued matrices can have complex eigenvalues, but when the matrix is symmetric the eigenvalues are necessarily real.
+
+\subsection{Positive Semi-Definite Check}
+
+\subsubsection{Definition-Based Approach}
+
+A \textbf{symmetric} matrix \( A \) is positive semi-definite if, for any vector \( \mathbf{x} \in \mathbb{R}^n \), the following holds:
+\[
+\mathbf{x}^T A \mathbf{x} \geq 0
+\]
+
+Pros: This is a strict and general standard for checking positive semi-definite.
+
+Cons: It is often impractical to verify for all possible vectors \( \mathbf{x} \).
+
+\subsubsection{Eigenvalue Test}
+
+A matrix \( A \) is positive semi-definite if all of its eigenvalues are non-negative:
+\[
+\lambda_i \geq 0 \quad \forall i
+\]
+
+Steps:
+  \begin{itemize}
+      \item 1. Solve the characteristic equation \( \det(A - \lambda I) = 0 \);
+      \item 2. Check if all eigenvalues \( \lambda_i \) are non-negative.
+  \end{itemize}
+
+\subsubsection{Principal Minor Test}
+
+For a symmetric matrix \( A \), it is positive semi-definite if all of its \textbf{leading principal minors} (determinants of upper-left submatrices) are non-negative.
+
+\textbf{Example:} Determine whether the following \( 3 \times 3 \) matrix is positive semi-definite.
+
+\[
+A = 
+\begin{bmatrix}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 2
+\end{bmatrix}
+\]
+
+\textbf{Step 1: Confirm matrix symmetry}
+
+Clearly, \( A \) is symmetric since \( A = A^\top \).
+
+\textbf{Step 2: Calculate the principal minors}
+
+\textbf{1st principal minor:} The diagonal elements of \( A \).
+\[
+\det(A^{(1)}_1) = 2 \geq 0 \quad 
+\det(A^{(2)}_1) = 2 \geq 0 \quad 
+\det(A^{(3)}_1) = 2 \geq 0
+\]
+
+\textbf{2nd principal minor:} Select submatrices corresponding to any two rows and columns.
+
+1. Choose the first two rows and columns:
+\[
+A^{(1)}_2 = 
+\begin{bmatrix}
+2 & -1 \\
+-1 & 2
+\end{bmatrix}
+\]
+\[
+\det(A^{(1)}_2) = (2)(2) - (-1)(-1) = 4 - 1 = 3 \geq 0
+\]
+
+2. Choose the 1st and 3rd rows and columns:
+\[
+A^{(2)}_2 = 
+\begin{bmatrix}
+2 & 0 \\
+0 & 2
+\end{bmatrix}
+\]
+\[
+\det(A^{(2)}_2) = (2)(2) - (0)(0) = 4 \geq 0
+\]
+
+3. Choose the last two rows and columns:
+\[
+A^{(3)}_2 = 
+\begin{bmatrix}
+2 & -1 \\
+-1 & 2
+\end{bmatrix}
+\]
+\[
+\det(A^{(3)}_2) = (2)(2) - (-1)(-1) = 4 - 1 = 3 \geq 0
+\]
+
+\textbf{3rd principal minor:} The determinant of the entire matrix.
+\[
+\det(A) = 2 \cdot 2 - (-1)(-1) - (1)(-2 \cdot 0 \cdot (-1)) + 0 = 2(4 - 1) - (-1)(2 - 0) + 0 = 2 \times 3 + 2 = 8 \geq 0
+\]
+
+
+\subsubsection{Cholesky Decomposition}
+
+A matrix \( A \) is positive semi-definite if and only if it can be decomposed as:
+\[
+A = LL^T
+\]
+
+where \( L \) is a lower triangular matrix with non-negative diagonal entries.
+
+Steps:
+  \begin{itemize}
+      \item 1. Attempt to perform Cholesky decomposition;
+      \item 2. If successful, ensure that the diagonal elements of \( L \) are non-negative.
+  \end{itemize}
+\textbf{Example}:  
+
+The matrix \( A = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix} \) has the following Cholesky decomposition:
+\[
+L = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}, \quad A = LL^T
+\]
+
+Thus, \( A \) is positive semi-definite.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Criterion & Positive Definite & Positive Semi-Definite \\
+        \midrule
+        Definition & \( \mathbf{x}^T A \mathbf{x} > 0 \) for all non-zero \( \mathbf{x} \) & \( \mathbf{x}^T A \mathbf{x} \geq 0 \) for all \( \mathbf{x} \) \\
+        Eigenvalues & All \( \lambda_i > 0 \) & All \( \lambda_i \geq 0 \) \\
+        Principal minors & All positive & All non-negative \\
+        Cholesky decomposition & \( L_{ii} > 0 \) & \( L_{ii} \geq 0 \) \\
+        \bottomrule
+    \end{tabular}
+    \caption{Comparison of Positive Definite and Positive Semi-Definite Matrices}
+\end{table}
+
+\subsection{The Spectral Factorization Theorem}
+
+Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ be an $n \times n$ symmetric matrix. Then there exists an orthogonal matrix $\mathbf{U} \in \mathbb{R}^{n \times n}$ $(\mathbf{U}^\top \mathbf{U} = \mathbf{U} \mathbf{U}^\top = \mathbf{I})$ and a diagonal matrix $\mathbf{D} = \operatorname{diag}(d_1, d_2, \dots, d_n)$ for which
+\[
+\mathbf{U}^\top \mathbf{A} \mathbf{U} = \mathbf{D}.
+\]
+A direct result is that $\operatorname{Tr}(\mathbf{A}) = \sum_{i=1}^n \lambda_i(\mathbf{A})$ and
+\[
+\det(\mathbf{A}) = \prod_{i=1}^n \lambda_i(\mathbf{A}).
+\]
+
+\subsection{Properties (Orthogonal Matrices)}
+An orthogonal matrix $\mathbf{Q}$ has the following key properties:
+\begin{enumerate}
+    \item \textbf{Inverse equals transpose:}
+    \[
+    \mathbf{Q}^\top = \mathbf{Q}^{-1}
+    \]
+    This means that multiplying $\mathbf{Q}$ by its transpose results in the identity matrix:
+    \[
+    \mathbf{Q}^\top \mathbf{Q} = \mathbf{I}.
+    \]
+
+    \item \textbf{Preserves vector norms:} For any vector $\mathbf{x}$,
+    \[
+    \|\mathbf{Qx}\| = \|\mathbf{x}\|.
+    \]
+    This indicates that orthogonal matrices preserve the length (norm) of vectors.
+
+    \item \textbf{Preserves dot products:} For any vectors $\mathbf{x}$ and $\mathbf{y}$,
+    \[
+    (\mathbf{Qx})^\top (\mathbf{Qy}) = \mathbf{x}^\top \mathbf{y}.
+    \]
+    This means orthogonal matrices preserve angles between vectors.
+
+    \item \textbf{Determinant:} The determinant of an orthogonal matrix is either $+1$ or $-1$:
+    \[
+    \det(\mathbf{Q}) = \pm 1.
+    \]
+    A determinant of $+1$ represents a proper rotation, and $-1$ represents a reflection.
+
+    \item \textbf{Eigenvalues:} If $\lambda$ is an eigenvalue of $\mathbf{Q}$, then $|\lambda| = 1$, meaning all eigenvalues lie on the unit circle in the complex plane.
+
+    \item \textbf{Orthogonal matrix columns:} The columns (and rows) of an orthogonal matrix form an orthonormal set, meaning they are orthogonal to each other and have unit length.
+\end{enumerate}
+
+\subsection{Definition (Open and Close Ball)}
+The open ball with center $\mathbf{c} \in \mathbb{R}^n$ and radius $r$:
+\[
+B(\mathbf{c}, r) = \{\mathbf{x} : \|\mathbf{x} - \mathbf{c}\| < r\}.
+\]
+The closed ball with center $\mathbf{c} \in \mathbb{R}^n$ and radius $r$:
+\[
+B[\mathbf{c}, r] = \{\mathbf{x} : \|\mathbf{x} - \mathbf{c}\| \leq r\}.
+\]
+
+\subsection{Definition (Ellipsoids)}
+An \textit{ellipsoid} is a set of the form
+\[
+E = \{\mathbf{x} \in \mathbb{R}^n : \mathbf{x}^\top \mathbf{Q} \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} + c \leq 0\},
+\]
+where $\mathbf{Q} \in \mathbb{R}^{n \times n}$ is positive semidefinite, $\mathbf{b} \in \mathbb{R}^n$, and $c \in \mathbb{R}$.
+
+\subsection{Definition (Interior points)}
+
+The set of all interior points of a given set $U$ is called the interior of the set and is denoted by $\operatorname{int}(U)$:
+\[
+\operatorname{int}(U) = \{\mathbf{x} \in U : B(\mathbf{x}, r) \subseteq U \text{ for some } r > 0\}.
+\]
+
+\subsection{Example}
+\[
+\operatorname{int}(\mathbb{R}^n_+) = \mathbb{R}^n_{++}, \quad \operatorname{int}(B[\mathbf{c}, r]) = B(\mathbf{c}, r), \quad \operatorname{int}([\mathbf{x}, \mathbf{y}]) = ?
+\]
+
+\subsection{Proposition}
+
+A union of any number of open sets is an open set and the intersection of a nite number of open sets is open.
+
+\subsection{Definition (Closeness)}
+
+A set $U \subseteq \mathbb{R}^n$ is closed if it contains all the limits of convergent sequences of vectors in $U$, that is, if $\{\mathbf{x}_i\}_{i=1}^\infty \subseteq U$ satisfies $\mathbf{x}_i \to \mathbf{x}^*$ as $i \to \infty$, then $\mathbf{x}^* \in U$.        
+
+\textit{Remark.} A known result states that $U$ is closed if and only if its complement $U^c$ is open.
+
+
+\subsection{Example}
+
+The closed ball $B[\mathbf{c}, r]$, closed line segments, the nonnegative orthant $\mathbb{R}_+^n$, and the unit simplex $\Delta_n$.
+
+\subsection{Definition (Boundary Points)}
+
+Given a set $U \subseteq \mathbb{R}^n$, a boundary point of $U$ is a vector $\mathbf{x} \in \mathbb{R}^n$ satisfying the following: any neighborhood of $\mathbf{x}$ contains at least one point in $U$ and at least one point in its complement $U^c$.
+The set of all boundary points of a set $U$ is denoted by $\operatorname{bd}(U)$.
+
+\subsection{Definition(Closure)}
+The closure of a set $U \subseteq \mathbb{R}^n$ is denoted by $\operatorname{cl}(U)$ and is defined to be the smallest closed set containing $U$:
+\[
+\operatorname{cl}(U) = \bigcap \{T : U \subseteq T, T \text{ is closed} \}.
+\]
+Another equivalent definition of $\operatorname{cl}(U)$ is:
+\[
+\operatorname{cl}(U) = U \cup \operatorname{bd}(U).
+\]
+
+\subsection{Definition (Boundedness)}
+A set $U \subseteq \mathbb{R}^n$ is called bounded if there exists $M > 0$ for which $U \subseteq B(0, M)$.
+
+\subsection{Definition (Compactness)}
+A set $U \subseteq \mathbb{R}^n$ is called compact if it is closed and bounded.
+
+\subsection{Definition (Directional Derivatives and Gradients)}
+
+Let $f$ be a function defined on a set $S \subseteq \mathbb{R}^n$. Let $\mathbf{x} \in \operatorname{int}(S)$ and let $\mathbf{d} \in \mathbb{R}^n$. If the limit
+\[
+\lim_{t \to 0^+} \frac{f(\mathbf{x} + t\mathbf{d}) - f(\mathbf{x})}{t}
+\]
+exists, then it is called the directional derivative of $f$ at $\mathbf{x}$ along the direction $\mathbf{d}$ and is denoted by $f'(\mathbf{x}; \mathbf{d})$.
+
+\subsection{Remark}
+\begin{enumerate}
+    \item For any $i = 1, 2, \dots, n$, if the limit
+\[
+\lim_{t \to 0} \frac{f(\mathbf{x} + t \mathbf{e}_i) - f(\mathbf{x})}{t}
+\]
+exists, then its value is called the $i$-th partial derivative and is denoted by $\frac{\partial f}{\partial x_i}(\mathbf{x})$.
+    \item If all the partial derivatives of a function $f$ exist at a point $\mathbf{x} \in \mathbb{R}^n$, then the gradient of $f$ at $\mathbf{x}$ is
+\[
+\nabla f(\mathbf{x}) = \left( \frac{\partial f}{\partial x_1}(\mathbf{x}), \frac{\partial f}{\partial x_2}(\mathbf{x}), \dots, \frac{\partial f}{\partial x_n}(\mathbf{x}) \right)^\top.
+\]
+\end{enumerate}
+
+\subsection{Definition (Continuous Dierentiability)}
+A function $f$ defined on an open set $U \subseteq \mathbb{R}^n$ is called continuously differentiable over $U$ if all the partial derivatives exist and are continuous on $U$. In that case,
+\[
+f'(\mathbf{x}; \mathbf{d}) = \nabla f(\mathbf{x})^\top \mathbf{d}, \quad \mathbf{x} \in U, \mathbf{d} \in \mathbb{R}^n.
+\]
+
+\subsection{Proposition}
+Let $f : U \to \mathbb{R}$ be defined on an open set $U \subseteq \mathbb{R}^n$. Suppose that $f$ is continuously differentiable over $U$. Then
+\[
+\lim_{\mathbf{d} \to 0} \frac{f(\mathbf{x} + \mathbf{d}) - f(\mathbf{x}) - \nabla f(\mathbf{x})^\top \mathbf{d}}{\|\mathbf{d}\|} = 0, \quad \forall \mathbf{x} \in U.
+\]
+
+\textit{Remark.}  Another way to write the above result is as follows:
+\[
+f(\mathbf{y}) = f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}) + o(\|\mathbf{y} - \mathbf{x}\|),
+\]
+
+where $o(\cdot) : \mathbb{R}^n_+ \to \mathbb{R}$ is a one-dimensional function satisfying $\frac{o(t)}{t} \to 0$ as $t \to 0^+$.
+
+\subsection{Definition (Twice Dierentiability)}
+The partial derivatives $\partial f$ are themselves real-valued functions that can be partially differentiated. The $(i,j)$-partial derivatives of $f$ at $\mathbf{x} \in U$ (if they exist) are defined by
+\[
+\frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{x}) = \frac{\partial}{\partial x_i} \left( \frac{\partial f}{\partial x_j} \right) (\mathbf{x}).
+\]
+
+A function $f$ defined on an open set $U \subseteq \mathbb{R}^n$ is called twice continuously differentiable over $U$ if all the second order partial derivatives exist and are continuous over $U$. In that case, for any $i \neq j$ and any $\mathbf{x} \in U$:
+\[
+\frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{x}) = \frac{\partial^2 f}{\partial x_j \partial x_i}(\mathbf{x}).
+\]
+
+
+\subsection{Definition (The Hessian)}
+The Hessian of $f$ at a point $\mathbf{x} \in U$ is the $n \times n$ matrix:
+\[
+\nabla^2 f(\mathbf{x}) = 
+\begin{pmatrix}
+\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_1 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \cdots & \frac{\partial^2 f}{\partial x_2 \partial x_n} \\
+\vdots & \vdots & \ddots & \vdots \\
+\frac{\partial^2 f}{\partial x_n \partial x_1} & \frac{\partial^2 f}{\partial x_n \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_n^2}
+\end{pmatrix}.
+\]
+
+\textit{Remark.}  For twice continuously differentiable functions, the Hessian is a symmetric matrix.
+
+\subsection{Theorem (Linear Approximation Theorem)}
+Let $f : U \to \mathbb{R}$ be defined on an open set $U \subseteq \mathbb{R}^n$. Suppose that $f$ is twice continuously differentiable over $U$. Let $\mathbf{x} \in U$ and $r > 0$ satisfy $B(\mathbf{x}, r) \subseteq U$. Then for any $\mathbf{y} \in B(\mathbf{x}, r)$ there exists $\xi \in [\mathbf{x}, \mathbf{y}]$ such that:
+\[
+f(\mathbf{y}) = f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}) + \frac{1}{2} (\mathbf{y} - \mathbf{x})^\top \nabla^2 f(\xi) (\mathbf{y} - \mathbf{x}).
+\]
+
+\subsection{Theorem (Quadratic Approximation Theorem)}
+Let $f : U \to \mathbb{R}$ be defined on an open set $U \subseteq \mathbb{R}^n$. Suppose that $f$ is twice continuously differentiable over $U$. Let $\mathbf{x} \in U$ and $r > 0$ satisfy $B(\mathbf{x}, r) \subseteq U$. Then for any $\mathbf{y} \in B(\mathbf{x}, r)$:
+\[
+f(\mathbf{y}) = f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}) + \frac{1}{2} (\mathbf{y} - \mathbf{x})^\top \nabla^2 f(\mathbf{x}) (\mathbf{y} - \mathbf{x}) + o(\|\mathbf{y} - \mathbf{x}\|^2).
+\]
+
+
+\clearpage

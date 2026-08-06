@@ -1,0 +1,258 @@
+\section{Subgradient Method}
+
+\subsection{Theorem (Informal)}
+
+Any Convex function is differentiable almost everywhere.
+
+\subsection{Introduction to Subgradient}
+
+For a differentiable convex function $f: \mathbb{R}^n \to (-\infty, \infty]$, its linearization at a vector $x \in \operatorname{dom}(f)$ is given by:
+\[
+f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}),
+\]
+
+And we have for all $\mathbf{y} \in \operatorname{dom}(f)$,
+
+\[
+f(\mathbf{y}) \geq f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}).
+\]
+
+
+It shows that the linearization of a convex function is always its lower bound. 
+
+\subsection{Definition (Subgradient and Subdifferential)}
+
+Let $f: \mathbb{R}^n \to (- \infty, \infty]$ be a proper convex function, i.e. $f$ not always equal to $\infty$ . A vector $\mathbf{g} \in \mathbb{R}^n$ is a \textbf{subgradient} of  $f$ at a point $\mathbf{x} \in \operatorname{dom}(f)$ if for all $\mathbf{y} \in \operatorname{dom}(f)$, we have
+\[
+f(\mathbf{y}) \geq f(\mathbf{x}) + \mathbf{g}^\top (\mathbf{y} - \mathbf{x}).
+\]
+
+The \textbf{subdifferential} of $f$ at $\mathbf{x}$ is the set of all subgradients of $f$ at $\mathbf{x}$, denoted by $\partial f(\mathbf{x})$.
+
+\subsubsection{Subgradient of a Differentiable Point}
+
+For differentiable convex function, at every point $\mathbf{x} \in \operatorname{dom}(f)$, the set of subgradients $\partial f(\mathbf{x})$ contains only the gradient $\nabla f(\mathbf{x})$.
+
+\subsubsection{Subgradient of a Nondifferentiable point}
+
+For a convex function that is not differentiable at a point, the subdifferential is a set of subgradients, rather than a single subgradient.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig-subgradient-abs.png}
+    \caption{$f(x)=|x|$ at the kink $x=0$. Every slope $g\in[-1,1]$ gives a line through the origin that stays below $f$, so \emph{all} of them are subgradients: $\partial f(0)=[-1,1]$. Away from the kink the subdifferential collapses to the single gradient $\pm 1$.}
+    \label{fig:subgradient-abs}
+\end{figure}
+
+\subsection{Epigraph}
+
+Epigraph of a function $f: \mathbb{R}^n \to \mathbb{R}$ is the set of points lying above the graph of $f$:
+
+\[
+\operatorname{epi}(f) = \{(\mathbf{x}, t) \in \mathbb{R}^{n} × \mathbb{R}: f(\mathbf{x}) \leq t\}. 
+\]
+
+The subdifferential inequality can be combined with geometry, where the concept of subdifferential \(s\) can be described using a supporting hyperplane as follows:
+
+For the subdifferential \(s\) at the point \((x, f(x))\), a \textbf{supporting hyperplane} \(H\) is defined as:
+\[
+H = \{(y, \gamma) \in \mathbb{R}^{n+1} : (-s^\top, 1)^\top (y; \gamma) = (-s^\top, 1)^\top (x; f(x)) \}.
+\]
+
+The hyperplane passes through the point \((x, f(x))\) and supports the epigraph of \(f\).
+
+In other words, this hyperplane is "tightly attached" to the boundary of the epigraph and satisfies the property that all points below the hyperplane are contained in \(\operatorname{epi}(f)\). This is consistent with the subdifferential condition.
+
+\subsection{Theorem (Closedness and Convexity of the Subdierential Set)}
+
+Let \( f : \mathbb{R}^n \to (-\infty, \infty] \) be a proper function. Then the set \( \partial f(\mathbf{x}) \) is \textbf{\textcolor{blue}{closed and convex}} for any \( \mathbf{x} \in \operatorname{dom}(f) \).
+
+\subsection{Definiiton (Subdifferentiability)}
+
+A proper function $f: \mathbb{R}^n \to (-\infty, \infty]$ is \textbf{subdifferentiable} at a point $\mathbf{x} \in \operatorname{dom}(f)$ if its subdifferential $\partial f(\mathbf{x})$ is nonempty.
+
+\subsection{Lemma (Nonemptiness of Subdifferential Sets $\to$ Convexity)}
+
+Let $f: \mathbb{R}^n \to (-\infty, \infty]$ be a proper function and assume $\operatorname{dom}(f)$ is convex. Suppose for any $\mathbf{x} \in \operatorname{dom}(f)$, the subdifferential $\partial f(\mathbf{x})$ is nonempty. Then $f$ is convex.
+
+\subsection{Theorem (Nonemptiness and boundedness of the subdifferential set at interior points of the domain)}
+
+Let \( f \) be a \textbf{\textcolor{blue}{proper convex}} function, and assume \( \mathbf{x} \in \operatorname{int}(\operatorname{dom}(f)) \). Then, \( \partial f(\mathbf{x}) \) is \textbf{\textcolor{blue}{nonempty} and \textbf{\textcolor{blue}{bounded}}.}
+
+\subsubsection{Corollary}
+
+Let $f:\mathbb{R}^n \to \mathbb{R}$ be a convex function. Then $f$ is subdifferentiable over $\mathbb{R}^n$.
+
+
+\subsection{Max Formula}
+
+Let $f:\mathbb{R}^n \to \mathbb{R}$ be a proper convex function. Then for any $\mathbf{x} \in \operatorname{int}(\operatorname{dom}(f))$ and $\mathbf{d} \in \mathbb{R}^n$,
+\[
+f'(\mathbf{x}; \mathbf{d}) = \max\{ \mathbf{s}^\top \mathbf{d} : \mathbf{s} \in \partial f(\mathbf{x}) \}.
+\]
+
+\subsection{Theorem (The Subdierential at points of dierentiability)}
+
+Let \( f : \mathbb{R}^n \to (-\infty, \infty] \) be a proper convex function, and let $\mathbf{x} \in \operatorname{int}(\operatorname{dom}(f))$. If \( f \) is differentiable at \( \mathbf{x} \), then \( \partial f(\mathbf{x}) = \{ \nabla f(\mathbf{x}) \} \).
+
+Conversely, if $f$ has a unique subgradient at $\mathbf{x}$, then $f$ is differentiable at $\mathbf{x}$, and $\partial f(\mathbf{x}) = \{ \nabla f(\mathbf{x}) \}$.
+
+\subsection{Theorem (Multiplication by a positive scalar)}
+
+In convex analysis, the \textbf{subgradient} is a generalized concept of the "slope" of a convex function at a given point, especially useful for non-differentiable points. The computation of subgradients is particularly important in optimization problems, as it provides directional information for optimization algorithms.
+
+The methods for computing subgradients are usually divided into two categories:
+
+1. \textbf{Weak Results}: These are rules for computing some subgradients, i.e., in certain cases, specific subgradient vectors can be directly identified. However, they do not fully describe the entire subdifferential set.
+
+2. \textbf{Strong Results}: These provide a full characterization or complete description of the subdifferential set, allowing us to completely understand and describe all possible subgradient vectors.
+
+Let $f: \mathbb{R}^n \to (-\infty, \infty]$ be a proper convex function, and let $\mathbf{x} \in \operatorname{dom}(f)$. Then for any $\mathbf{x}$ and any $\alpha > 0$, we have 
+\[
+\partial (\alpha f)(\mathbf{x}) =  \alpha \partial f(\mathbf{x}).
+\]
+
+
+\subsection{Theorem (Summation)}
+
+Let \( f_1, f_2 : \mathbb{R}^n \to (-\infty, \infty] \) be proper convex functions.  
+
+(a) If \( \mathbf{x} \in \operatorname{dom}(f_1) \cap \operatorname{dom}(f_2) \), the following inclusion holds:  
+\[
+\partial f_1(\mathbf{x}) + \partial f_2(\mathbf{x}) \subseteq \partial (f_1 + f_2)(\mathbf{x}).
+\]
+
+(b) If \( \mathbf{x} \in \operatorname{int}(\operatorname{dom}(f_1)) \cap \operatorname{int}(\operatorname{dom}(f_2)) \), then  
+\[
+\partial (f_1 + f_2)(\mathbf{x}) = \partial f_1(\mathbf{x}) + \partial f_2(\mathbf{x}).
+\]
+
+\subsection{Theorem(Affine transformation)}
+
+Let \( f : \mathbb{R}^m \to (-\infty, \infty] \) be a proper convex function and \( A \in \mathbb{R}^{m \times n} \). Let  
+\[
+h(\mathbf{x}) = f(A\mathbf{x} + \mathbf{b}) \quad \text{with } \mathbf{b} \in \mathbb{R}^m.
+\]  
+
+Assume that \( h \) is proper, meaning that  
+\[
+\operatorname{dom}(h) = \{ \mathbf{x} \in \mathbb{R}^n : A\mathbf{x} + \mathbf{b} \in \operatorname{dom}(f) \} \neq \emptyset.
+\]
+
+(a) (weak affine transformation rule of subdifferential calculus) For any \( \mathbf{x} \in \operatorname{dom}(h) \),  
+\[
+A^\top (\partial f(A\mathbf{x} + \mathbf{b})) \subseteq \partial h(\mathbf{x}).
+\]
+
+\begin{itemize}
+    \item Left-hand explanation: \( A^\top (\partial f(A\mathbf{x} + \mathbf{b})) \) represents the new set obtained by applying the linear transformation \( A^\top \) to all subgradient vectors of \( f \) at the point \( A\mathbf{x} + \mathbf{b} \).
+    \item Right-hand explanation: \( \partial h(\mathbf{x}) \) represents the subdifferential set of the function \( h \) at the point \( \mathbf{x} \).
+\end{itemize}
+
+Meaning: This part shows that the subdifferential set of the transformed function \( h \) includes at least all vectors in the subdifferential set of \( f \) at the corresponding point, after applying the linear transformation \( A^\top \). 
+
+(b) (affine transformation rule of subdifferential calculus) If \( \mathbf{x} \in \operatorname{int}(\operatorname{dom}(h)) \), then  
+\[
+\partial h(\mathbf{x}) = A^\top (\partial f(A\mathbf{x} + \mathbf{b})).
+\]
+
+In this case, the subdifferential set of \( h \) not only includes all vectors in \( A^\top \partial f(A\mathbf{x} + \mathbf{b}) \), but the two sets are actually equivalent.
+
+\subsection{Theorem (Max Rule of Subdifferential Calculus)}
+
+Let \( f_1, f_2, \dots, f_m : \mathbb{R}^n \to (-\infty, \infty] \) be proper convex functions, and define  
+\[
+f(\mathbf{x}) = \max\{f_1(\mathbf{x}), f_2(\mathbf{x}), \dots, f_m(\mathbf{x})\}.
+\]  
+
+Let \( \mathbf{x} \in \bigcap_{i=1}^m \operatorname{int}(\operatorname{dom}(f_i)) \). Then  
+\[
+\partial f(\mathbf{x}) = \operatorname{conv}\left(\bigcup_{i \in I(\mathbf{x})} \partial f_i(\mathbf{x})\right),
+\]  
+
+where \( I(\mathbf{x}) = \{ i \in \{1, 2, \dots, m\} : f_i(\mathbf{x}) = f(\mathbf{x}) \} \).
+
+
+\subsection{Theorem (Fermat's optimality condition)}
+
+Let \( f : \mathbb{R}^n \to (-\infty, \infty] \) be a proper convex function. Then  
+\[
+\mathbf{x}^* \in \operatorname{argmin}\{f(\mathbf{x}) : \mathbf{x} \in \mathbb{R}^n\}
+\]  
+
+if and only if \( \mathbf{0} \in \partial f(\mathbf{x}^*) \).
+
+\subsection{Theorem (Optimality Conditions for Convex Constrained Optimization)}
+
+Let \( f : \mathbb{R}^n \to \mathbb{R} \) be a proper convex function, and let \( C \) be a convex set for which \( \operatorname{int}(\operatorname{dom}(f)) \cap \operatorname{int}(C) \neq \emptyset \). Then  
+\[
+\mathbf{x}^* \in \operatorname{argmin}\{f(\mathbf{x}) : \mathbf{x} \in C\}
+\]  
+
+if and only if there exists \( \mathbf{s} \in \partial f(\mathbf{x}^*) \) for which  
+\[
+\mathbf{s}^\top (\mathbf{x} - \mathbf{x}^*) \geq 0 \quad \text{for any } \mathbf{x} \in C.
+\]
+
+
+\subsection{Theorem (Informal)}
+
+The direction of minus the subgradient is not necessarily a descent direction.
+
+\subsubsection{Example}
+
+consider \( f : \mathbb{R} \times \mathbb{R} \to \mathbb{R} \) given by \( f(x_1, x_2) = |x_1| + 2|x_2| \).  
+Then  
+\[
+\partial f(1, 0) = \{(1, x) : |x| \leq 2\}.
+\]
+
+In particular, \( (1, 2) \in \partial f(1, 0) \). However, the direction \( -(1, 2) \) is not a descent direction.
+
+\subsection{Projected Subgradient Method}
+
+\begin{algorithm}[H]
+    \caption{Projected Subgradient Method}
+    \begin{algorithmic}[1]
+    \State \textbf{Initialization:} pick \( \mathbf{x}_0 \in C \) arbitrarily.
+    \State \textbf{General step:}
+    \For{\( k = 0, 1, 2, \dots \)} 
+        \State pick a stepsize \( t_k > 0 \) and a subgradient \( f'(\mathbf{x}_k) \in \partial f(\mathbf{x}_k) \)
+        \State set \( \mathbf{x}_{k+1} = P_C(\mathbf{x}_k - t_k f'(\mathbf{x}_k)) \)
+    \EndFor
+    \end{algorithmic}
+    \end{algorithm}
+
+
+\subsection{Convergence of the Projected Subgradient Method}
+
+\textbf{Assumptions:}
+\begin{itemize}
+    \item \( f : \mathbb{R}^n \to \mathbb{R} \) is a proper closed and convex function.
+    \item Let \( C \subseteq \operatorname{int}(\operatorname{dom}(f)) \) be nonempty, closed, and convex.
+    \item The optimal set \( X^* \) is nonempty, and the optimal value is \( f^* \).
+    \item There exists a constant \( L_f > 0 \) for which \( \| \mathbf{s} \| \leq L_f \) for all \( \mathbf{s} \in \partial f(\mathbf{x}) \), \( \mathbf{x} \in C \).
+\end{itemize}
+
+Under the above assumptions, let \( \{\mathbf{x}_k\}_{k \geq 0} \) be the sequence generated by the projected subgradient method for solving  
+\[
+\min_{\mathbf{x} \in C} f(\mathbf{x})
+\]  
+
+with positive stepsizes \( \{t_k\}_{k \geq 0} \). If  
+\[
+\frac{\sum_{n=0}^k t_n^2}{\sum_{n=0}^k t_n} \to 0 \quad \text{as } k \to \infty,
+\]  
+
+then  
+\[
+\hat{f}_k - f^* \to 0 \quad \text{as } k \to \infty,
+\]  
+
+where \( \hat{f}_k \equiv \min_{n=0,1,\dots,k} f(\mathbf{x}_n) \).
+
+
+
+
+
+

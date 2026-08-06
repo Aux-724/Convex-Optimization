@@ -1,0 +1,560 @@
+\section{数学基础（Mathematical Basis）}
+\subsection{定义（Mathematical Formulation）}
+
+优化问题通常写成如下形式：
+
+\begin{equation}
+\begin{aligned}
+&\text{最小化}&&  f(\mathbf{x})\\
+&\text{约束为}&& g_i(\mathbf{x})\leq 0,\quad i=1,\ldots,m \\
+&&&\mathbf{x}\in C
+\end{aligned}
+\end{equation}
+
+向量 $\mathbf{x}=(x_1,\ldots,x_n)^\top$ 表示\textbf{优化变量（决策变量，optimization (decision) variables）}。
+
+函数 $f:\mathbb{R}^n\to\mathbb{R}$ 称为\textbf{目标函数（objective function）}。
+
+函数 $g_i:\mathbb{R}^n\to\mathbb{R},i=1,\ldots,m$ 称为\textbf{约束函数（constraint functions）}，表示不等式约束。
+
+集合 $C\subseteq\mathbb{R}^n$ 称为\textbf{约束集（constraint set）}。
+
+
+\subsection{开线段与闭线段（Open and Close Line）}
+
+若 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$，则 $\mathbf{x}$ 与 $\mathbf{y}$ 之间的闭线段定义为：
+\[
+[\mathbf{x}, \mathbf{y}] = \left\{ \mathbf{x} + \alpha(\mathbf{y} - \mathbf{x}) : \alpha \in [0,1] \right\}.
+\]
+
+相应地，开线段 $(\mathbf{x}, \mathbf{y})$ 定义为：
+\[
+(\mathbf{x}, \mathbf{y}) = \left\{ \mathbf{x} + \alpha(\mathbf{y} - \mathbf{x}) : \alpha \in (0,1) \right\}
+\]
+
+其中 $\mathbf{x} \neq \mathbf{y}$；并约定 $(\mathbf{x}, \mathbf{x}) = \emptyset$。
+
+\subsection{单位单纯形（Unit-Simplex）}
+
+\[
+\Delta_n = \left\{ \mathbf{x} \in \mathbb{R}^n : \mathbf{x} \geq 0, \mathbf{e}^\top \mathbf{x} = 1, \text{其中} \quad \mathbf{e} = [1, 1, \cdots]^T \right\}.
+\]
+
+\subsection{范数（Norms）}
+
+$\ell_p$ 范数（$p \geq 1$）定义为：
+\[
+\|\mathbf{x}\|_p = \left( \sum_{i=1}^n |x_i|^p \right)^{\frac{1}{p}}.
+\]
+
+$\ell_1$ 范数（曼哈顿范数，Manhattan norm 或出租车范数，Taxicab Norm）为：
+\[
+\|\mathbf{x}\|_1 = \sum_{i=1}^n |x_i|.
+\]
+
+$\ell_2$ 范数（欧几里得范数，Euclidean norm）为：
+\[
+\|\mathbf{x}\| = \|\mathbf{x}\|_2 = \sqrt{\sum_{i=1}^n x_i^2}.
+\]
+
+$\ell_\infty$ 范数（无穷范数，infinity norm）为：
+\[
+\|\mathbf{x}\|_\infty = \max_{i=1,2,\dots,n} |x_i|.
+\]
+
+\subsection{柯西-施瓦茨不等式（Cauchy-Schwarz Inequality）}
+
+对任意 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$：
+\[
+|\mathbf{x}^\top \mathbf{y}| \leq \|\mathbf{x}\|_2 \cdot \|\mathbf{y}\|_2.
+\]
+
+\subsection{矩阵范数（Matrix Norm）}
+
+$\mathbb{R}^{m \times n}$ 上的范数 $\|\cdot\|$ 是满足以下条件的函数 $\|\cdot\| : \mathbb{R}^{m \times n} \to \mathbb{R}$：
+\begin{itemize}
+    \item （非负性）对任意 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 有 $\|\mathbf{A}\| \geq 0$，且 $\|\mathbf{A}\| = 0$ 当且仅当 $\mathbf{A} = \mathbf{0}$。
+    \item （正齐次性）对任意 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 与 $\lambda \in \mathbb{R}$ 有 $\|\lambda \mathbf{A}\| = |\lambda| \|\mathbf{A}\|$。
+    \item （三角不等式）对任意 $\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times n}$ 有 $\|\mathbf{A} + \mathbf{B}\| \leq \|\mathbf{A}\| + \|\mathbf{B}\|$。
+    \item （次可乘性）对任意维数相容的 $\mathbf{A}, \mathbf{B}$ 有 $\|\mathbf{A}\mathbf{B}\| \leq \|\mathbf{A}\| \|\mathbf{B}\|$。
+\end{itemize}
+
+
+\subsubsection{Frobenius 范数（Frobenius Norm）}
+矩阵 $\mathbf{A}$ 的 Frobenius 范数为：
+\[
+\|\mathbf{A}\|_F = \sqrt{\sum_{i=1}^m\sum_{j=1}^n A_{i,j}^2}, \quad \mathbf{A} \in \mathbb{R}^{m\times n}.
+\]
+
+Frobenius 范数不是诱导范数。
+
+\subsubsection{谱范数（Spectral Norm）}
+
+若 $\|\cdot\|_a = \|\cdot\|_b = \|\cdot\|_2$，则矩阵 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 的诱导 $(2,2)$ 范数等于 $\mathbf{A}$ 的最大奇异值：
+\[
+\|\mathbf{A}\|_2 = \|\mathbf{A}\|_{2,2} = \sqrt{\lambda_{\max}(\mathbf{A}^\top \mathbf{A})} \equiv \sigma_{\max}(\mathbf{A}).
+\]
+
+奇异值可以理解为矩阵在不同正交方向上的“拉伸系数”。最大奇异值就是“最能被拉伸”的方向的伸长倍数。
+
+\begin{itemize}
+    \item $\ell_1$ 范数：
+    当 $\|\cdot\|_a = \|\cdot\|_b = \|\cdot\|_1$ 时，矩阵 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 的诱导 $(1,1)$ 矩阵范数为
+\[
+\|\mathbf{A}\|_1 = \max_{j=1,2,\dots,n} \sum_{i=1}^m |A_{i,j}|.
+\]
+    \item $\ell_\infty$ 范数：
+    当 $\|\cdot\|_a = \|\cdot\|_b = \|\cdot\|_\infty$ 时，矩阵 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 的诱导 $(\infty,\infty)$ 矩阵范数为
+\[
+\|\mathbf{A}\|_\infty = \max_{i=1,2,\dots,m} \sum_{j=1}^n |A_{i,j}|.
+\]
+\end{itemize}
+
+\subsubsection{诱导矩阵范数（Induced Matrix Norm）}
+
+给定矩阵 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 以及分别定义在 $\mathbb{R}^n$ 和 $\mathbb{R}^m$ 上的两个范数 $\|\cdot\|_a$ 与 $\|\cdot\|_b$，诱导矩阵范数 $\|\mathbf{A}\|_{a,b}$（称为 $(a,b)$ 范数）定义为：
+\[
+\|\mathbf{A}\|_{a,b} = \max_{\mathbf{x}} \{\|\mathbf{A} \mathbf{x}\|_b : \|\mathbf{x}\|_a \leq 1\}.
+\]
+由此可得：
+\[
+\|\mathbf{A} \mathbf{x}\|_b \leq \|\mathbf{A}\|_{a,b} \|\mathbf{x}\|_a.
+\]
+
+
+\subsubsection{基本性质（Basic Properties）}
+
+\begin{enumerate}
+    \item Frobenius 范数与矩阵的迹有关：
+    \[
+    \|\mathbf{A}\|_F^2 = \text{trace}(\mathbf{A}^\top \mathbf{A}).
+    \]
+
+    \item Frobenius 范数与矩阵的奇异值 $\sigma_i$ 有关：
+    \[
+    \|\mathbf{A}\|_F^2 = \sum_{i=1}^{\min(m, n)} \sigma_i^2,
+    \]
+
+    其中 $\sigma_i$ 是矩阵的奇异值。
+
+    \item 若矩阵对称正定，则 Frobenius 范数与其特征值 $\lambda_i$ 有关：
+    \[
+    \|\mathbf{A}\|_F^2 = \sum_{i=1}^n \lambda_i^2,
+    \]
+
+    其中 $\lambda_i$ 是矩阵的特征值。
+\end{enumerate}
+
+\subsubsection{计算技巧（Calculation Techniques）}
+
+\textbf{矩阵分解}
+\begin{itemize}
+    \item \textbf{奇异值分解（SVD）：} 若 $\mathbf{A}$ 的 SVD 为 $\mathbf{A} = \mathbf{U} \Sigma \mathbf{V}^\top$，其中 $\Sigma$ 为对角阵，则：
+    \[
+    \|\mathbf{A}\|_F^2 = \mathrm{trace}(\Sigma^2) = \sum_i \sigma_i^2.
+    \]
+
+    当计算奇异值比逐元素计算更快时，这一方式更高效。
+    \item \textbf{QR 分解：} 若 $\mathbf{A} = \mathbf{QR}$，其中 $\mathbf{Q}$ 为正交矩阵，则：
+    \[
+    \|\mathbf{A}\|_F^2 = \|\mathbf{R}\|_F^2.
+    \]
+
+    这适用于稀疏矩阵。
+    \item \textbf{特征值分解（对称矩阵）：} 对于对称矩阵：
+    \[
+    \|\mathbf{A}\|_F^2 = \sum_{i=1}^n \lambda_i^2,
+    \]
+
+    其中 $\lambda_i$ 是 $\mathbf{A}$ 的特征值。
+\end{itemize}
+
+\textbf{迹的性质}
+
+利用 Frobenius 范数与迹的关系：
+\[
+\|\mathbf{A}\|_F^2 = \mathrm{trace}(\mathbf{A}^\top \mathbf{A}).
+\]
+
+只需计算 $\mathbf{A}^\top \mathbf{A}$ 的对角元素：
+\[
+\|\mathbf{A}\|_F^2 = \sum_{i=1}^m \sum_{j=1}^n A_{ij}^2.
+\]
+
+\textbf{分块矩阵}
+
+对于分块矩阵：
+\[
+\mathbf{A} = \begin{bmatrix}
+    \mathbf{A}_1 & \mathbf{A}_2 \\
+    \mathbf{A}_3 & \mathbf{A}_4
+\end{bmatrix},
+\]
+
+其 Frobenius 范数为：
+\[
+\|\mathbf{A}\|_F^2 = \|\mathbf{A}_1\|_F^2 + \|\mathbf{A}_2\|_F^2 + \|\mathbf{A}_3\|_F^2 + \|\mathbf{A}_4\|_F^2.
+\]
+
+\textbf{向量化}
+
+利用矩阵向量化：
+\[
+\|\mathbf{A}\|_F^2 = \|\mathrm{vec}(\mathbf{A})\|_2^2,
+\]
+
+其中 $\mathrm{vec}(\mathbf{A})$ 表示把 $\mathbf{A}$ 的各列依次堆叠成一个向量。写成矩阵形式：
+\[
+\|\mathbf{A}\|_F^2 = \mathbf{A}(:)^\top \mathbf{A}(:),
+\]
+
+其中 $\mathbf{A}(:)$ 表示 $\mathbf{A}$ 的向量化形式。
+
+\textbf{低秩矩阵}
+
+若 $\mathbf{A}$ 是低秩矩阵，可分解为 $\mathbf{A} = \mathbf{UV}^\top$（其中 $\mathbf{U}$ 与 $\mathbf{V}$ 规模较小或为列矩阵），则：
+\[
+\|\mathbf{A}\|_F^2 = \|\mathbf{U}\|_F^2 \cdot \|\mathbf{V}\|_F^2.
+\]
+
+这可以大幅降低计算复杂度。
+
+\subsection{特征值与特征向量（Eigenvalues and Eigenvectors）}
+
+设 $\mathbf{A} \in \mathbb{R}^{n \times n}$。若存在 $\lambda \in \mathbb{C}$ 使得非零向量 $\mathbf{v} \in \mathbb{R}^n$ 满足
+\[
+\mathbf{A} \mathbf{v} = \lambda \mathbf{v},
+\]
+则称 $\mathbf{v}$ 为 $\mathbf{A}$ 的特征向量。
+
+标量 $\lambda$ 称为对应于特征向量 $\mathbf{v}$ 的特征值。
+
+一般而言，实矩阵可能有复特征值；但当矩阵对称时，其特征值必为实数。
+
+\subsection{半正定矩阵的判定（Positive Semi-Definite Check）}
+
+\subsubsection{基于定义的方法（Definition-Based Approach）}
+
+\textbf{对称}矩阵 \( A \) 是半正定的，若对任意向量 \( \mathbf{x} \in \mathbb{R}^n \) 都有：
+\[
+\mathbf{x}^T A \mathbf{x} \geq 0
+\]
+
+优点：这是判定半正定性最严格、最一般的标准。
+
+缺点：对所有可能的向量 \( \mathbf{x} \) 逐一验证通常不可行。
+
+\subsubsection{特征值检验（Eigenvalue Test）}
+
+矩阵 \( A \) 是半正定的，若其所有特征值均非负：
+\[
+\lambda_i \geq 0 \quad \forall i
+\]
+
+步骤：
+  \begin{itemize}
+      \item 1. 求解特征方程 \( \det(A - \lambda I) = 0 \)；
+      \item 2. 检验所有特征值 \( \lambda_i \) 是否非负。
+  \end{itemize}
+
+\subsubsection{主子式检验（Principal Minor Test）}
+
+对于对称矩阵 \( A \)，若其所有\textbf{顺序主子式}（左上角子矩阵的行列式）均非负，则 \( A \) 半正定。
+
+\textbf{例：} 判断以下 \( 3 \times 3 \) 矩阵是否半正定。
+
+\[
+A =
+\begin{bmatrix}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 2
+\end{bmatrix}
+\]
+
+\textbf{第 1 步：确认矩阵对称}
+
+显然 \( A \) 对称，因为 \( A = A^\top \)。
+
+\textbf{第 2 步：计算主子式}
+
+\textbf{一阶主子式：} 即 \( A \) 的对角元素。
+\[
+\det(A^{(1)}_1) = 2 \geq 0 \quad
+\det(A^{(2)}_1) = 2 \geq 0 \quad
+\det(A^{(3)}_1) = 2 \geq 0
+\]
+
+\textbf{二阶主子式：} 取任意两行两列对应的子矩阵。
+
+1. 取前两行两列：
+\[
+A^{(1)}_2 =
+\begin{bmatrix}
+2 & -1 \\
+-1 & 2
+\end{bmatrix}
+\]
+\[
+\det(A^{(1)}_2) = (2)(2) - (-1)(-1) = 4 - 1 = 3 \geq 0
+\]
+
+2. 取第 1、3 行与第 1、3 列：
+\[
+A^{(2)}_2 =
+\begin{bmatrix}
+2 & 0 \\
+0 & 2
+\end{bmatrix}
+\]
+\[
+\det(A^{(2)}_2) = (2)(2) - (0)(0) = 4 \geq 0
+\]
+
+3. 取后两行两列：
+\[
+A^{(3)}_2 =
+\begin{bmatrix}
+2 & -1 \\
+-1 & 2
+\end{bmatrix}
+\]
+\[
+\det(A^{(3)}_2) = (2)(2) - (-1)(-1) = 4 - 1 = 3 \geq 0
+\]
+
+\textbf{三阶主子式：} 即整个矩阵的行列式。
+\[
+\det(A) = 2 \cdot 2 - (-1)(-1) - (1)(-2 \cdot 0 \cdot (-1)) + 0 = 2(4 - 1) - (-1)(2 - 0) + 0 = 2 \times 3 + 2 = 8 \geq 0
+\]
+
+
+\subsubsection{Cholesky 分解（Cholesky Decomposition）}
+
+矩阵 \( A \) 半正定，当且仅当它可以分解为：
+\[
+A = LL^T
+\]
+
+其中 \( L \) 是对角元素非负的下三角矩阵。
+
+步骤：
+  \begin{itemize}
+      \item 1. 尝试进行 Cholesky 分解；
+      \item 2. 若分解成功，检查 \( L \) 的对角元素是否非负。
+  \end{itemize}
+\textbf{例}：
+
+矩阵 \( A = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix} \) 具有如下 Cholesky 分解：
+\[
+L = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}, \quad A = LL^T
+\]
+
+因此 \( A \) 是半正定的。
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        判据 & 正定 & 半正定 \\
+        \midrule
+        定义 & 对所有非零 \( \mathbf{x} \) 有 \( \mathbf{x}^T A \mathbf{x} > 0 \) & 对所有 \( \mathbf{x} \) 有 \( \mathbf{x}^T A \mathbf{x} \geq 0 \) \\
+        特征值 & 所有 \( \lambda_i > 0 \) & 所有 \( \lambda_i \geq 0 \) \\
+        主子式 & 全为正 & 全为非负 \\
+        Cholesky 分解 & \( L_{ii} > 0 \) & \( L_{ii} \geq 0 \) \\
+        \bottomrule
+    \end{tabular}
+    \caption{正定矩阵与半正定矩阵的比较}
+\end{table}
+
+\subsection{谱分解定理（The Spectral Factorization Theorem）}
+
+设 $\mathbf{A} \in \mathbb{R}^{n \times n}$ 为 $n \times n$ 对称矩阵。则存在正交矩阵 $\mathbf{U} \in \mathbb{R}^{n \times n}$ $(\mathbf{U}^\top \mathbf{U} = \mathbf{U} \mathbf{U}^\top = \mathbf{I})$ 与对角矩阵 $\mathbf{D} = \operatorname{diag}(d_1, d_2, \dots, d_n)$，使得
+\[
+\mathbf{U}^\top \mathbf{A} \mathbf{U} = \mathbf{D}.
+\]
+一个直接的结论是 $\operatorname{Tr}(\mathbf{A}) = \sum_{i=1}^n \lambda_i(\mathbf{A})$，以及
+\[
+\det(\mathbf{A}) = \prod_{i=1}^n \lambda_i(\mathbf{A}).
+\]
+
+\subsection{正交矩阵的性质（Properties (Orthogonal Matrices)）}
+正交矩阵 $\mathbf{Q}$ 具有以下关键性质：
+\begin{enumerate}
+    \item \textbf{逆等于转置：}
+    \[
+    \mathbf{Q}^\top = \mathbf{Q}^{-1}
+    \]
+    这意味着 $\mathbf{Q}$ 与其转置相乘得到单位矩阵：
+    \[
+    \mathbf{Q}^\top \mathbf{Q} = \mathbf{I}.
+    \]
+
+    \item \textbf{保持向量范数：} 对任意向量 $\mathbf{x}$，
+    \[
+    \|\mathbf{Qx}\| = \|\mathbf{x}\|.
+    \]
+    这说明正交矩阵保持向量的长度（范数）。
+
+    \item \textbf{保持内积：} 对任意向量 $\mathbf{x}$ 与 $\mathbf{y}$，
+    \[
+    (\mathbf{Qx})^\top (\mathbf{Qy}) = \mathbf{x}^\top \mathbf{y}.
+    \]
+    这意味着正交矩阵保持向量之间的夹角。
+
+    \item \textbf{行列式：} 正交矩阵的行列式为 $+1$ 或 $-1$：
+    \[
+    \det(\mathbf{Q}) = \pm 1.
+    \]
+    行列式为 $+1$ 表示纯旋转，为 $-1$ 表示反射。
+
+    \item \textbf{特征值：} 若 $\lambda$ 是 $\mathbf{Q}$ 的特征值，则 $|\lambda| = 1$，即所有特征值都位于复平面的单位圆上。
+
+    \item \textbf{列向量：} 正交矩阵的列（以及行）构成一组标准正交向量组，即两两正交且长度为 1。
+\end{enumerate}
+
+\subsection{定义（Open and Close Ball）}
+以 $\mathbf{c} \in \mathbb{R}^n$ 为中心、半径为 $r$ 的开球：
+\[
+B(\mathbf{c}, r) = \{\mathbf{x} : \|\mathbf{x} - \mathbf{c}\| < r\}.
+\]
+以 $\mathbf{c} \in \mathbb{R}^n$ 为中心、半径为 $r$ 的闭球：
+\[
+B[\mathbf{c}, r] = \{\mathbf{x} : \|\mathbf{x} - \mathbf{c}\| \leq r\}.
+\]
+
+\subsection{定义（Ellipsoids）}
+\textit{椭球}是形如下式的集合
+\[
+E = \{\mathbf{x} \in \mathbb{R}^n : \mathbf{x}^\top \mathbf{Q} \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} + c \leq 0\},
+\]
+其中 $\mathbf{Q} \in \mathbb{R}^{n \times n}$ 半正定，$\mathbf{b} \in \mathbb{R}^n$，$c \in \mathbb{R}$。
+
+\subsection{定义（Interior points）}
+
+集合 $U$ 的所有内点构成的集合称为该集合的内部，记作 $\operatorname{int}(U)$：
+\[
+\operatorname{int}(U) = \{\mathbf{x} \in U : \text{存在 } r > 0 \text{ 使得 } B(\mathbf{x}, r) \subseteq U\}.
+\]
+
+\subsection{例子（Example）}
+\[
+\operatorname{int}(\mathbb{R}^n_+) = \mathbb{R}^n_{++}, \quad \operatorname{int}(B[\mathbf{c}, r]) = B(\mathbf{c}, r), \quad \operatorname{int}([\mathbf{x}, \mathbf{y}]) = ?
+\]
+
+\subsection{命题（Proposition）}
+
+任意多个开集的并是开集；有限个开集的交是开集。
+
+\subsection{定义（Closeness）}
+
+集合 $U \subseteq \mathbb{R}^n$ 称为闭集，若它包含其中所有收敛序列的极限，即若 $\{\mathbf{x}_i\}_{i=1}^\infty \subseteq U$ 满足当 $i \to \infty$ 时 $\mathbf{x}_i \to \mathbf{x}^*$，则 $\mathbf{x}^* \in U$。
+
+\textit{备注.} 一个已知结论是：$U$ 是闭集当且仅当其补集 $U^c$ 是开集。
+
+
+\subsection{例子（Example）}
+
+闭球 $B[\mathbf{c}, r]$、闭线段、非负象限 $\mathbb{R}_+^n$ 以及单位单纯形 $\Delta_n$ 都是闭集。
+
+\subsection{定义（Boundary Points）}
+
+给定集合 $U \subseteq \mathbb{R}^n$，$U$ 的边界点是满足下述条件的向量 $\mathbf{x} \in \mathbb{R}^n$：$\mathbf{x}$ 的任意邻域中都至少包含 $U$ 中的一个点与其补集 $U^c$ 中的一个点。
+集合 $U$ 的所有边界点构成的集合记作 $\operatorname{bd}(U)$。
+
+\subsection{定义（Closure）}
+集合 $U \subseteq \mathbb{R}^n$ 的闭包记作 $\operatorname{cl}(U)$，定义为包含 $U$ 的最小闭集：
+\[
+\operatorname{cl}(U) = \bigcap \{T : U \subseteq T, T \text{ 为闭集} \}.
+\]
+$\operatorname{cl}(U)$ 的另一个等价定义为：
+\[
+\operatorname{cl}(U) = U \cup \operatorname{bd}(U).
+\]
+
+\subsection{定义（Boundedness）}
+集合 $U \subseteq \mathbb{R}^n$ 称为有界的，若存在 $M > 0$ 使得 $U \subseteq B(0, M)$。
+
+\subsection{定义（Compactness）}
+集合 $U \subseteq \mathbb{R}^n$ 称为紧的，若它既闭又有界。
+
+\subsection{定义（Directional Derivatives and Gradients）}
+
+设 $f$ 是定义在集合 $S \subseteq \mathbb{R}^n$ 上的函数，$\mathbf{x} \in \operatorname{int}(S)$，$\mathbf{d} \in \mathbb{R}^n$。若极限
+\[
+\lim_{t \to 0^+} \frac{f(\mathbf{x} + t\mathbf{d}) - f(\mathbf{x})}{t}
+\]
+存在，则称其为 $f$ 在 $\mathbf{x}$ 处沿方向 $\mathbf{d}$ 的方向导数，记作 $f'(\mathbf{x}; \mathbf{d})$。
+
+\subsection{备注（Remark）}
+\begin{enumerate}
+    \item 对任意 $i = 1, 2, \dots, n$，若极限
+\[
+\lim_{t \to 0} \frac{f(\mathbf{x} + t \mathbf{e}_i) - f(\mathbf{x})}{t}
+\]
+存在，则其值称为第 $i$ 个偏导数，记作 $\frac{\partial f}{\partial x_i}(\mathbf{x})$。
+    \item 若函数 $f$ 在点 $\mathbf{x} \in \mathbb{R}^n$ 处的所有偏导数都存在，则 $f$ 在 $\mathbf{x}$ 处的梯度为
+\[
+\nabla f(\mathbf{x}) = \left( \frac{\partial f}{\partial x_1}(\mathbf{x}), \frac{\partial f}{\partial x_2}(\mathbf{x}), \dots, \frac{\partial f}{\partial x_n}(\mathbf{x}) \right)^\top.
+\]
+\end{enumerate}
+
+\subsection{定义（Continuous Differentiability）}
+定义在开集 $U \subseteq \mathbb{R}^n$ 上的函数 $f$ 称为在 $U$ 上连续可微，若其所有偏导数都存在且在 $U$ 上连续。此时，
+\[
+f'(\mathbf{x}; \mathbf{d}) = \nabla f(\mathbf{x})^\top \mathbf{d}, \quad \mathbf{x} \in U, \mathbf{d} \in \mathbb{R}^n.
+\]
+
+\subsection{命题（Proposition）}
+设 $f : U \to \mathbb{R}$ 定义在开集 $U \subseteq \mathbb{R}^n$ 上，且 $f$ 在 $U$ 上连续可微。则
+\[
+\lim_{\mathbf{d} \to 0} \frac{f(\mathbf{x} + \mathbf{d}) - f(\mathbf{x}) - \nabla f(\mathbf{x})^\top \mathbf{d}}{\|\mathbf{d}\|} = 0, \quad \forall \mathbf{x} \in U.
+\]
+
+\textit{备注.} 上述结论也可写成：
+\[
+f(\mathbf{y}) = f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}) + o(\|\mathbf{y} - \mathbf{x}\|),
+\]
+
+其中 $o(\cdot) : \mathbb{R}^n_+ \to \mathbb{R}$ 是满足当 $t \to 0^+$ 时 $\frac{o(t)}{t} \to 0$ 的一元函数。
+
+\subsection{定义（Twice Differentiability）}
+偏导数 $\partial f$ 本身也是实值函数，可以继续求偏导。$f$ 在 $\mathbf{x} \in U$ 处的 $(i,j)$ 阶偏导数（若存在）定义为
+\[
+\frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{x}) = \frac{\partial}{\partial x_i} \left( \frac{\partial f}{\partial x_j} \right) (\mathbf{x}).
+\]
+
+定义在开集 $U \subseteq \mathbb{R}^n$ 上的函数 $f$ 称为在 $U$ 上二次连续可微，若其所有二阶偏导数都存在且在 $U$ 上连续。此时，对任意 $i \neq j$ 与任意 $\mathbf{x} \in U$：
+\[
+\frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{x}) = \frac{\partial^2 f}{\partial x_j \partial x_i}(\mathbf{x}).
+\]
+
+
+\subsection{定义（The Hessian）}
+$f$ 在点 $\mathbf{x} \in U$ 处的 Hessian 矩阵是如下 $n \times n$ 矩阵：
+\[
+\nabla^2 f(\mathbf{x}) =
+\begin{pmatrix}
+\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_1 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \cdots & \frac{\partial^2 f}{\partial x_2 \partial x_n} \\
+\vdots & \vdots & \ddots & \vdots \\
+\frac{\partial^2 f}{\partial x_n \partial x_1} & \frac{\partial^2 f}{\partial x_n \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_n^2}
+\end{pmatrix}.
+\]
+
+\textit{备注.} 对于二次连续可微函数，Hessian 矩阵是对称矩阵。
+
+\subsection{定理（Linear Approximation Theorem）}
+设 $f : U \to \mathbb{R}$ 定义在开集 $U \subseteq \mathbb{R}^n$ 上，且 $f$ 在 $U$ 上二次连续可微。设 $\mathbf{x} \in U$ 与 $r > 0$ 满足 $B(\mathbf{x}, r) \subseteq U$。则对任意 $\mathbf{y} \in B(\mathbf{x}, r)$，存在 $\xi \in [\mathbf{x}, \mathbf{y}]$ 使得：
+\[
+f(\mathbf{y}) = f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}) + \frac{1}{2} (\mathbf{y} - \mathbf{x})^\top \nabla^2 f(\xi) (\mathbf{y} - \mathbf{x}).
+\]
+
+\subsection{定理（Quadratic Approximation Theorem）}
+设 $f : U \to \mathbb{R}$ 定义在开集 $U \subseteq \mathbb{R}^n$ 上，且 $f$ 在 $U$ 上二次连续可微。设 $\mathbf{x} \in U$ 与 $r > 0$ 满足 $B(\mathbf{x}, r) \subseteq U$。则对任意 $\mathbf{y} \in B(\mathbf{x}, r)$：
+\[
+f(\mathbf{y}) = f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}) + \frac{1}{2} (\mathbf{y} - \mathbf{x})^\top \nabla^2 f(\mathbf{x}) (\mathbf{y} - \mathbf{x}) + o(\|\mathbf{y} - \mathbf{x}\|^2).
+\]
+
+
+\clearpage

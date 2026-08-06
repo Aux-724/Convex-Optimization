@@ -1,0 +1,408 @@
+\section{梯度法（Gradient）}
+
+\subsection{定义（The Gradient Method）}
+\textbf{目标：} 求解问题
+\[
+\min \{ f(\mathbf{x}) : \mathbf{x} \in \mathbb{R}^n \}
+\]
+的最优解。我们考虑的迭代算法具有如下形式
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k + t_k \mathbf{d}_k, \quad k = 0, 1, \dots
+\]
+\begin{itemize}
+    \item $\mathbf{d}_k$ —— 方向。
+    \item $t_k$ —— 步长。
+\end{itemize}
+
+\subsection{步长选择规则（Stepsize Selection Rules）}
+\begin{itemize}
+    \item \textbf{常数步长} —— 对任意 $k$ 取 $t_k = \bar{t}$。 \\
+    \item \textbf{精确步长} —— $t_k$ 是 $f$ 沿射线 $\mathbf{x}_k + t \mathbf{d}_k$ 的最小值点：
+    \[
+    t_k \in \arg\min_{t \geq 0} f(\mathbf{x}_k + t \mathbf{d}_k)
+    \]
+
+    第二种策略完全是理论性的。实际中从不使用，因为即使在一维情形下也无法在有限时间内求得精确最小值。
+
+    \item \textbf{回溯法（Backtracking）} —— 需要三个参数： \\
+    $s > 0, \alpha \in (0,1), \beta \in (0,1)$。以初始步长 $t_k = s$ 开始。 \\
+    当
+    \[
+    f(\mathbf{x}_k) - f(\mathbf{x}_k + t_k \mathbf{d}_k) < -\alpha t_k \nabla f(\mathbf{x}_k)^\top \mathbf{d}_k
+    \]
+    成立时，令 $t_k := \beta t_k$。 \\
+    \textbf{充分下降性质：}
+    \[
+    f(\mathbf{x}_k) - f(\mathbf{x}_k + t_k \mathbf{d}_k) \geq -\alpha t_k \nabla f(\mathbf{x}_k)^\top \mathbf{d}_k.
+    \]
+\end{itemize}
+
+\subsection{方向（Direction）}
+
+\[
+\mathbf{d}_k = - \nabla f(\mathbf{x}_k).
+\]
+
+\subsubsection{引理（Lemma）}
+设 $f$ 是连续可微函数，$\mathbf{x} \in \mathbb{R}^n$ 是非驻点 $\left( \nabla f(\mathbf{x}) \neq 0 \right)$。则问题
+\[
+\min_{\mathbf{d}} \{ f'(\mathbf{x}; \mathbf{d}) : \|\mathbf{d}\| = 1 \}
+\]
+的最优解为 $\mathbf{d} = -\frac{\nabla f(\mathbf{x})}{\|\nabla f(\mathbf{x})\|}$。
+
+\subsection{精确线搜索（Exact Line Search）}
+
+\subsubsection{算法（Algorithm）}
+
+\begin{algorithm}[H]
+\caption{梯度法（The Gradient Method）}
+\begin{algorithmic}[1]
+    \State \textbf{输入：} $\epsilon > 0$ —— 容差参数。
+    \State \textbf{初始化：} 任取 $\mathbf{x}_0 \in \mathbb{R}^n$。
+    \For{$k = 0, 1, 2, \dots$}
+        \State 通过对函数
+        \[
+        g(t) = f(\mathbf{x}_k - t \nabla f(\mathbf{x}_k))
+        \]
+        做线搜索来选取步长 $t_k$。
+        \State 令 $\mathbf{x}_{k+1} = \mathbf{x}_k - t_k \nabla f(\mathbf{x}_k)$。
+        \If{$\|\nabla f(\mathbf{x}_{k+1})\| \leq \epsilon$}
+            \State 则停止，输出 $\mathbf{x}_{k+1}$。
+        \EndIf
+    \EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{例子（Example）}
+\[
+\min x^2 + 2y^2
+\]
+\[
+\mathbf{x}_0 = (2, 1), \, \epsilon = 10^{-5}, \, \text{精确线搜索}.
+\]
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{fig-gradient-exact-line-search-path.png}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{引理（Lemma）}
+设 $\{\mathbf{x}_k\}_{k \geq 0}$ 是用带精确线搜索的梯度法求解连续可微函数 $f$ 的最小化问题所生成的序列。则对任意 $k = 0, 1, 2, \dots$ 有
+\[
+(\mathbf{x}_{k+2} - \mathbf{x}_{k+1})^\top (\mathbf{x}_{k+1} - \mathbf{x}_k) = 0.
+\]
+
+\subsubsection{证明（Proof）}
+
+\[
+\mathbf{x}_{k+1} - \mathbf{x}_k = -t_k \nabla f(\mathbf{x}_k), \, \mathbf{x}_{k+2} - \mathbf{x}_{k+1} = -t_{k+1} \nabla f(\mathbf{x}_{k+1})
+\]
+因此只需证明
+\[
+\nabla f(\mathbf{x}_k)^\top \nabla f(\mathbf{x}_{k+1}) = 0.
+\]
+由
+\[
+t_k \in \arg \min_{t \geq 0} \{g(t) \equiv f(\mathbf{x}_k - t \nabla f(\mathbf{x}_k))\}
+\]
+可知 $g'(t_k) = 0$，即
+\[
+-\nabla f(\mathbf{x}_k)^\top \nabla f(\mathbf{x}_k - t_k \nabla f(\mathbf{x}_k)) = 0
+\]
+\[
+\nabla f(\mathbf{x}_k)^\top \nabla f(\mathbf{x}_{k+1}) = 0
+\]
+
+\subsection{梯度的 Lipschitz 连续性（Lipschitz Continuity of the Gradient）}
+
+\subsubsection{定义（Definition）}
+设 $f$ 是 $\mathbb{R}^n$ 上的连续可微函数。若存在 $L \geq 0$ 使得对任意 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$ 有
+\[
+\|\nabla f(\mathbf{x}) - \nabla f(\mathbf{y})\| \leq L \|\mathbf{x} - \mathbf{y}\|,
+\]
+则称 $f$ 具有 \textcolor{blue}{Lipschitz 梯度}。
+
+$L$ 称为 \textcolor{blue}{Lipschitz 常数}。
+\begin{itemize}
+    \item 若 $\nabla f$ 关于常数 $L$ 是 Lipschitz 的，则对任意 $\tilde{L} \geq L$ 它关于 $\tilde{L}$ 也是 Lipschitz 的。
+    \item 梯度以 $L$ 为 Lipschitz 常数的函数类记作 $C_L^{1,1}(\mathbb{R}^n)$，或简记为 $C_L^{1,1}$。
+\end{itemize}
+
+\subsubsection{备注（Remark）}
+这里第一个 “1” 表示 $f$ 一阶可微，即具有一阶光滑性。Lipschitz 连续性可以看作介于 $C^1$ 与 $C^2$ 之间的“1.5 阶”光滑性。
+
+\( C^{k, \alpha} \) 是描述更精细光滑程度的常用记号：
+\begin{itemize}
+    \item \( C^k \)：函数具有 \( k \) 阶连续导数。
+    \item \( C^{k, \alpha} \)：\( k \) 阶导数满足指数为 \( \alpha \in (0, 1] \) 的 Hölder 连续性。
+    \begin{itemize}
+        \item Hölder 连续性定义为：
+        \[
+        \| f^{(k)}(x) - f^{(k)}(y) \| \leq C \| x - y \|^\alpha,
+        \]
+        其中 \( \alpha = 1 \) 即对应 Lipschitz 连续性。
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{例子（Example）}
+\begin{itemize}
+    \item \textbf{线性函数}
+ —— 给定 $\mathbf{a} \in \mathbb{R}^n$，函数 $f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x}$ 属于 $C_0^{1,1}$。
+    \item \textbf{二次函数}
+ —— 设 $\mathbf{A}$ 是 $n \times n$ 对称矩阵，$\mathbf{b} \in \mathbb{R}^n$，$c \in \mathbb{R}$，则函数
+\[
+f(\mathbf{x}) = \mathbf{x}^\top \mathbf{A} \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} + c
+\]
+是 $C^{1,1}$ 函数，且 $\nabla f$ 的最小 Lipschitz 常数为 $2 \|\mathbf{A}\|_2$。
+\end{itemize}
+
+\subsubsection{定理（与 Hessian 有界性的等价性，Equivalence to Boundedness of the Hessian）}
+设 $f$ 是 $\mathbb{R}^n$ 上的二次连续可微函数。则下列两个命题等价：
+\begin{enumerate}
+    \item $f \in C_L^{1,1}(\mathbb{R}^n)$
+    \item 对任意 $\mathbf{x} \in \mathbb{R}^n$ 有 $\|\nabla^2 f(\mathbf{x})\| \leq L$
+\end{enumerate}
+
+\subsection{收敛性（Convergence）}
+\subsubsection{引理（下降引理，Descent Lemma）}
+设 $D \subseteq \mathbb{R}^n$ 且对某个 $L > 0$ 有 $f \in C_L^{1,1}(D)$。则对任意满足 $[\mathbf{x}, \mathbf{y}] \subseteq D$ 的 $\mathbf{x}, \mathbf{y} \in D$ 有
+\[
+f(\mathbf{y}) \leq f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}) + \frac{L}{2} \|\mathbf{x} - \mathbf{y}\|^2.
+\]
+
+\subsubsection{引理（充分下降引理，Sufficient Decrease Lemma）}
+设对某个 $L > 0$ 有 $f \in C^{1,1}_L(D)$。则对任意 $\mathbf{x} \in \mathbb{R}^n$ 与 $t > 0$ 有
+\[
+f(\mathbf{x}) - f(\mathbf{x} - t \nabla f(\mathbf{x})) \geq t \left( 1 - \frac{L t}{2} \right) \| \nabla f(\mathbf{x}) \|^2.
+\]
+
+
+\subsubsection{引理（梯度法的充分下降性，Sufficient Decrease of the Gradient Method）}
+设 $f \in C_L^{1,1}(D)$。设 $\{ \mathbf{x}_k \}_{k \geq 0}$ 是用梯度法（GM）求解 $\min_{\mathbf{x} \in \mathbb{R}^n} f(\mathbf{x})$ 时按以下某种步长策略生成的序列：
+\begin{itemize}
+    \item 常数步长 $\bar{t} \in \left(0, \frac{2}{L}\right)$
+    \item 精确线搜索
+    \item 参数为 $s > 0$ 与 $\alpha, \beta \in (0,1)$ 的回溯法
+\end{itemize}
+则
+\[
+f(\mathbf{x}_k) - f(\mathbf{x}_{k+1}) \geq M \|\nabla f(\mathbf{x}_k)\|^2,
+\]
+其中
+\[
+M =
+\begin{cases}
+    \bar{t} \left( 1 - \frac{\bar{t} L}{2} \right) & \text{常数步长} \\
+    \frac{1}{2L} & \text{精确线搜索} \\
+    \alpha \min \left\{ s, \frac{2(1-\alpha\beta)}{L} \right\} & \text{回溯法}
+\end{cases}
+\]
+
+\subsubsection{定理（梯度范数的收敛速度，Rate of Convergence of Gradient Norms）}
+在定理 4.25 的设定下，设 $f^*$ 是收敛序列 $\{ f(\mathbf{x}_k) \}_{k \geq 0}$ 的极限。则对任意 $n = 0, 1, 2, \dots$ 有
+\[
+\min_{k=0,1,\dots,n} \|\nabla f(\mathbf{x}_k)\| \leq \sqrt{\frac{f(\mathbf{x}_0) - f^*}{M(n+1)}}.
+\]
+
+
+\subsubsection{定理（特征值范围对收敛速度的影响，The Effect of Range of Eigenvalue on Convergence Rate）}
+设 $\{\mathbf{x}_k\}_{k \geq 0}$ 是用带精确线搜索的梯度法求解问题
+\[
+\min_{\mathbf{x} \in \mathbb{R}^n} \mathbf{x}^\top A \mathbf{x} \quad (A \succeq 0)
+\]
+所生成的序列。则对任意 $k = 0, 1, \dots$ 有
+\[
+f(\mathbf{x}_{k+1}) \leq \left( \frac{M - m}{M + m} \right)^2 f(\mathbf{x}_k)
+\]
+其中 $M = \lambda_{\max}(A), \, m = \lambda_{\min}(A)$。
+
+\subsubsection{引理（Kantorovich 不等式，Kantorovich Inequality）}
+设 $\mathbf{A}$ 是 $n \times n$ 正定矩阵。则对任意 $0 \neq \mathbf{x} \in \mathbb{R}^n$ 有
+\[
+\frac{(\mathbf{x}^\top \mathbf{x})^2}{(\mathbf{x}^\top \mathbf{A} \mathbf{x})(\mathbf{x}^\top \mathbf{A}^{-1} \mathbf{x})}
+\geq \frac{4 \lambda_{\max}(\mathbf{A}) \lambda_{\min}(\mathbf{A})}{(\lambda_{\max}(\mathbf{A}) + \lambda_{\min}(\mathbf{A}))^2}.
+\]
+
+\subsubsection{定义（条件数，The Condition Number）}
+设 $\mathbf{A}$ 是 $n \times n$ 正定矩阵。则 $\mathbf{A}$ 的\textcolor{blue}{条件数}定义为
+\[
+\kappa(\mathbf{A}) = \frac{\lambda_{\max}(\mathbf{A})}{\lambda_{\min}(\mathbf{A})}.
+\]
+
+\begin{itemize}
+    \item 条件数很大的矩阵（或二次函数）称为\textcolor{blue}{病态的（ill-conditioned）}。
+    \item 条件数较小的矩阵称为\textcolor{blue}{良态的（well-conditioned）}。
+    \item 条件数\textcolor{blue}{大}意味着梯度法所需迭代次数\textcolor{blue}{多}。
+    \item 条件数\textcolor{blue}{小}意味着梯度法所需迭代次数\textcolor{blue}{少}。
+    \item 对非二次函数，$\mathbf{x}_k$ 收敛到驻点 $\mathbf{x}^*$ 的渐近收敛速度通常由 \textcolor{blue}{$\nabla^2 f(\mathbf{x}^*)$ 的条件数}决定。
+\end{itemize}
+
+\subsubsection{命题（扰动与条件数，Perturbation and condition number）}
+
+设给定线性方程组
+\[
+\mathbf{A} \mathbf{x} = \mathbf{b}
+\]
+其中 $\mathbf{A} \succ 0$，并设 $\mathbf{x}$ 确为该方程组的解（$\mathbf{x} = \mathbf{A}^{-1} \mathbf{b}$）。
+
+若右端项受到扰动变为 $\mathbf{b} + \Delta \mathbf{b}$，新方程组的解 $\mathbf{x} + \Delta \mathbf{x}$ 会如何变化？
+\[
+\Delta \mathbf{x} = \mathbf{A}^{-1} \Delta \mathbf{b}.
+\]
+结论：
+\[
+\frac{\|\Delta \mathbf{x}\|}{\|\mathbf{x}\|} \leq \kappa(\mathbf{A}) \frac{\|\Delta \mathbf{b}\|}{\|\mathbf{b}\|}.
+\]
+
+\subsection{尺度化梯度法（Scaled Gradient Method）}
+考虑最小化问题
+\[
+(P) \quad \min\{f(\mathbf{x}) : \mathbf{x} \in \mathbb{R}^n\}.
+\]
+给定非奇异矩阵 $\mathbf{S} \in \mathbb{R}^{n \times n}$，作线性变量替换 $\mathbf{x} = \mathbf{S} \mathbf{y}$，得到等价问题
+\[
+(P') \quad \min\{g(\mathbf{y}) \equiv f(\mathbf{S}\mathbf{y}) : \mathbf{y} \in \mathbb{R}^n\}.
+\]
+由于 $\nabla g(\mathbf{y}) = \mathbf{S}^\top \nabla f(\mathbf{S}\mathbf{y}) = \mathbf{S}^\top \nabla f(\mathbf{x})$，对 $(P')$ 应用梯度法为
+\[
+\mathbf{y}_{k+1} = \mathbf{y}_k - t_k \mathbf{S}^\top \nabla f(\mathbf{S}\mathbf{y}_k).
+\]
+上式左乘 $\mathbf{S}$，并记 $\mathbf{x}_k = \mathbf{S}\mathbf{y}_k$，得
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - t_k \mathbf{S}\mathbf{S}^\top \nabla f(\mathbf{x}_k).
+\]
+令 $\mathbf{D} = \mathbf{S} \mathbf{S}^\top$，即得\textcolor{blue}{尺度化梯度法（scaled gradient method）}：
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - t_k \mathbf{D} \nabla f(\mathbf{x}_k).
+\]
+由于 $\mathbf{D} \succ 0$，方向 $-\mathbf{D} \nabla f(\mathbf{x}_k)$ 是下降方向：
+\[
+f'(\mathbf{x}_k; -\mathbf{D} \nabla f(\mathbf{x}_k)) = -\nabla f(\mathbf{x}_k)^\top \mathbf{D} \nabla f(\mathbf{x}_k) < 0.
+\]
+以 $\mathbf{D}$ 为尺度矩阵的尺度化梯度法，等价于对函数 $g(\mathbf{y}) = f(\mathbf{D}^{1/2} \mathbf{y})$ 使用梯度法。
+注意 $g$ 的梯度与 Hessian 为
+\[
+\nabla g(\mathbf{y}) = \mathbf{D}^{1/2} \nabla f(\mathbf{D}^{1/2} \mathbf{y}) = \mathbf{D}^{1/2} \nabla f(\mathbf{x})
+\]
+\[
+\nabla^2 g(\mathbf{y}) = \mathbf{D}^{1/2} \nabla^2 f(\mathbf{D}^{1/2} \mathbf{y}) \mathbf{D}^{1/2} = \mathbf{D}^{1/2} \nabla^2 f(\mathbf{x}) \mathbf{D}^{1/2}
+\]
+通常的目标是选取 $\mathbf{D}_k$，使 $\mathbf{D}_k^{1/2} \nabla^2 f(\mathbf{x}_k) \mathbf{D}_k^{1/2}$ 的条件数尽可能好。
+
+
+\subsubsection{牛顿法（Newton's method）}
+\[
+\mathbf{D}_k = (\nabla^2 f(\mathbf{x}_k))^{-1}
+\]
+
+\subsubsection{对角尺度化（Diagonal scaling）}
+取 $\mathbf{D}_k$ 为对角矩阵。例如，
+\[
+(\mathbf{D}_k)_{ii} = \left( \frac{\partial^2 f(\mathbf{x}_k)}{\partial x_i^2} \right)^{-1}
+\]
+当各决策变量的数量级差异较大时，对角尺度化非常有效。
+
+\subsubsection{高斯-牛顿法（The Gauss-Newton Method）}
+非线性最小二乘问题：
+
+\[
+(\text{NLS}): \quad \min_{\mathbf{x} \in \mathbb{R}^n} \left\{ g(\mathbf{x}) \equiv \sum_{i=1}^m (f_i(\mathbf{x}) - c_i)^2 \right\}.
+\]
+其中 $f_1, \dots, f_m$ 在 $\mathbb{R}^n$ 上连续可微，$c_1, \dots, c_m \in \mathbb{R}$。记
+
+\[
+F(\mathbf{x}) = \begin{pmatrix}
+f_1(\mathbf{x}) - c_1 \\
+f_2(\mathbf{x}) - c_2 \\
+\vdots \\
+f_m(\mathbf{x}) - c_m
+\end{pmatrix}
+\]
+则问题变为：
+\[
+\min \|F(\mathbf{x})\|^2
+\]
+给定第 $k$ 次迭代点 $\mathbf{x}_k$，下一个迭代点取为使线性化各项的平方和最小者，即
+
+\[
+\mathbf{x}_{k+1} = \arg \min_{\mathbf{x} \in \mathbb{R}^n} \left\{ \sum_{i=1}^m \left[ f_i(\mathbf{x}_k) + \nabla f_i(\mathbf{x}_k)^\top (\mathbf{x} - \mathbf{x}_k) - c_i \right]^2 \right\}.
+\]
+因此一般步实际上就是求解线性最小二乘问题：
+\[
+\min \|\mathbf{A}_k \mathbf{x} - \mathbf{b}_k\|^2
+\]
+其中
+\[
+\mathbf{A}_k = \begin{pmatrix}
+\nabla f_1(\mathbf{x}_k)^\top \\
+\nabla f_2(\mathbf{x}_k)^\top \\
+\vdots \\
+\nabla f_m(\mathbf{x}_k)^\top
+\end{pmatrix} = J(\mathbf{x}_k)
+\]
+即所谓的 \textcolor{blue}{Jacobian（雅可比）}矩阵，假设其列满秩；而
+\[
+\mathbf{b}_k = \begin{pmatrix}
+\nabla f_1(\mathbf{x}_k)^\top \mathbf{x}_k - f_1(\mathbf{x}_k) + c_1 \\
+\nabla f_2(\mathbf{x}_k)^\top \mathbf{x}_k - f_2(\mathbf{x}_k) + c_2 \\
+\vdots \\
+\nabla f_m(\mathbf{x}_k)^\top \mathbf{x}_k - f_m(\mathbf{x}_k) + c_m
+\end{pmatrix} = J(\mathbf{x}_k) \mathbf{x}_k - F(\mathbf{x}_k).
+\]
+根据最小二乘的正规方程，高斯-牛顿法可写为：
+\[
+\mathbf{x}_{k+1} = (J(\mathbf{x}_k)^\top J(\mathbf{x}_k))^{-1} J(\mathbf{x}_k)^\top \mathbf{b}_k
+\]
+GN 方法也可改写为：
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - (J(\mathbf{x}_k)^\top J(\mathbf{x}_k))^{-1} J(\mathbf{x}_k)^\top F(\mathbf{x}_k)
+\]
+\[
+= \mathbf{x}_k - \frac{1}{2} (J(\mathbf{x}_k)^\top J(\mathbf{x}_k))^{-1} \nabla g(\mathbf{x}_k)
+\]
+其中目标函数 $g(\mathbf{x}) = \|F(\mathbf{x})\|^2$ 的梯度为
+\[
+\nabla g(\mathbf{x}) = 2 J(\mathbf{x})^\top F(\mathbf{x})
+\]
+也就是说，它是取特殊尺度矩阵的尺度化梯度法：
+\[
+\mathbf{D}_k = \frac{1}{2} (J(\mathbf{x}_k)^\top J(\mathbf{x}_k))^{-1}
+\]
+
+高斯-牛顿法没有引入步长，因而可能发散。引入步长的一个著名变体是\textcolor{blue}{阻尼高斯-牛顿法（damped Gauss-Newton Method）}。
+
+\subsubsection{阻尼高斯-牛顿法（Damped Gauss-Newton Method）}
+\begin{enumerate}
+    \item 计算方向：
+    \[
+    \mathbf{d}_k = - (J(\mathbf{x}_k)^\top J(\mathbf{x}_k))^{-1} \nabla g(\mathbf{x})
+    \]
+    \item 确定步长 $t_k$：用线搜索方法沿方向 $\mathbf{d}_k$ 求最优步长 $t_k$，即最小化
+    \[
+    h(t) = g(\mathbf{x}_k + t \mathbf{d}_k)
+    \]
+    \item 更新：
+    \[
+    \mathbf{x}_{k+1} = \mathbf{x}_k + t_k \mathbf{d}_k
+    \]
+\end{enumerate}
+
+\subsubsection{Fermat-Weber 问题（Fermat-Weber Problem）}
+
+Fermat-Weber 问题表述如下：给定 $\mathbb{R}^n$ 中的 $m$ 个点 $\mathbf{a}_1, \dots, \mathbf{a}_m$ 以及权重 $\omega_1, \dots, \omega_m > 0$，目标是找到一点 $\mathbf{x} \in \mathbb{R}^n$，使其到这些点的加权距离之和最小：
+
+\[
+\min_{\mathbf{x} \in \mathbb{R}^n} \left\{ f(\mathbf{x}) = \sum_{i=1}^m \omega_i \|\mathbf{x} - \mathbf{a}_i\| \right\}
+\]
+
+\subsubsection{Weiszfeld 方法（Weiszfeld's Method）}
+
+Weiszfeld 方法用于迭代求解 Fermat-Weber 问题。从初始猜测 $\mathbf{x}_0$ 出发，第 $k$ 次迭代的更新公式为：
+
+\[
+\mathbf{x}_{k+1} = T(\mathbf{x}_k) = \frac{\sum_{i=1}^m \frac{\omega_i \mathbf{a}_i}{\|\mathbf{x}_k - \mathbf{a}_i\|}}{\sum_{i=1}^m \frac{\omega_i}{\|\mathbf{x}_k - \mathbf{a}_i\|}}
+\]
+
+该方法是一种不动点迭代，也可以看作步长由权重与距离决定的梯度法。
+

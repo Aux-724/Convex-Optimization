@@ -1,0 +1,250 @@
+\section{次梯度法（Subgradient Method）}
+
+\subsection{定理（非正式，Informal）}
+
+任何凸函数几乎处处可微。
+
+\subsection{次梯度简介（Introduction to Subgradient）}
+
+对可微凸函数 $f: \mathbb{R}^n \to (-\infty, \infty]$，它在向量 $x \in \operatorname{dom}(f)$ 处的线性化为：
+\[
+f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}),
+\]
+
+并且对所有 $\mathbf{y} \in \operatorname{dom}(f)$ 有
+
+\[
+f(\mathbf{y}) \geq f(\mathbf{x}) + \nabla f(\mathbf{x})^\top (\mathbf{y} - \mathbf{x}).
+\]
+
+
+这说明凸函数的线性化始终是它的下界。
+
+\subsection{定义（次梯度与次微分，Subgradient and Subdifferential）}
+
+设 $f: \mathbb{R}^n \to (- \infty, \infty]$ 是正常凸函数（即 $f$ 不恒等于 $\infty$）。若对所有 $\mathbf{y} \in \operatorname{dom}(f)$ 有
+\[
+f(\mathbf{y}) \geq f(\mathbf{x}) + \mathbf{g}^\top (\mathbf{y} - \mathbf{x}),
+\]
+则称向量 $\mathbf{g} \in \mathbb{R}^n$ 是 $f$ 在点 $\mathbf{x} \in \operatorname{dom}(f)$ 处的\textbf{次梯度（subgradient）}。
+
+$f$ 在 $\mathbf{x}$ 处所有次梯度构成的集合称为 $f$ 在 $\mathbf{x}$ 处的\textbf{次微分（subdifferential）}，记作 $\partial f(\mathbf{x})$。
+
+\subsubsection{可微点处的次梯度}
+
+对可微凸函数，在每一点 $\mathbf{x} \in \operatorname{dom}(f)$ 处，次梯度集合 $\partial f(\mathbf{x})$ 只包含梯度 $\nabla f(\mathbf{x})$。
+
+\subsubsection{不可微点处的次梯度}
+
+对于在某点不可微的凸函数，其次微分是一个次梯度的集合，而不是单个次梯度。
+
+\subsection{上境图（Epigraph）}
+
+函数 $f: \mathbb{R}^n \to \mathbb{R}$ 的上境图是位于 $f$ 图像上方的点集：
+
+\[
+\operatorname{epi}(f) = \{(\mathbf{x}, t) \in \mathbb{R}^{n} × \mathbb{R}: f(\mathbf{x}) \leq t\}.
+\]
+
+次微分不等式可以与几何直观结合：次梯度 \(s\) 的概念可用支撑超平面描述如下。
+
+对点 \((x, f(x))\) 处的次梯度 \(s\)，\textbf{支撑超平面} \(H\) 定义为：
+\[
+H = \{(y, \gamma) \in \mathbb{R}^{n+1} : (-s^\top, 1)^\top (y; \gamma) = (-s^\top, 1)^\top (x; f(x)) \}.
+\]
+
+该超平面经过点 \((x, f(x))\) 并支撑 \(f\) 的上境图。
+
+换言之，这个超平面“紧贴”上境图的边界，并满足超平面上方的点都属于 \(\operatorname{epi}(f)\)。这与次微分条件是一致的。
+
+\subsection{定理（次微分集的闭性与凸性，Closedness and Convexity of the Subdifferential Set）}
+
+设 \( f : \mathbb{R}^n \to (-\infty, \infty] \) 是正常函数。则对任意 \( \mathbf{x} \in \operatorname{dom}(f) \)，集合 \( \partial f(\mathbf{x}) \) 是\textbf{\textcolor{blue}{闭凸集}}。
+
+\subsection{定义（次可微性，Subdifferentiability）}
+
+若正常函数 $f: \mathbb{R}^n \to (-\infty, \infty]$ 在点 $\mathbf{x} \in \operatorname{dom}(f)$ 处的次微分 $\partial f(\mathbf{x})$ 非空，则称 $f$ 在该点\textbf{次可微}。
+
+\subsection{引理（次微分集非空 $\to$ 凸性，Nonemptiness of Subdifferential Sets $\to$ Convexity）}
+
+设 $f: \mathbb{R}^n \to (-\infty, \infty]$ 是正常函数且 $\operatorname{dom}(f)$ 为凸集。若对任意 $\mathbf{x} \in \operatorname{dom}(f)$，次微分 $\partial f(\mathbf{x})$ 都非空，则 $f$ 是凸函数。
+
+\subsection{定理（定义域内点处次微分集的非空性与有界性）}
+
+设 \( f \) 是\textbf{\textcolor{blue}{正常凸}}函数，且 \( \mathbf{x} \in \operatorname{int}(\operatorname{dom}(f)) \)。则 \( \partial f(\mathbf{x}) \) \textbf{\textcolor{blue}{非空}}且\textbf{\textcolor{blue}{有界}}。
+
+\subsubsection{推论（Corollary）}
+
+设 $f:\mathbb{R}^n \to \mathbb{R}$ 是凸函数，则 $f$ 在 $\mathbb{R}^n$ 上处处次可微。
+
+
+\subsection{最大值公式（Max Formula）}
+
+设 $f:\mathbb{R}^n \to \mathbb{R}$ 是正常凸函数。则对任意 $\mathbf{x} \in \operatorname{int}(\operatorname{dom}(f))$ 与 $\mathbf{d} \in \mathbb{R}^n$，
+\[
+f'(\mathbf{x}; \mathbf{d}) = \max\{ \mathbf{s}^\top \mathbf{d} : \mathbf{s} \in \partial f(\mathbf{x}) \}.
+\]
+
+\subsection{定理（可微点处的次微分，The Subdifferential at points of differentiability）}
+
+设 \( f : \mathbb{R}^n \to (-\infty, \infty] \) 是正常凸函数，$\mathbf{x} \in \operatorname{int}(\operatorname{dom}(f))$。若 \( f \) 在 \( \mathbf{x} \) 处可微，则 \( \partial f(\mathbf{x}) = \{ \nabla f(\mathbf{x}) \} \)。
+
+反之，若 $f$ 在 $\mathbf{x}$ 处的次梯度唯一，则 $f$ 在 $\mathbf{x}$ 处可微，且 $\partial f(\mathbf{x}) = \{ \nabla f(\mathbf{x}) \}$。
+
+\subsection{定理（乘以正标量，Multiplication by a positive scalar）}
+
+在凸分析中，\textbf{次梯度}是凸函数在给定点处“斜率”的推广概念，对不可微点尤其有用。次梯度的计算在优化问题中十分重要，因为它为优化算法提供了方向信息。
+
+次梯度的计算方法通常分为两类：
+
+1. \textbf{弱结果（Weak Results）}：这些是计算某些次梯度的规则，即在特定情形下可以直接给出具体的次梯度向量，但并不能完整刻画整个次微分集。
+
+2. \textbf{强结果（Strong Results）}：这些给出次微分集的完整刻画，使我们能够完全了解并描述所有可能的次梯度向量。
+
+设 $f: \mathbb{R}^n \to (-\infty, \infty]$ 是正常凸函数，$\mathbf{x} \in \operatorname{dom}(f)$。则对任意 $\mathbf{x}$ 与任意 $\alpha > 0$ 有
+\[
+\partial (\alpha f)(\mathbf{x}) =  \alpha \partial f(\mathbf{x}).
+\]
+
+
+\subsection{定理（求和，Summation）}
+
+设 \( f_1, f_2 : \mathbb{R}^n \to (-\infty, \infty] \) 是正常凸函数。
+
+(a) 若 \( \mathbf{x} \in \operatorname{dom}(f_1) \cap \operatorname{dom}(f_2) \)，则有包含关系：
+\[
+\partial f_1(\mathbf{x}) + \partial f_2(\mathbf{x}) \subseteq \partial (f_1 + f_2)(\mathbf{x}).
+\]
+
+(b) 若 \( \mathbf{x} \in \operatorname{int}(\operatorname{dom}(f_1)) \cap \operatorname{int}(\operatorname{dom}(f_2)) \)，则
+\[
+\partial (f_1 + f_2)(\mathbf{x}) = \partial f_1(\mathbf{x}) + \partial f_2(\mathbf{x}).
+\]
+
+\subsection{定理（仿射变换，Affine transformation）}
+
+设 \( f : \mathbb{R}^m \to (-\infty, \infty] \) 是正常凸函数，\( A \in \mathbb{R}^{m \times n} \)。令
+\[
+h(\mathbf{x}) = f(A\mathbf{x} + \mathbf{b}), \quad \text{其中 } \mathbf{b} \in \mathbb{R}^m.
+\]
+
+假设 \( h \) 是正常函数，即
+\[
+\operatorname{dom}(h) = \{ \mathbf{x} \in \mathbb{R}^n : A\mathbf{x} + \mathbf{b} \in \operatorname{dom}(f) \} \neq \emptyset.
+\]
+
+(a) （次微分演算的弱仿射变换法则）对任意 \( \mathbf{x} \in \operatorname{dom}(h) \)，
+\[
+A^\top (\partial f(A\mathbf{x} + \mathbf{b})) \subseteq \partial h(\mathbf{x}).
+\]
+
+\begin{itemize}
+    \item 左端解释：\( A^\top (\partial f(A\mathbf{x} + \mathbf{b})) \) 表示把 \( f \) 在点 \( A\mathbf{x} + \mathbf{b} \) 处的所有次梯度向量施加线性变换 \( A^\top \) 后得到的新集合。
+    \item 右端解释：\( \partial h(\mathbf{x}) \) 表示函数 \( h \) 在点 \( \mathbf{x} \) 处的次微分集。
+\end{itemize}
+
+含义：这部分说明变换后函数 \( h \) 的次微分集至少包含 \( f \) 在对应点处的次微分集经线性变换 \( A^\top \) 后的所有向量。
+
+(b) （次微分演算的仿射变换法则）若 \( \mathbf{x} \in \operatorname{int}(\operatorname{dom}(h)) \)，则
+\[
+\partial h(\mathbf{x}) = A^\top (\partial f(A\mathbf{x} + \mathbf{b})).
+\]
+
+此时，\( h \) 的次微分集不仅包含 \( A^\top \partial f(A\mathbf{x} + \mathbf{b}) \) 中的所有向量，二者实际上是相等的。
+
+\subsection{定理（次微分演算的最大值法则，Max Rule of Subdifferential Calculus）}
+
+设 \( f_1, f_2, \dots, f_m : \mathbb{R}^n \to (-\infty, \infty] \) 是正常凸函数，定义
+\[
+f(\mathbf{x}) = \max\{f_1(\mathbf{x}), f_2(\mathbf{x}), \dots, f_m(\mathbf{x})\}.
+\]
+
+设 \( \mathbf{x} \in \bigcap_{i=1}^m \operatorname{int}(\operatorname{dom}(f_i)) \)。则
+\[
+\partial f(\mathbf{x}) = \operatorname{conv}\left(\bigcup_{i \in I(\mathbf{x})} \partial f_i(\mathbf{x})\right),
+\]
+
+其中 \( I(\mathbf{x}) = \{ i \in \{1, 2, \dots, m\} : f_i(\mathbf{x}) = f(\mathbf{x}) \} \)。
+
+
+\subsection{定理（Fermat 最优性条件，Fermat's optimality condition）}
+
+设 \( f : \mathbb{R}^n \to (-\infty, \infty] \) 是正常凸函数。则
+\[
+\mathbf{x}^* \in \operatorname{argmin}\{f(\mathbf{x}) : \mathbf{x} \in \mathbb{R}^n\}
+\]
+
+当且仅当 \( \mathbf{0} \in \partial f(\mathbf{x}^*) \)。
+
+\subsection{定理（凸约束优化的最优性条件，Optimality Conditions for Convex Constrained Optimization）}
+
+设 \( f : \mathbb{R}^n \to \mathbb{R} \) 是正常凸函数，\( C \) 是凸集且 \( \operatorname{int}(\operatorname{dom}(f)) \cap \operatorname{int}(C) \neq \emptyset \)。则
+\[
+\mathbf{x}^* \in \operatorname{argmin}\{f(\mathbf{x}) : \mathbf{x} \in C\}
+\]
+
+当且仅当存在 \( \mathbf{s} \in \partial f(\mathbf{x}^*) \) 使得
+\[
+\mathbf{s}^\top (\mathbf{x} - \mathbf{x}^*) \geq 0 \quad \text{对任意 } \mathbf{x} \in C.
+\]
+
+
+\subsection{定理（非正式，Informal）}
+
+负次梯度方向不一定是下降方向。
+
+\subsubsection{例子（Example）}
+
+考虑 \( f : \mathbb{R} \times \mathbb{R} \to \mathbb{R} \)，\( f(x_1, x_2) = |x_1| + 2|x_2| \)。
+则
+\[
+\partial f(1, 0) = \{(1, x) : |x| \leq 2\}.
+\]
+
+特别地，\( (1, 2) \in \partial f(1, 0) \)。但方向 \( -(1, 2) \) 并不是下降方向。
+
+\subsection{投影次梯度法（Projected Subgradient Method）}
+
+\begin{algorithm}[H]
+    \caption{投影次梯度法（Projected Subgradient Method）}
+    \begin{algorithmic}[1]
+    \State \textbf{初始化：} 任取 \( \mathbf{x}_0 \in C \)。
+    \State \textbf{一般步：}
+    \For{\( k = 0, 1, 2, \dots \)}
+        \State 选取步长 \( t_k > 0 \) 与次梯度 \( f'(\mathbf{x}_k) \in \partial f(\mathbf{x}_k) \)
+        \State 令 \( \mathbf{x}_{k+1} = P_C(\mathbf{x}_k - t_k f'(\mathbf{x}_k)) \)
+    \EndFor
+    \end{algorithmic}
+    \end{algorithm}
+
+
+\subsection{投影次梯度法的收敛性（Convergence of the Projected Subgradient Method）}
+
+\textbf{假设：}
+\begin{itemize}
+    \item \( f : \mathbb{R}^n \to \mathbb{R} \) 是正常闭凸函数。
+    \item \( C \subseteq \operatorname{int}(\operatorname{dom}(f)) \) 非空、闭且凸。
+    \item 最优解集 \( X^* \) 非空，最优值为 \( f^* \)。
+    \item 存在常数 \( L_f > 0 \)，使得对所有 \( \mathbf{s} \in \partial f(\mathbf{x}) \)、\( \mathbf{x} \in C \) 有 \( \| \mathbf{s} \| \leq L_f \)。
+\end{itemize}
+
+在上述假设下，设 \( \{\mathbf{x}_k\}_{k \geq 0} \) 是用投影次梯度法（步长 \( \{t_k\}_{k \geq 0} \) 为正）求解
+\[
+\min_{\mathbf{x} \in C} f(\mathbf{x})
+\]
+
+所生成的序列。若
+\[
+\frac{\sum_{n=0}^k t_n^2}{\sum_{n=0}^k t_n} \to 0 \quad \text{当 } k \to \infty,
+\]
+
+则
+\[
+\hat{f}_k - f^* \to 0 \quad \text{当 } k \to \infty,
+\]
+
+其中 \( \hat{f}_k \equiv \min_{n=0,1,\dots,k} f(\mathbf{x}_n) \)。
+
+
+
+

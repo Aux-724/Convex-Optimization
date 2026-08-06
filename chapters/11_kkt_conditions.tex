@@ -1,0 +1,650 @@
+\section{KKT Conditions}
+
+\subsection{Definition (Feasible Descent Direction)}
+Consider the problem
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad x \in C
+\end{aligned}
+\]
+
+where $f$ is continuously differentiable over the set $C \subseteq \mathbb{R}^n$. Then a vector $\mathbf{d} \neq \mathbf{0}$ is called a \textbf{\textcolor{blue}{feasible descent direction}} at $x \in C$ if $\nabla f(x)^\top \mathbf{d} < 0$ and there exists $\epsilon > 0$ such that $x + t \mathbf{d} \in C$ for all $t \in [0, \epsilon]$.
+
+\subsection{Lemma}
+Consider the problem
+\[
+\begin{aligned}
+    (\mathbf{P}) \quad &\min \quad f(x) \\
+    &\text{s.t.} \quad x \in C
+\end{aligned}
+\]
+
+where $f$ is continuously differentiable over the set $C$. If $\mathbf{x}^*$ is a local optimal solution of $(\mathbf{P})$, then there are no feasible descent directions at $\mathbf{x}^*$.
+
+\subsection{Lemma}
+Let $\mathbf{x}^*$ be a local minimum of the problem
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m
+\end{aligned}
+\]
+
+where $f, g_1, \dots, g_m$ are continuously differentiable over $\mathbb{R}^n$. Let $I(\mathbf{x}^*)$ be the set of active constraints at $\mathbf{x}^*$:
+\[
+I(\mathbf{x}^*) = \{i : g_i(\mathbf{x}^*) = 0\}.
+\]
+
+Then there does not exist a vector $\mathbf{d} \in \mathbb{R}^n$ such that
+\[
+\nabla f(\mathbf{x}^*)^\top \mathbf{d} < 0
+\]
+
+and
+\[
+\nabla g_i(\mathbf{x}^*)^\top \mathbf{d} < 0, \quad i \in I(\mathbf{x}^*).
+\]
+
+\subsection{The Fritz-John Necessary Conditions}
+Let $\mathbf{x}^*$ be a local minimum of the problem
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m
+\end{aligned}
+\]
+
+where $f, g_1, \dots, g_m$ are continuously differentiable functions over $\mathbb{R}^n$. Then there exist multipliers $\lambda_0, \lambda_1, \dots, \lambda_m \geq 0$, which are not all zeros, such that
+\[
+\lambda_0 \nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \nabla g_i(\mathbf{x}^*) = \mathbf{0}
+\]
+
+and
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m.
+\]
+
+\subsection{KKT Conditions for Inequality/Equality Constrained Problems}
+Introduce the equality constraints:
+
+Let $\mathbf{x}^*$ be a local minimum of the problem
+
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, h_j(x) = 0, \quad j = 1, 2, \dots, p
+\end{aligned} \tag{1}
+\]
+
+where $f, g_1, \dots, g_m, h_1, \dots, h_p$ are continuously differentiable functions over $\mathbb{R}^n$. Suppose that the gradients of the active constraints and the equality constraints:
+\[
+\{\nabla g_i(\mathbf{x}^*), \nabla h_j(\mathbf{x}^*)\}, \quad i \in I(\mathbf{x}^*), \, j = 1, 2, \dots, p
+\]
+
+are \textbf{\textcolor{blue}{linearly independent}}. Then there exist multipliers $\lambda_1, \dots, \lambda_m \geq 0, \mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$, such that
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \nabla g_i(\mathbf{x}^*) + \sum_{j=1}^p \mu_j \nabla h_j(\mathbf{x}^*) = \mathbf{0}
+\]
+
+and
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m.
+\]
+
+\subsection{Definition (KKT point)}
+Consider problem (1) where $g_1, \dots, g_m, h_1, h_2, \dots, h_p$ are continuously differentiable functions over $\mathbb{R}^n$. A feasible point $\mathbf{x}^*$ is called a \textbf{KKT point} if there exist $\lambda_1, \dots, \lambda_m \geq 0, \mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$ such that
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \nabla g_i(\mathbf{x}^*) + \sum_{j=1}^p \mu_j \nabla h_j(\mathbf{x}^*) = \mathbf{0}
+\]
+
+and
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m.
+\]
+
+\subsection{Definition (Regularity)}
+A feasible point $\mathbf{x}^*$ is called \textbf{regular} if the set
+\[
+\{\nabla g_i(\mathbf{x}^*), \nabla h_j(\mathbf{x}^*) \mid i \in I(\mathbf{x}^*), j = 1, 2, \dots, p\}
+\]
+
+is linearly independent.
+
+\subsection{Example}
+\[
+\begin{aligned}
+    &\min \quad f(x) = x_1 + x_2 \\
+    &\text{s.t.} \quad h(x) = \left[x_1^2 + x_2^2 - 1\right]^2 = 0
+\end{aligned}
+\]
+
+This problem has a highly nonlinear constraint, which includes a squared form. The constraint is effectively represented as the definition of a unit circle $x_1^2 + x_2^2 = 1$. Such constraints often involve squaring operations or introduce squared or equivalent forms due to modeling errors, but during optimization, they may lead to the following issues:
+
+\begin{enumerate}
+    \item \textbf{Gradient Degeneration}: At feasible points, the gradient of the constraint $\nabla h(x)$ contains the factor $[x_1^2 + x_2^2 - 1]$, which becomes zero when the constraint is satisfied, resulting in the complete loss of gradient information for the constraint.
+    \item \textbf{KKT Condition Failure}: Gradient degeneration may render the stationarity condition (a part of the KKT conditions) inoperative. The necessary conditions for optimization problems may degenerate into meaningless identities.
+    \item \textbf{Numerical Optimization Challenges}: Gradient degeneration causes optimization algorithms to fail to find valid update directions, potentially leading to stagnation or erroneous results.
+\end{enumerate}
+
+\subsection{KKT Conditions in the Convex Case}
+In the convex case the KKT conditions are always sufficient. If a point satisfies the KKT condition, then it must be a globally optimal solution.
+
+Let $\mathbf{x}^*$ be a feasible solution of the problem
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, h_j(x) = 0, \quad j = 1, 2, \dots, p 
+\end{aligned}\tag{2}
+\]
+
+where $f, g_1, \dots, g_m$ are continuously differentiable \textbf{\textcolor{blue}{convex}} functions over $\mathbb{R}^n$ and $h_1, h_2, \dots, h_p$ are affine functions. Suppose that there exist multipliers $\lambda_1, \dots, \lambda_m \geq 0, \mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$, such that
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \nabla g_i(\mathbf{x}^*) + \sum_{j=1}^p \mu_j \nabla h_j(\mathbf{x}^*) = \mathbf{0}
+\]
+
+and
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m.
+\]
+
+Then $\mathbf{x}^*$ is the optimal solution of \((2)\).
+
+\subsection{Slaters condition}
+If constraints are convex, regularity can be replaced by Slaters condition.
+
+For a convex optimization problem:
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, \dots, m, \\
+    &\quad \quad \, h_j(x) = 0, \quad j = 1, \dots, p,
+\end{aligned}
+\]
+
+if all $g_i(x)$ are convex functions and $h_j(x)$ are affine functions, then the Slater's condition requires:
+
+\begin{itemize}
+    \item There exists a strictly feasible point $x_0 \in \mathbb{R}^n$ such that:
+    \[
+    g_i(x_0) < 0, \quad \forall i = 1, \dots, m,
+    \]
+    and
+    \[
+    h_j(x_0) = 0, \quad \forall j = 1, \dots, p.
+    \]
+\end{itemize}
+
+This means that there exists a point $x_0$ that strictly satisfies all inequality constraints and satisfies the equality constraints.
+
+\subsection{Constrained Least Squares}
+\[
+\textbf{(CLS)} \quad \min \| \mathbf{A} \mathbf{x} - \mathbf{b} \|^2 
+\quad \text{s.t.} \quad \| \mathbf{x} \|^2 \leq \alpha
+\]
+where $\mathbf{A} \in \mathbb{R}^{m \times n}$ has full column rank, $\mathbf{b} \in \mathbb{R}^m$, $\alpha > 0$.
+
+---
+
+\textbf{Analysis of Problem (CLS):}
+
+Problem (CLS) is a convex problem and satisfies Slater's condition. The Lagrangian is:
+\[
+L(\mathbf{x}, \lambda) = \| \mathbf{A} \mathbf{x} - \mathbf{b} \|^2 + \lambda (\| \mathbf{x} \|^2 - \alpha), \quad (\lambda \geq 0)
+\]
+
+The KKT conditions are:
+\[
+\nabla_{\mathbf{x}} L = 2 \mathbf{A}^\top (\mathbf{A} \mathbf{x} - \mathbf{b}) + 2 \lambda \mathbf{x} = 0
+\]
+\[
+\lambda (\| \mathbf{x} \|^2 - \alpha) = 0
+\]
+\[
+\| \mathbf{x} \|^2 \leq \alpha, \quad \lambda \geq 0
+\]
+
+---
+
+If $\lambda = 0$, then by the first equation:
+\[
+\mathbf{x} = \mathbf{x}_{\text{LS}} \equiv (\mathbf{A}^\top \mathbf{A})^{-1} \mathbf{A}^\top \mathbf{b}
+\]
+
+Optimal if and only if $\|\mathbf{x}_{\text{LS}}\|^2 \leq \alpha$.
+
+---
+
+On the other hand, if $\|\mathbf{x}_{\text{LS}}\|^2 > \alpha$, then necessarily $\lambda > 0$. By the complementary slackness condition, we have $\|\mathbf{x}\|^2 = \alpha$ and the first equation implies that:
+\[
+\mathbf{x} = \mathbf{x}_\lambda \equiv (\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{I})^{-1} \mathbf{A}^\top \mathbf{b}
+\]
+
+The multiplier $\lambda > 0$ should be chosen to satisfy $\|\mathbf{x}_\lambda\|^2 = \alpha$, that is, $\lambda$ is the solution of:
+\[
+f(\lambda) = \| (\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{I})^{-1} \mathbf{A}^\top \mathbf{b} \|^2 - \alpha = 0
+\]
+
+---
+
+At $\lambda = 0$:
+\[
+f(0) = \| (\mathbf{A}^\top \mathbf{A})^{-1} \mathbf{A}^\top \mathbf{b} \|^2 - \alpha = \|\mathbf{x}_{\text{LS}}\|^2 - \alpha > 0
+\]
+
+and $f(\lambda) \to -\alpha$ as $\lambda \to \infty$. The function $f$ is strictly decreasing.
+
+Conclusion: The optimal solution of the CLS problem is given by:
+\[
+\mathbf{x} =
+\begin{cases}
+\mathbf{x}_{\text{LS}}, & \|\mathbf{x}_{\text{LS}}\|^2 \leq \alpha \\
+\mathbf{x}_\lambda, & \|\mathbf{x}_{\text{LS}}\|^2 > \alpha
+\end{cases}
+\]
+
+where $\lambda$ is the unique root of $f(\lambda)$ over $(0, \infty)$.
+
+
+\subsection{Second Order Necessary Optimality Conditions for Inequality/Equality Constrained Problems}
+Consider the problem
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, h_j(x) = 0, \quad j = 1, 2, \dots, p
+\end{aligned}
+\]
+
+where $f, g_1, \dots, g_m, h_1, \dots, h_p$ are twice continuously differentiable functions. Let $\mathbf{x}^*$ be a local minimum and suppose that $\mathbf{x}^*$ is regular, meaning that the set 
+\[
+\{\nabla g_i(\mathbf{x}^*), \nabla h_j(\mathbf{x}^*) \, | \, i \in I(\mathbf{x}^*), j = 1, 2, \dots, p \}
+\]
+
+is linearly independent. Then $\exists \lambda_1, \lambda_2, \dots, \lambda_m \geq 0$ and $\mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$ such that
+\[
+\nabla_x L(\mathbf{x}^*, \lambda, \mu) = 0,
+\]
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m,
+\]
+
+and
+\[
+\mathbf{d}^\top \nabla_{xx}^2 L(\mathbf{x}^*, \lambda, \mu) \mathbf{d} \geq 0 \quad \text{for all } \mathbf{d} \in \Lambda(\mathbf{x}^*),
+\]
+
+where
+\[
+\Lambda(\mathbf{x}^*) \equiv \{\mathbf{d} \in \mathbb{R}^n \, | \, \nabla g_i(\mathbf{x}^*)^\top \mathbf{d} = 0, \, i \in I(\mathbf{x}^*), \, \nabla h_j(\mathbf{x}^*)^\top \mathbf{d} = 0, \, j = 1, 2, \dots, p\}.
+\]
+
+\subsection{Trust Region Methods}
+\subsubsection*{Objective Problem}
+
+Consider a general unconstrained optimization problem:
+\[
+\min_{x \in \mathbb{R}^n} f(x),
+\]
+
+where $f(x)$ is the objective function to be minimized.
+
+\subsubsection*{Core Ideas of the Trust Region Method}
+
+\begin{enumerate}
+    \item \textbf{Local Quadratic Model}:  
+    
+    At each iteration, construct a quadratic approximation $m_k(p)$ of the objective function near the current point $x_k$:
+    \[
+    m_k(p) = f(x_k) + \nabla f(x_k)^\top p + \frac{1}{2} p^\top H_k p,
+    \]
+    
+    where:
+    \begin{itemize}
+        \item $p = x - x_k$ is the search direction.
+        \item $\nabla f(x_k)$ is the gradient at the current point.
+        \item $H_k$ is the Hessian matrix (or its approximation) at the current point.
+    \end{itemize}
+
+    \item \textbf{Trust Region Constraint}:
+    
+    Restrict the step length $p$ such that the new step stays within a trusted region (called the trust region):
+    \[
+    \|p\| \leq \Delta_k,
+    \]
+    
+    where $\Delta_k > 0$ is the radius of the trust region.
+
+    \item \textbf{Step Adjustment}:  
+    
+    Evaluate the quality of the approximation $m_k(p)$ to the actual objective function, and adaptively adjust the radius $\Delta_k$ of the trust region to control the step length.
+\end{enumerate}
+
+\subsection{Trust Region Subproblem}
+During each iteration, a trust region subproblem needs to be solved:
+\[
+\min_p \quad m_k(p) = f(x_k) + \nabla f(x_k)^\top p + \frac{1}{2} p^\top H_k p,
+\]
+\[
+\text{s.t.} \quad \|p\| \leq \Delta_k.
+\]
+
+\subsubsection*{Characteristics of the Trust Region Subproblem}
+\begin{enumerate}
+    \item \textbf{Quadratic Optimization Problem}:  
+    
+    The objective function is quadratic.
+    
+    \item \textbf{Step Length Constraint}:  
+    
+    The constraint is a simple quadratic constraint \( \|p\| \leq \Delta_k \).
+    
+    \item \textbf{Analytical and Numerical Solutions}:  
+    
+    \begin{itemize}
+        \item When \( H_k \) is positive definite, an analytical solution may exist.
+        \item When \( H_k \) is not positive definite, numerical methods are required to solve the problem.
+    \end{itemize}
+\end{enumerate}
+
+\subsection*{Trust Region Method Workflow}
+
+The workflow of the trust region method can be divided into the following steps:
+
+\subsubsection*{Step 1: Initialization}
+\begin{itemize}
+    \item Specify an initial point $x_0$ and set the initial trust region radius $\Delta_0 > 0$.
+    \item Set the convergence tolerance $\epsilon > 0$ and step length adjustment parameters.
+\end{itemize}
+
+\subsubsection*{Step 2: Solve the Trust Region Subproblem}
+At the current point $x_k$, solve the trust region subproblem to obtain the step $p_k$:
+\[
+\min_p \quad m_k(p) = \nabla f(x_k)^\top p + \frac{1}{2} p^\top H_k p,
+\]
+\[
+\text{s.t.} \quad \|p\| \leq \Delta_k.
+\]
+
+\subsubsection*{Step 3: Update}
+Compute the new point $x_{k+1} = x_k + p_k$ and evaluate the actual reduction in the objective function.
+
+\subsubsection*{Step 4: Evaluate Model Accuracy}
+Compare the model-predicted reduction in the objective function with the actual reduction, and define the ratio:
+\[
+\rho_k = \frac{f(x_k) - f(x_k + p_k)}{m_k(0) - m_k(p_k)}.
+\]
+\begin{itemize}
+    \item $\rho_k \approx 1$: The model $m_k(p)$ accurately predicts the behavior of $f(x)$, and the trust region radius $\Delta_k$ may remain unchanged.
+    \item $\rho_k \ll 1$: The model prediction is inaccurate, and the trust region may need to be reduced.
+    \item $\rho_k \gg 1$: The model prediction is conservative, and the trust region may need to be enlarged.
+\end{itemize}
+
+\subsubsection*{Step 5: Adjust Trust Region Radius}
+Adjust the trust region radius based on the value of $\rho_k$:
+\begin{itemize}
+    \item If $\rho_k \geq \eta_1$ (successful step), increase the trust region radius: $\Delta_{k+1} = \gamma_1 \Delta_k$, where $\gamma_1 > 1$.
+    \item If $\rho_k \leq \eta_2$ (unsuccessful step), decrease the trust region radius: $\Delta_{k+1} = \gamma_2 \Delta_k$, where $0 < \gamma_2 < 1$.
+    \item Otherwise, keep $\Delta_{k+1} = \Delta_k$.
+\end{itemize}
+
+\subsubsection*{Step 6: Termination Condition}
+Terminate the iteration if:
+\begin{itemize}
+    \item $\|\nabla f(x_k)\| < \epsilon$, or
+    \item The trust region radius is smaller than a certain threshold, $\Delta_k < \Delta_{\text{min}}$.
+\end{itemize}
+
+\subsection{KKT conditions for the Trust Region Subproblem}
+The Trust Region Subproblem (TRS) is a problem of minimizing an indefinite quadratic function under an $\ell_2$-norm constraint, given by:
+
+\[
+\text{(TRS)} : \quad \min_{\mathbf{p} \in \mathbb{R}^n} m(\mathbf{p}) = f(x_k) + \nabla f(x_k)^\top \mathbf{p} + \frac{1}{2} \mathbf{p}^\top \mathbf{H} \mathbf{p},
+\]
+\[
+\text{s.t.} \quad \|\mathbf{p}\|^2 \leq \Delta^2,
+\]
+
+where:
+\begin{itemize}
+    \item $\mathbf{p} = \mathbf{x} - x_k$ represents the search direction relative to the current point $x_k$;
+    \item $m(\mathbf{p})$ is a quadratic approximation of the objective function $f(x)$;
+    \item $\nabla f(x_k)$ is the gradient of the objective function at the current point $x_k$;
+    \item $\mathbf{H} \in \mathbb{R}^{n \times n}$ is the Hessian matrix of the objective function or its approximation;
+    \item $\Delta > 0$ is the trust region radius, restricting the step length.
+\end{itemize}
+
+
+
+A vector $\mathbf{p}^*$ is the optimal solution of the Trust Region Subproblem (TRS) if and only if there exists $\lambda^* \geq 0$ such that the following conditions are satisfied:
+
+\begin{enumerate}
+    \item \textbf{Stationarity}:
+    \[
+    (\mathbf{H} + \lambda^* \mathbf{I}) \mathbf{p}^* = -\nabla f(\mathbf{x}_k) \tag{10}
+    \]
+    where $\mathbf{H}$ is the Hessian matrix of the objective function and $\nabla f(\mathbf{x}_k)$ is the gradient.
+
+    \item \textbf{Feasibility}:
+    \[
+    \|\mathbf{p}^*\|^2 \leq \Delta^2 \tag{11}
+    \]
+    This ensures that the search direction $\mathbf{p}^*$ lies within the trust region.
+
+    \item \textbf{Complementary Slackness}:
+    \[
+    \lambda^* (\|\mathbf{p}^*\|^2 - \Delta^2) = 0 \tag{12}
+    \]
+    When $\|\mathbf{p}^*\|^2 < \Delta^2$, $\lambda^* = 0$; when $\|\mathbf{p}^*\|^2 = \Delta^2$, $\lambda^* \geq 0$.
+
+    \item \textbf{Positive Semidefiniteness}:
+    \[
+    \mathbf{H} + \lambda^* \mathbf{I} \succeq 0 \tag{13}
+    \]
+    This ensures that the matrix is positive semidefinite.
+\end{enumerate}
+
+\subsection{Least Squares (LS): Noise Only on the Right-Hand Side}
+
+In the least squares method, it is assumed that \textbf{only the right-hand side} $\mathbf{b}$ contains noise. The goal of the optimization is to find a vector $\mathbf{x}$ such that:
+\[
+\mathbf{A} \mathbf{x} = \mathbf{b} + \mathbf{w},
+\]
+
+where $\mathbf{w} \in \mathbb{R}^m$ is the noise vector.
+
+\subsubsection*{Optimization Problem}
+\[
+\min_{\mathbf{w}, \mathbf{x}} \|\mathbf{w}\|^2,
+\]
+
+i.e., minimizing the norm of the noise vector $\mathbf{w}$.
+
+\subsection{Total Least Squares (TLS): Considering Noise in Both $\mathbf{A}$ and $\mathbf{b}$}
+
+In the total least squares method, it is assumed that \textbf{both the coefficient matrix} $\mathbf{A}$ \textbf{and the right-hand side} $\mathbf{b}$ contain noise, and their errors are to be optimized.
+
+\subsubsection*{Model Modification}
+The model becomes:
+\[
+(\mathbf{A} + \mathbf{E}) \mathbf{x} = \mathbf{b} + \mathbf{w},
+\]
+
+where:
+\begin{itemize}
+    \item $\mathbf{E} \in \mathbb{R}^{m \times n}$ is the error matrix for $\mathbf{A}$;
+    \item $\mathbf{w} \in \mathbb{R}^m$ is the error vector for $\mathbf{b}$.
+\end{itemize}
+
+\subsubsection*{Optimization Problem}
+\[
+\min_{\mathbf{E}, \mathbf{w}, \mathbf{x}} \|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2,
+\]
+\[
+\text{s.t.} \quad (\mathbf{A} + \mathbf{E}) \mathbf{x} = \mathbf{b} + \mathbf{w}.
+\]
+
+\subsection{The New Formulation of (TLS)}
+To reduce the complexity of the problem, we take a decomposition approach:
+
+Fix $\mathbf{x}$, solve the subproblem $(P_x)$, and obtain the analytic expressions of $\mathbf{E}$ and $\mathbf{w}$.
+
+
+\[
+(P_x) \quad \min_{\mathbf{E}, \mathbf{w}} \|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2, \quad 
+\]
+\[
+\text{s.t. } (\mathbf{A} + \mathbf{E}) \mathbf{x} = \mathbf{b} + \mathbf{w}.
+\]
+
+The Lagrangian function is constructed as:
+\[
+L(\mathbf{E}, \mathbf{w}, \lambda) = \|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2 + 2\lambda^\top [(\mathbf{A} + \mathbf{E})\mathbf{x} - \mathbf{b} - \mathbf{w}].
+\]
+
+To satisfy the KKT conditions, we need:
+\begin{enumerate}
+    \item \textbf{Stationarity:}
+    \[
+    \nabla_{\mathbf{E}} L = 0, \quad \nabla_{\mathbf{w}} L = 0.
+    \]
+    For $\mathbf{E}$:
+    \[
+    \nabla_{\mathbf{E}} L = 2\mathbf{E} + 2\lambda \mathbf{x}^\top = 0 
+    \implies \mathbf{E} = -\lambda \mathbf{x}^\top. \tag{19}
+    \]
+    For $\mathbf{w}$:
+    \[
+    \nabla_{\mathbf{w}} L = 2\mathbf{w} - 2\lambda = 0 
+    \implies \mathbf{w} = \lambda. \tag{20}
+    \]
+    \item \textbf{Feasibility:}
+    \[
+    (\mathbf{A} + \mathbf{E}) \mathbf{x} = \mathbf{b} + \mathbf{w}.
+    \]
+\end{enumerate}
+
+Combining $\mathbf{E} = -\lambda \mathbf{x}^\top$ and $\mathbf{w} = \lambda$, we have:
+\[
+(\mathbf{A} - \lambda \mathbf{x}^\top) \mathbf{x} = \mathbf{b} + \lambda.
+\]
+
+Simplifying gives:
+\[
+\lambda (\|\mathbf{x}\|^2 + 1) = \mathbf{A} \mathbf{x} - \mathbf{b}.
+\]
+
+Thus:
+\[
+\lambda = \frac{\mathbf{A} \mathbf{x} - \mathbf{b}}{\|\mathbf{x}\|^2 + 1}. \tag{21}
+\]
+
+From this, we deduce:
+\[
+\mathbf{E} = -\lambda \mathbf{x}^\top, \quad \mathbf{w} = \lambda, \quad \lambda = \frac{\mathbf{A} \mathbf{x} - \mathbf{b}}{\|\mathbf{x}\|^2 + 1}.
+\]
+
+Substituting these expressions into the original objective function:
+\[
+\|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2 = \|\lambda \mathbf{x}^\top\|_F^2 + \|\lambda\|^2.
+\]
+
+Note that:
+\[
+\|\lambda \mathbf{x}^\top\|_F^2 = \|\lambda\|^2 \|\mathbf{x}\|^2,
+\]
+
+thus:
+\[
+\|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2 = \|\lambda\|^2 (\|\mathbf{x}\|^2 + 1).
+\]
+
+Substituting $\lambda = \frac{\mathbf{A} \mathbf{x} - \mathbf{b}}{\|\mathbf{x}\|^2 + 1}$, the objective function simplifies to:
+\[
+\|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2 = \frac{\|\mathbf{A} \mathbf{x} - \mathbf{b}\|^2}{\|\mathbf{x}\|^2 + 1}.
+\]
+
+By substituting the solution of the subproblem, the original problem is transformed into the following unconstrained optimization problem about $\mathbf{x}$:
+\[
+(\text{TLS}') \quad \min_{\mathbf{x} \in \mathbb{R}^n} \frac{\|\mathbf{A} \mathbf{x} - \mathbf{b}\|^2}{\|\mathbf{x}\|^2 + 1}.
+\]
+
+However, it's still a \textbf{nonconvex} problem. What's more, it resembles the problem of minimizing the \textbf{Rayleigh quotient}.
+
+\subsection{Theorem}
+
+$\mathbf{x}$ is an optimal solution of $(\text{TLS}')$ if and only if $(\mathbf{x}, \mathbf{E}, \mathbf{w})$ is an optimal solution of $(\text{TLS})$ where $\mathbf{E} = -\frac{(\mathbf{A}\mathbf{x} - \mathbf{b})\mathbf{x}^\top}{\|\mathbf{x}\|^2 + 1}$ and $\mathbf{w} = \frac{\mathbf{A}\mathbf{x} - \mathbf{b}}{\|\mathbf{x}\|^2 + 1}$.
+
+\subsection{Homogenization Argument and Relaxation of TLS}
+
+\subsubsection*{Introducing $t = 1$}
+
+To handle the fractional objective function $\frac{\|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2}{\|\mathbf{x}\|^2 + 1}$, we can introduce an auxiliary variable $t$ to homogenize the fraction. The new objective function becomes:
+\[
+\min_{\mathbf{x} \in \mathbb{R}^n, t \in \mathbb{R}} \left\{ \frac{\|\mathbf{A}\mathbf{x} - t\mathbf{b}\|^2}{\|\mathbf{x}\|^2 + t^2} : t = 1 \right\}.
+\]
+
+This means replacing the constant $1$ in the denominator with $t^2$, making the problem homogeneous with respect to the variables $(\mathbf{x}, t)$.
+
+\subsubsection*{Reformulating into a Homogeneous Form}
+By defining a new variable $\mathbf{y} = \begin{pmatrix} \mathbf{x} \\ t \end{pmatrix} \in \mathbb{R}^{n+1}$, the problem becomes:
+\[
+f^* = \min_{\mathbf{y} \in \mathbb{R}^{n+1}} \left\{ \frac{\mathbf{y}^\top \mathbf{B} \mathbf{y}}{\|\mathbf{y}\|^2} : y_{n+1} = 1 \right\},\tag{22}
+\]
+
+where:
+\[
+\mathbf{B} = \begin{pmatrix}
+\mathbf{A}^\top \mathbf{A} & -\mathbf{A}^\top \mathbf{b} \\
+-\mathbf{b}^\top \mathbf{A} & \|\mathbf{b}\|^2
+\end{pmatrix}.
+\]
+
+Here:
+\begin{itemize}
+    \item $\mathbf{B}$ is a symmetric matrix, which integrates information from $\mathbf{A}$ and $\mathbf{b}$.
+    \item The key to homogenization is transforming the fractional objective into the quadratic form $\mathbf{y}^\top \mathbf{B} \mathbf{y}$ divided by $\|\mathbf{y}\|^2$.
+\end{itemize}
+
+\subsubsection*{Relaxing the Constraint $y_{n+1} = 1$}
+
+A key constraint in the above problem is $y_{n+1} = 1$, which fixes the last dimension of the homogeneous variable $\mathbf{y}$. However, this constraint may be unnecessary and increases the complexity of the solution.
+
+Thus, we consider a relaxed version of the problem:
+\[
+g^* = \min_{\mathbf{y} \in \mathbb{R}^{n+1}} \left\{ \frac{\mathbf{y}^\top \mathbf{B} \mathbf{y}}{\|\mathbf{y}\|^2} : \mathbf{y} \neq \mathbf{0} \right\}.\tag{23}
+\]
+
+In the relaxed version, we drop the restriction $y_{n+1} = 1$, requiring only that $\mathbf{y} \neq \mathbf{0}$.
+
+\subsubsection*{Advantages of the Relaxed Version}
+
+\begin{enumerate}
+    \item \textbf{Improved Generality:}
+    \begin{itemize}
+        \item The relaxed version does not rely on specific coordinate constraints and is applicable to a broader range of problems.
+    \end{itemize}
+    \item \textbf{Simplified Solution:}
+    \begin{itemize}
+        \item After relaxation, the problem reduces to finding the eigenvector of matrix $\mathbf{B}$ corresponding to its smallest eigenvalue.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Lemma}
+If the optimal solution $\mathbf{y}^*$ of the relaxed problem (23) satisfies $y_{n+1}^* \neq 0$, then through the normalization operation:
+\[
+\tilde{\mathbf{y}} = \frac{\mathbf{y}^*}{y_{n+1}^*},
+\]
+
+we can obtain a new vector $\tilde{\mathbf{y}}$, which satisfies:
+\begin{enumerate}
+    \item $\tilde{\mathbf{y}}^\top \mathbf{B} \tilde{\mathbf{y}} / \|\tilde{\mathbf{y}}\|^2 = g^*$, meaning the objective value remains unchanged;
+    \item $\tilde{y}_{n+1} = 1$, meaning it satisfies the constraint of the original problem.
+\end{enumerate}
+
+Thus, $\tilde{\mathbf{y}}$ is the optimal solution of the original problem (22).
+
+
+

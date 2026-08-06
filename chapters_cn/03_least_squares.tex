@@ -1,0 +1,112 @@
+\section{最小二乘（Least Squares）}
+
+\subsection{最小二乘（The least squares）}
+为求出使最小二乘（LS）问题的二次函数取最小值的解 \( \mathbf{x}_{LS} \)，需要求解以下优化问题：
+
+\[
+\min_{\mathbf{x}} f(\mathbf{x}) = \mathbf{x}^\top \mathbf{A}^\top \mathbf{A} \mathbf{x} - 2 \mathbf{b}^\top \mathbf{A} \mathbf{x} + \|\mathbf{b}\|^2
+\]
+
+\textbf{第 1 步：对 \( f(\mathbf{x}) \) 求梯度}
+
+函数 \( f(\mathbf{x}) \) 关于 \( \mathbf{x} \) 的梯度为：
+
+\[
+\nabla_{\mathbf{x}} f(\mathbf{x}) = 2 \mathbf{A}^\top \mathbf{A} \mathbf{x} - 2 \mathbf{A}^\top \mathbf{b}
+\]
+
+\textbf{第 2 步：令梯度为零}
+
+为求驻点，令梯度等于零：
+
+\[
+2 \mathbf{A}^\top \mathbf{A} \mathbf{x} - 2 \mathbf{A}^\top \mathbf{b} = 0
+\]
+
+\textbf{第 3 步：求解 \( \mathbf{x} \)}
+
+化简上式：
+
+\[
+\mathbf{A}^\top \mathbf{A} \mathbf{x} = \mathbf{A}^\top \mathbf{b}
+\]
+
+这是一个线性方程组。假设 \( \mathbf{A}^\top \mathbf{A} \) 可逆，两边同乘 \( \mathbf{A}^\top \mathbf{A} \) 的逆即可解出 \( \mathbf{x} \)：
+
+\[
+\mathbf{x}_{LS} = (\mathbf{A}^\top \mathbf{A})^{-1} \mathbf{A}^\top \mathbf{b}
+\]
+
+因此，最小二乘解为：
+
+\[
+\boxed{\mathbf{x}_{LS} = (\mathbf{A}^\top \mathbf{A})^{-1} \mathbf{A}^\top \mathbf{b}}
+\]
+
+\subsection{定义（Regularized Least Squares）}
+在许多情形下，最小二乘解并不能很好地估计“真实”向量 $\mathbf{x}$。此时通常求解正则化问题（称为正则化最小二乘，regularized least squares，RLS）：
+
+\[
+\text{(RLS)} \quad \min_{\mathbf{x}} \|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2 + \lambda R(\mathbf{x}).
+\]
+
+其中 $\lambda > 0$ 是\textcolor{blue}{正则化参数}，$R(\cdot)$ 是\textcolor{blue}{正则化函数}（也称\textcolor{blue}{惩罚函数}）。\textcolor{blue}{二次正则化}是一种具体的正则化函数选择：
+
+\[
+\min_{\mathbf{x}} \|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2 + \lambda \|\mathbf{D}\mathbf{x}\|^2.
+\]
+
+上述问题的最优解为
+
+\[
+\mathbf{x}_{\text{RLS}} = \left(\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{D}^\top \mathbf{D}\right)^{-1} \mathbf{A}^\top \mathbf{b}.
+\]
+
+如何保证 $\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{D}^\top \mathbf{D}$ 可逆？（答案：$\text{Null}(\mathbf{A}) \cap \text{Null}(\mathbf{D}) = \{0\}$）
+
+\subsection{定义（Nonlinear Least Squares）}
+给定 \( m \) 个点 \( \mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m \in \mathbb{R}^n \)，目标是找到由圆心 \( \mathbf{x} \in \mathbb{R}^n \) 与半径 \( r \in \mathbb{R}_+ \) 决定的圆 \( C(\mathbf{x}, r) \)，使其最好地拟合这些点。该圆的方程为：
+
+\[
+C(\mathbf{x}, r) = \{ \mathbf{y} \in \mathbb{R}^n : \|\mathbf{y} - \mathbf{x}\| = r \}
+\]
+
+为近似地进行圆拟合，先要求每个点 \( \mathbf{a}_i \) 到圆心的距离接近半径：
+
+\[
+\|\mathbf{x} - \mathbf{a}_i\| \approx r, \quad i = 1, 2, \dots, m
+\]
+
+两边平方以避免不可微性：
+
+\[
+\|\mathbf{x} - \mathbf{a}_i\|^2 \approx r^2, \quad i = 1, 2, \dots, m
+\]
+
+于是问题可写成非线性最小二乘的形式：
+
+\[
+\min_{\mathbf{x} \in \mathbb{R}^n, r \in \mathbb{R}_+} \sum_{i=1}^m \left( \|\mathbf{x} - \mathbf{a}_i\|^2 - r^2 \right)^2
+\]
+
+展开各项得：
+
+\[
+\min_{\mathbf{x}, r} \sum_{i=1}^m \left( -2 \mathbf{a}_i^\top \mathbf{x} + \|\mathbf{x}\|^2 - r^2 + \|\mathbf{a}_i\|^2 \right)^2
+\]
+
+引入新变量 \( R = \|\mathbf{x}\|^2 - r^2 \)，问题变为：
+
+\[
+\min_{\mathbf{x}, R} \sum_{i=1}^m \left( -2 \mathbf{a}_i^\top \mathbf{x} + R + \|\mathbf{a}_i\|^2 \right)^2
+\]
+
+约束 \( \|\mathbf{x}\|^2 \geq R \) 可以去掉，因为任意最优解 \( (\hat{\mathbf{x}}, \hat{R}) \) 都会自动满足它。
+
+因此，最终的圆拟合最小二乘（CF-LS）形式为：
+
+\[
+\min_{\mathbf{x}, R} \sum_{i=1}^m \left( -2 \mathbf{a}_i^\top \mathbf{x} + R + \|\mathbf{a}_i\|^2 \right)^2
+\]
+
+\clearpage

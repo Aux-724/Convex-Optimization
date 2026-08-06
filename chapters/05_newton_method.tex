@@ -1,0 +1,153 @@
+\section{Newton's Method}
+
+\subsection{Former Newton's Method}
+Newton's method is widely known as a technique for finding a root of a univariate function. Let $\phi (\cdot): \mathbb{R} \to \mathbb{R}$. Consider the equation
+\[
+\phi(t^*) = 0
+\]
+
+Assume that we know some $t \in \mathbb{R}$ which is close to $t^*$. Note that
+\[
+\phi(t + \Delta t) = \phi(t) + \phi'(t) \Delta t + o(|\Delta t|).
+\]
+
+Therefore, the solution of the equation $\phi (t + \Delta t) = 0$ can be approximated by the solution of the following linear equation:
+\[
+\phi (t) + \phi'(t) \Delta t = 0
+\]
+
+\[
+\Delta = - \frac{\phi(t)}{\phi'(t)}
+\]
+
+We expect $\Delta t$ to be a good approximation to $\Delta t^* = t^* - t$
+\[
+t_{k+1} = t_k - \frac{\phi(t_k)}{\phi'(t_k)}
+\]
+
+\subsection{Definition}
+In the unconstrained minimization problem, we want to find a root of the nonlinear system
+\[
+\nabla f(x) = 0
+\]
+
+Thus replace $f(x)$ with $\nabla f(x)$, the Newton system is as followes:
+\[
+\nabla f(x) + \nabla^2 f(x) \Delta x = 0 
+\]
+
+The objective is to find an optimal solution of the problem
+\[
+\min\{f(\mathbf{x}) : \mathbf{x} \in \mathbb{R}^n\},
+\]
+
+If $\nabla^2 f(\mathbf{x}_k) \succ 0$,
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - \left( \nabla^2 f(\mathbf{x}_k) \right)^{-1} \nabla f(\mathbf{x}_k)
+\]
+
+The vector $-\left( \nabla^2 f(\mathbf{x}_k) \right)^{-1} \nabla f(\mathbf{x}_k)$ is called \textbf{Newton's direction}.
+
+\subsection{Convergence of Newton’s method}
+
+Let us derive the local rate of convergence of Newton's Method. Consider the problem
+\[
+\min_{x \in \mathbb{R}^n} f(x)
+\]
+
+under the following assumptions:
+\begin{enumerate}
+    \item $f \in C_M^{2,2}(\mathbb{R}^n)$.
+    \item There exists a local minimum of the function $f$ with positive definite Hessian:
+    \[
+    \nabla^2 f(x^*) \succeq \mu I_n, \quad \mu > 0. \tag{(1)}
+    \]
+    \item Our starting point $x_0$ is close enough to $x^*$.
+\end{enumerate}
+
+Consider the process $x_{k+1} = x_k - [\nabla^2 f(x_k)]^{-1} \nabla f(x_k)$. Then, using the same reasoning as for the Gradient Method, we obtain the following representation:
+\[
+x_{k+1} - x^* = x_k - x^* - [\nabla^2 f(x_k)]^{-1} \nabla f(x_k)
+\]
+\[
+= x_k - x^* - [\nabla^2 f(x_k)]^{-1} \int_0^1 \nabla^2 f(x^* + \tau(x_k - x^*)) (x_k - x^*) d\tau
+\]
+\[
+= [\nabla^2 f(x_k)]^{-1} G_k (x_k - x^*),
+\]
+
+where $G_k = \int_0^1 [\nabla^2 f(x_k) - \nabla^2 f(x^* + \tau(x_k - x^*))] d\tau$.
+
+Let $r_k = \|x_k - x^*\|$. Then
+\[
+\|G_k\| = \left\| \int_0^1 [\nabla^2 f(x_k) - \nabla^2 f(x^* + \tau(x_k - x^*))] d\tau \right\|
+\]
+\[
+\leq \int_0^1 \|\nabla^2 f(x_k) - \nabla^2 f(x^* + \tau(x_k - x^*))\| d\tau
+\]
+\[
+\leq \int_0^1 M(1 - \tau) r_k d\tau = \frac{r_k M}{2}.
+\]
+
+In view of relation (1), we have
+\[
+\nabla^2 f(x_k) \succeq \nabla^2 f(x^*) - M r_k I_n \succeq (\mu - M r_k) I_n.
+\]
+
+Therefore, if $r_k < \frac{\mu}{M}$, then $\nabla^2 f(x_k)$ is positive definite and
+\[
+\|[\nabla^2 f(x_k)]^{-1}\| \leq (\mu - M r_k)^{-1}.
+\]
+
+Hence, for $r_k$ small enough ($r_k \leq \frac{2\mu}{3M}$), we have
+\[
+r_{k+1} \leq \frac{M r_k^2}{2(\mu - M r_k)} \quad (\leq r_k).
+\]
+
+The rate of convergence of this type is called \emph{quadratic}.
+
+\subsubsection{Theorem}
+Let the function $f(\cdot)$ satisfy our assumptions. Suppose that the initial starting point $x_0$ is close enough to $x^*$:
+\[
+\|x_0 - x^*\| \leq \bar{r} = \frac{2\mu}{3M}.
+\]
+Then $\|x_k - x^*\| \leq \bar{r}$ for all $k$ and Newton's Method converges quadratically:
+\[
+\|x_{k+1} - x^*\| \leq \frac{M \|x_k - x^*\|^2}{2(\mu - M\|x_k - x^*\|)}.
+\]
+
+\subsection{Drawbacks of Newton's Method}
+
+\begin{itemize}
+    \item It can break down if $\nabla^2 f(x_k)$ is degenerate.
+    \item Newton's process can diverge
+\end{itemize}
+
+\subsubsection{Example}
+Let us apply Newton's Method for finding a root of the following univariate function:
+\[
+\phi(t) = \frac{t}{\sqrt{1 + t^2}}.
+\]
+
+Clearly, $t^* = 0$. Note that
+\[
+\phi'(t) = \frac{1}{(1 + t^2)^{3/2}}.
+\]
+
+Therefore, Newton's process is as follows:
+\[
+t_{k+1} = t_k - \frac{\phi(t_k)}{\phi'(t_k)} = t_k - \frac{t_k}{\sqrt{1 + t_k^2}} \cdot (1 + t_k^2)^{3/2} = -t_k^3.
+\]
+
+Thus, if $|t_0| < 1$, then this method converges, and the convergence is extremely fast. The points $\pm 1$ are oscillation points of this scheme. If $|t_0| > 1$, then the method diverges.
+\hfill 
+
+\subsection{Damped Newton's Method}
+In order to avoid a possible divergence, in practice we can apply the \emph{damped Newton's method}:
+\[
+\boxed{x_{k+1} = x_k - h_k [\nabla^2 f(x_k)]^{-1} \nabla f(x_k),}
+\]
+
+where $h_k > 0$ is a step size parameter. At the initial stage of the method, we can use the same step size strategies as for the gradient scheme. At the final stage, it is reasonable to choose $h_k = 1$.
+
+

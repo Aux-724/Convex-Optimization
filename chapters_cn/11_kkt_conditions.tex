@@ -1,0 +1,652 @@
+\section{KKT 条件（KKT Conditions）}
+
+\subsection{定义（可行下降方向，Feasible Descent Direction）}
+考虑问题
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad x \in C
+\end{aligned}
+\]
+
+其中 $f$ 在集合 $C \subseteq \mathbb{R}^n$ 上连续可微。若 $\nabla f(x)^\top \mathbf{d} < 0$ 且存在 $\epsilon > 0$ 使得对所有 $t \in [0, \epsilon]$ 有 $x + t \mathbf{d} \in C$，则称向量 $\mathbf{d} \neq \mathbf{0}$ 为 $x \in C$ 处的\textbf{\textcolor{blue}{可行下降方向}}。
+
+\subsection{引理（Lemma）}
+考虑问题
+\[
+\begin{aligned}
+    (\mathbf{P}) \quad &\min \quad f(x) \\
+    &\text{s.t.} \quad x \in C
+\end{aligned}
+\]
+
+其中 $f$ 在集合 $C$ 上连续可微。若 $\mathbf{x}^*$ 是 $(\mathbf{P})$ 的局部最优解，则 $\mathbf{x}^*$ 处不存在可行下降方向。
+
+\subsection{引理（Lemma）}
+设 $\mathbf{x}^*$ 是问题
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m
+\end{aligned}
+\]
+
+的局部极小点，其中 $f, g_1, \dots, g_m$ 在 $\mathbb{R}^n$ 上连续可微。设 $I(\mathbf{x}^*)$ 是 $\mathbf{x}^*$ 处的活跃约束集：
+\[
+I(\mathbf{x}^*) = \{i : g_i(\mathbf{x}^*) = 0\}.
+\]
+
+则不存在向量 $\mathbf{d} \in \mathbb{R}^n$ 同时满足
+\[
+\nabla f(\mathbf{x}^*)^\top \mathbf{d} < 0
+\]
+
+与
+\[
+\nabla g_i(\mathbf{x}^*)^\top \mathbf{d} < 0, \quad i \in I(\mathbf{x}^*).
+\]
+
+\subsection{Fritz-John 必要条件（The Fritz-John Necessary Conditions）}
+设 $\mathbf{x}^*$ 是问题
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m
+\end{aligned}
+\]
+
+的局部极小点，其中 $f, g_1, \dots, g_m$ 是 $\mathbb{R}^n$ 上的连续可微函数。则存在不全为零的乘子 $\lambda_0, \lambda_1, \dots, \lambda_m \geq 0$ 使得
+\[
+\lambda_0 \nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \nabla g_i(\mathbf{x}^*) = \mathbf{0}
+\]
+
+且
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m.
+\]
+
+\subsection{不等式/等式约束问题的 KKT 条件}
+引入等式约束：
+
+设 $\mathbf{x}^*$ 是问题
+
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, h_j(x) = 0, \quad j = 1, 2, \dots, p
+\end{aligned} \tag{1}
+\]
+
+的局部极小点，其中 $f, g_1, \dots, g_m, h_1, \dots, h_p$ 是 $\mathbb{R}^n$ 上的连续可微函数。假设活跃约束与等式约束的梯度：
+\[
+\{\nabla g_i(\mathbf{x}^*), \nabla h_j(\mathbf{x}^*)\}, \quad i \in I(\mathbf{x}^*), \, j = 1, 2, \dots, p
+\]
+
+\textbf{\textcolor{blue}{线性无关}}。则存在乘子 $\lambda_1, \dots, \lambda_m \geq 0, \mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$ 使得
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \nabla g_i(\mathbf{x}^*) + \sum_{j=1}^p \mu_j \nabla h_j(\mathbf{x}^*) = \mathbf{0}
+\]
+
+且
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m.
+\]
+
+\subsection{定义（KKT 点，KKT point）}
+考虑问题 (1)，其中 $g_1, \dots, g_m, h_1, h_2, \dots, h_p$ 是 $\mathbb{R}^n$ 上的连续可微函数。若可行点 $\mathbf{x}^*$ 满足：存在 $\lambda_1, \dots, \lambda_m \geq 0, \mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$ 使得
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \nabla g_i(\mathbf{x}^*) + \sum_{j=1}^p \mu_j \nabla h_j(\mathbf{x}^*) = \mathbf{0}
+\]
+
+且
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m,
+\]
+则称 $\mathbf{x}^*$ 为 \textbf{KKT 点}。
+
+\subsection{定义（正则性，Regularity）}
+若可行点 $\mathbf{x}^*$ 使集合
+\[
+\{\nabla g_i(\mathbf{x}^*), \nabla h_j(\mathbf{x}^*) \mid i \in I(\mathbf{x}^*), j = 1, 2, \dots, p\}
+\]
+
+线性无关，则称 $\mathbf{x}^*$ 是\textbf{正则的（regular）}。
+
+\subsection{例子（Example）}
+\[
+\begin{aligned}
+    &\min \quad f(x) = x_1 + x_2 \\
+    &\text{s.t.} \quad h(x) = \left[x_1^2 + x_2^2 - 1\right]^2 = 0
+\end{aligned}
+\]
+
+该问题的约束高度非线性，含有平方形式。该约束实际上刻画的是单位圆 $x_1^2 + x_2^2 = 1$。这类约束常常因为建模误差而引入平方或等价形式，但在优化过程中可能导致以下问题：
+
+\begin{enumerate}
+    \item \textbf{梯度退化}：在可行点处，约束梯度 $\nabla h(x)$ 含有因子 $[x_1^2 + x_2^2 - 1]$，当约束被满足时该因子为零，导致约束的梯度信息完全丢失。
+    \item \textbf{KKT 条件失效}：梯度退化会使稳定性条件（KKT 条件的一部分）失去作用，优化问题的必要条件可能退化为无意义的恒等式。
+    \item \textbf{数值优化困难}：梯度退化使优化算法无法找到有效的更新方向，可能导致停滞或错误结果。
+\end{enumerate}
+
+\subsection{凸情形下的 KKT 条件（KKT Conditions in the Convex Case）}
+在凸情形下，KKT 条件总是充分的。若某点满足 KKT 条件，则它必是全局最优解。
+
+设 $\mathbf{x}^*$ 是问题
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, h_j(x) = 0, \quad j = 1, 2, \dots, p
+\end{aligned}\tag{2}
+\]
+
+的可行解，其中 $f, g_1, \dots, g_m$ 是 $\mathbb{R}^n$ 上连续可微的\textbf{\textcolor{blue}{凸}}函数，$h_1, h_2, \dots, h_p$ 是仿射函数。假设存在乘子 $\lambda_1, \dots, \lambda_m \geq 0, \mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$ 使得
+\[
+\nabla f(\mathbf{x}^*) + \sum_{i=1}^m \lambda_i \nabla g_i(\mathbf{x}^*) + \sum_{j=1}^p \mu_j \nabla h_j(\mathbf{x}^*) = \mathbf{0}
+\]
+
+且
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m.
+\]
+
+则 $\mathbf{x}^*$ 是 \((2)\) 的最优解。
+
+\subsection{Slater 条件（Slater's condition）}
+若约束是凸的，则正则性可以用 Slater 条件替代。
+
+对凸优化问题：
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, \dots, m, \\
+    &\quad \quad \, h_j(x) = 0, \quad j = 1, \dots, p,
+\end{aligned}
+\]
+
+若所有 $g_i(x)$ 为凸函数且 $h_j(x)$ 为仿射函数，则 Slater 条件要求：
+
+\begin{itemize}
+    \item 存在严格可行点 $x_0 \in \mathbb{R}^n$ 使得：
+    \[
+    g_i(x_0) < 0, \quad \forall i = 1, \dots, m,
+    \]
+    且
+    \[
+    h_j(x_0) = 0, \quad \forall j = 1, \dots, p.
+    \]
+\end{itemize}
+
+也就是说，存在一个点 $x_0$ 严格满足所有不等式约束，并满足等式约束。
+
+\subsection{约束最小二乘（Constrained Least Squares）}
+\[
+\textbf{(CLS)} \quad \min \| \mathbf{A} \mathbf{x} - \mathbf{b} \|^2
+\quad \text{s.t.} \quad \| \mathbf{x} \|^2 \leq \alpha
+\]
+其中 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 列满秩，$\mathbf{b} \in \mathbb{R}^m$，$\alpha > 0$。
+
+---
+
+\textbf{问题 (CLS) 的分析：}
+
+问题 (CLS) 是凸问题且满足 Slater 条件。其拉格朗日函数为：
+\[
+L(\mathbf{x}, \lambda) = \| \mathbf{A} \mathbf{x} - \mathbf{b} \|^2 + \lambda (\| \mathbf{x} \|^2 - \alpha), \quad (\lambda \geq 0)
+\]
+
+KKT 条件为：
+\[
+\nabla_{\mathbf{x}} L = 2 \mathbf{A}^\top (\mathbf{A} \mathbf{x} - \mathbf{b}) + 2 \lambda \mathbf{x} = 0
+\]
+\[
+\lambda (\| \mathbf{x} \|^2 - \alpha) = 0
+\]
+\[
+\| \mathbf{x} \|^2 \leq \alpha, \quad \lambda \geq 0
+\]
+
+---
+
+若 $\lambda = 0$，则由第一个方程：
+\[
+\mathbf{x} = \mathbf{x}_{\text{LS}} \equiv (\mathbf{A}^\top \mathbf{A})^{-1} \mathbf{A}^\top \mathbf{b}
+\]
+
+此时最优当且仅当 $\|\mathbf{x}_{\text{LS}}\|^2 \leq \alpha$。
+
+---
+
+另一方面，若 $\|\mathbf{x}_{\text{LS}}\|^2 > \alpha$，则必有 $\lambda > 0$。由互补松弛条件可得 $\|\mathbf{x}\|^2 = \alpha$，且第一个方程给出：
+\[
+\mathbf{x} = \mathbf{x}_\lambda \equiv (\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{I})^{-1} \mathbf{A}^\top \mathbf{b}
+\]
+
+乘子 $\lambda > 0$ 应取为满足 $\|\mathbf{x}_\lambda\|^2 = \alpha$ 的值，即 $\lambda$ 是方程
+\[
+f(\lambda) = \| (\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{I})^{-1} \mathbf{A}^\top \mathbf{b} \|^2 - \alpha = 0
+\]
+的解。
+
+---
+
+在 $\lambda = 0$ 处：
+\[
+f(0) = \| (\mathbf{A}^\top \mathbf{A})^{-1} \mathbf{A}^\top \mathbf{b} \|^2 - \alpha = \|\mathbf{x}_{\text{LS}}\|^2 - \alpha > 0
+\]
+
+且当 $\lambda \to \infty$ 时 $f(\lambda) \to -\alpha$。函数 $f$ 严格递减。
+
+结论：CLS 问题的最优解为：
+\[
+\mathbf{x} =
+\begin{cases}
+\mathbf{x}_{\text{LS}}, & \|\mathbf{x}_{\text{LS}}\|^2 \leq \alpha \\
+\mathbf{x}_\lambda, & \|\mathbf{x}_{\text{LS}}\|^2 > \alpha
+\end{cases}
+\]
+
+其中 $\lambda$ 是 $f(\lambda)$ 在 $(0, \infty)$ 上的唯一根。
+
+
+\subsection{不等式/等式约束问题的二阶必要最优性条件}
+考虑问题
+\[
+\begin{aligned}
+    &\min \quad f(x) \\
+    &\text{s.t.} \quad g_i(x) \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, h_j(x) = 0, \quad j = 1, 2, \dots, p
+\end{aligned}
+\]
+
+其中 $f, g_1, \dots, g_m, h_1, \dots, h_p$ 是二次连续可微函数。设 $\mathbf{x}^*$ 是局部极小点且是正则点，即集合
+\[
+\{\nabla g_i(\mathbf{x}^*), \nabla h_j(\mathbf{x}^*) \, | \, i \in I(\mathbf{x}^*), j = 1, 2, \dots, p \}
+\]
+
+线性无关。则存在 $\lambda_1, \lambda_2, \dots, \lambda_m \geq 0$ 与 $\mu_1, \mu_2, \dots, \mu_p \in \mathbb{R}$ 使得
+\[
+\nabla_x L(\mathbf{x}^*, \lambda, \mu) = 0,
+\]
+\[
+\lambda_i g_i(\mathbf{x}^*) = 0, \quad i = 1, 2, \dots, m,
+\]
+
+且
+\[
+\mathbf{d}^\top \nabla_{xx}^2 L(\mathbf{x}^*, \lambda, \mu) \mathbf{d} \geq 0 \quad \text{对所有 } \mathbf{d} \in \Lambda(\mathbf{x}^*),
+\]
+
+其中
+\[
+\Lambda(\mathbf{x}^*) \equiv \{\mathbf{d} \in \mathbb{R}^n \, | \, \nabla g_i(\mathbf{x}^*)^\top \mathbf{d} = 0, \, i \in I(\mathbf{x}^*), \, \nabla h_j(\mathbf{x}^*)^\top \mathbf{d} = 0, \, j = 1, 2, \dots, p\}.
+\]
+
+\subsection{信赖域方法（Trust Region Methods）}
+\subsubsection*{目标问题}
+
+考虑一般的无约束优化问题：
+\[
+\min_{x \in \mathbb{R}^n} f(x),
+\]
+
+其中 $f(x)$ 是待最小化的目标函数。
+
+\subsubsection*{信赖域方法的核心思想}
+
+\begin{enumerate}
+    \item \textbf{局部二次模型}：
+
+    在每次迭代中，在当前点 $x_k$ 附近构造目标函数的二次近似 $m_k(p)$：
+    \[
+    m_k(p) = f(x_k) + \nabla f(x_k)^\top p + \frac{1}{2} p^\top H_k p,
+    \]
+
+    其中：
+    \begin{itemize}
+        \item $p = x - x_k$ 是搜索方向。
+        \item $\nabla f(x_k)$ 是当前点处的梯度。
+        \item $H_k$ 是当前点处的 Hessian 矩阵（或其近似）。
+    \end{itemize}
+
+    \item \textbf{信赖域约束}：
+
+    限制步长 $p$，使新的一步保持在可信赖的区域（称为信赖域）内：
+    \[
+    \|p\| \leq \Delta_k,
+    \]
+
+    其中 $\Delta_k > 0$ 是信赖域半径。
+
+    \item \textbf{步长调整}：
+
+    评估 $m_k(p)$ 对真实目标函数的近似质量，并自适应地调整信赖域半径 $\Delta_k$ 以控制步长。
+\end{enumerate}
+
+\subsection{信赖域子问题（Trust Region Subproblem）}
+每次迭代都需要求解一个信赖域子问题：
+\[
+\min_p \quad m_k(p) = f(x_k) + \nabla f(x_k)^\top p + \frac{1}{2} p^\top H_k p,
+\]
+\[
+\text{s.t.} \quad \|p\| \leq \Delta_k.
+\]
+
+\subsubsection*{信赖域子问题的特点}
+\begin{enumerate}
+    \item \textbf{二次优化问题}：
+
+    目标函数是二次的。
+
+    \item \textbf{步长约束}：
+
+    约束是简单的二次约束 \( \|p\| \leq \Delta_k \)。
+
+    \item \textbf{解析解与数值解}：
+
+    \begin{itemize}
+        \item 当 \( H_k \) 正定时，可能存在解析解。
+        \item 当 \( H_k \) 不正定时，需要用数值方法求解。
+    \end{itemize}
+\end{enumerate}
+
+\subsection*{信赖域方法的流程（Trust Region Method Workflow）}
+
+信赖域方法的流程可分为以下步骤：
+
+\subsubsection*{第 1 步：初始化}
+\begin{itemize}
+    \item 给定初始点 $x_0$，设定初始信赖域半径 $\Delta_0 > 0$。
+    \item 设定收敛容差 $\epsilon > 0$ 与步长调整参数。
+\end{itemize}
+
+\subsubsection*{第 2 步：求解信赖域子问题}
+在当前点 $x_k$ 处，求解信赖域子问题得到步 $p_k$：
+\[
+\min_p \quad m_k(p) = \nabla f(x_k)^\top p + \frac{1}{2} p^\top H_k p,
+\]
+\[
+\text{s.t.} \quad \|p\| \leq \Delta_k.
+\]
+
+\subsubsection*{第 3 步：更新}
+计算新点 $x_{k+1} = x_k + p_k$，并评估目标函数的实际下降量。
+
+\subsubsection*{第 4 步：评估模型精度}
+比较模型预测的下降量与实际下降量，定义比值：
+\[
+\rho_k = \frac{f(x_k) - f(x_k + p_k)}{m_k(0) - m_k(p_k)}.
+\]
+\begin{itemize}
+    \item $\rho_k \approx 1$：模型 $m_k(p)$ 能准确预测 $f(x)$ 的行为，信赖域半径 $\Delta_k$ 可保持不变。
+    \item $\rho_k \ll 1$：模型预测不准确，可能需要缩小信赖域。
+    \item $\rho_k \gg 1$：模型预测过于保守，可能需要扩大信赖域。
+\end{itemize}
+
+\subsubsection*{第 5 步：调整信赖域半径}
+根据 $\rho_k$ 的值调整信赖域半径：
+\begin{itemize}
+    \item 若 $\rho_k \geq \eta_1$（成功步），扩大信赖域半径：$\Delta_{k+1} = \gamma_1 \Delta_k$，其中 $\gamma_1 > 1$。
+    \item 若 $\rho_k \leq \eta_2$（失败步），缩小信赖域半径：$\Delta_{k+1} = \gamma_2 \Delta_k$，其中 $0 < \gamma_2 < 1$。
+    \item 否则保持 $\Delta_{k+1} = \Delta_k$。
+\end{itemize}
+
+\subsubsection*{第 6 步：终止条件}
+满足以下条件之一即终止迭代：
+\begin{itemize}
+    \item $\|\nabla f(x_k)\| < \epsilon$，或
+    \item 信赖域半径小于某个阈值，即 $\Delta_k < \Delta_{\text{min}}$。
+\end{itemize}
+
+\subsection{信赖域子问题的 KKT 条件（KKT conditions for the Trust Region Subproblem）}
+信赖域子问题（TRS）是在 $\ell_2$ 范数约束下最小化一个不定二次函数的问题：
+
+\[
+\text{(TRS)} : \quad \min_{\mathbf{p} \in \mathbb{R}^n} m(\mathbf{p}) = f(x_k) + \nabla f(x_k)^\top \mathbf{p} + \frac{1}{2} \mathbf{p}^\top \mathbf{H} \mathbf{p},
+\]
+\[
+\text{s.t.} \quad \|\mathbf{p}\|^2 \leq \Delta^2,
+\]
+
+其中：
+\begin{itemize}
+    \item $\mathbf{p} = \mathbf{x} - x_k$ 表示相对于当前点 $x_k$ 的搜索方向；
+    \item $m(\mathbf{p})$ 是目标函数 $f(x)$ 的二次近似；
+    \item $\nabla f(x_k)$ 是目标函数在当前点 $x_k$ 处的梯度；
+    \item $\mathbf{H} \in \mathbb{R}^{n \times n}$ 是目标函数的 Hessian 矩阵或其近似；
+    \item $\Delta > 0$ 是信赖域半径，用于限制步长。
+\end{itemize}
+
+
+
+向量 $\mathbf{p}^*$ 是信赖域子问题（TRS）的最优解，当且仅当存在 $\lambda^* \geq 0$ 使得下列条件成立：
+
+\begin{enumerate}
+    \item \textbf{稳定性（Stationarity）}：
+    \[
+    (\mathbf{H} + \lambda^* \mathbf{I}) \mathbf{p}^* = -\nabla f(\mathbf{x}_k) \tag{10}
+    \]
+    其中 $\mathbf{H}$ 是目标函数的 Hessian 矩阵，$\nabla f(\mathbf{x}_k)$ 是梯度。
+
+    \item \textbf{可行性（Feasibility）}：
+    \[
+    \|\mathbf{p}^*\|^2 \leq \Delta^2 \tag{11}
+    \]
+    这保证搜索方向 $\mathbf{p}^*$ 位于信赖域内。
+
+    \item \textbf{互补松弛（Complementary Slackness）}：
+    \[
+    \lambda^* (\|\mathbf{p}^*\|^2 - \Delta^2) = 0 \tag{12}
+    \]
+    当 $\|\mathbf{p}^*\|^2 < \Delta^2$ 时 $\lambda^* = 0$；当 $\|\mathbf{p}^*\|^2 = \Delta^2$ 时 $\lambda^* \geq 0$。
+
+    \item \textbf{半正定性（Positive Semidefiniteness）}：
+    \[
+    \mathbf{H} + \lambda^* \mathbf{I} \succeq 0 \tag{13}
+    \]
+    这保证该矩阵半正定。
+\end{enumerate}
+
+\subsection{最小二乘（LS）：仅右端项含噪声}
+
+在最小二乘方法中，假设\textbf{只有右端项} $\mathbf{b}$ 含有噪声。优化的目标是找到向量 $\mathbf{x}$ 使得：
+\[
+\mathbf{A} \mathbf{x} = \mathbf{b} + \mathbf{w},
+\]
+
+其中 $\mathbf{w} \in \mathbb{R}^m$ 是噪声向量。
+
+\subsubsection*{优化问题}
+\[
+\min_{\mathbf{w}, \mathbf{x}} \|\mathbf{w}\|^2,
+\]
+
+即最小化噪声向量 $\mathbf{w}$ 的范数。
+
+\subsection{总体最小二乘（TLS）：同时考虑 $\mathbf{A}$ 与 $\mathbf{b}$ 中的噪声}
+
+在总体最小二乘方法中，假设\textbf{系数矩阵} $\mathbf{A}$ \textbf{与右端项} $\mathbf{b}$ 都含有噪声，并对二者的误差同时进行优化。
+
+\subsubsection*{模型的修改}
+模型变为：
+\[
+(\mathbf{A} + \mathbf{E}) \mathbf{x} = \mathbf{b} + \mathbf{w},
+\]
+
+其中：
+\begin{itemize}
+    \item $\mathbf{E} \in \mathbb{R}^{m \times n}$ 是 $\mathbf{A}$ 的误差矩阵；
+    \item $\mathbf{w} \in \mathbb{R}^m$ 是 $\mathbf{b}$ 的误差向量。
+\end{itemize}
+
+\subsubsection*{优化问题}
+\[
+\min_{\mathbf{E}, \mathbf{w}, \mathbf{x}} \|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2,
+\]
+\[
+\text{s.t.} \quad (\mathbf{A} + \mathbf{E}) \mathbf{x} = \mathbf{b} + \mathbf{w}.
+\]
+
+\subsection{(TLS) 的新形式（The New Formulation of (TLS)）}
+为降低问题的复杂度，我们采用分解的思路：
+
+固定 $\mathbf{x}$，求解子问题 $(P_x)$，得到 $\mathbf{E}$ 与 $\mathbf{w}$ 的解析表达式。
+
+
+\[
+(P_x) \quad \min_{\mathbf{E}, \mathbf{w}} \|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2, \quad
+\]
+\[
+\text{s.t. } (\mathbf{A} + \mathbf{E}) \mathbf{x} = \mathbf{b} + \mathbf{w}.
+\]
+
+构造拉格朗日函数：
+\[
+L(\mathbf{E}, \mathbf{w}, \lambda) = \|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2 + 2\lambda^\top [(\mathbf{A} + \mathbf{E})\mathbf{x} - \mathbf{b} - \mathbf{w}].
+\]
+
+为满足 KKT 条件，需要：
+\begin{enumerate}
+    \item \textbf{稳定性：}
+    \[
+    \nabla_{\mathbf{E}} L = 0, \quad \nabla_{\mathbf{w}} L = 0.
+    \]
+    对 $\mathbf{E}$：
+    \[
+    \nabla_{\mathbf{E}} L = 2\mathbf{E} + 2\lambda \mathbf{x}^\top = 0
+    \implies \mathbf{E} = -\lambda \mathbf{x}^\top. \tag{19}
+    \]
+    对 $\mathbf{w}$：
+    \[
+    \nabla_{\mathbf{w}} L = 2\mathbf{w} - 2\lambda = 0
+    \implies \mathbf{w} = \lambda. \tag{20}
+    \]
+    \item \textbf{可行性：}
+    \[
+    (\mathbf{A} + \mathbf{E}) \mathbf{x} = \mathbf{b} + \mathbf{w}.
+    \]
+\end{enumerate}
+
+结合 $\mathbf{E} = -\lambda \mathbf{x}^\top$ 与 $\mathbf{w} = \lambda$ 可得：
+\[
+(\mathbf{A} - \lambda \mathbf{x}^\top) \mathbf{x} = \mathbf{b} + \lambda.
+\]
+
+化简得：
+\[
+\lambda (\|\mathbf{x}\|^2 + 1) = \mathbf{A} \mathbf{x} - \mathbf{b}.
+\]
+
+因此：
+\[
+\lambda = \frac{\mathbf{A} \mathbf{x} - \mathbf{b}}{\|\mathbf{x}\|^2 + 1}. \tag{21}
+\]
+
+由此可得：
+\[
+\mathbf{E} = -\lambda \mathbf{x}^\top, \quad \mathbf{w} = \lambda, \quad \lambda = \frac{\mathbf{A} \mathbf{x} - \mathbf{b}}{\|\mathbf{x}\|^2 + 1}.
+\]
+
+把这些表达式代回原目标函数：
+\[
+\|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2 = \|\lambda \mathbf{x}^\top\|_F^2 + \|\lambda\|^2.
+\]
+
+注意到：
+\[
+\|\lambda \mathbf{x}^\top\|_F^2 = \|\lambda\|^2 \|\mathbf{x}\|^2,
+\]
+
+因此：
+\[
+\|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2 = \|\lambda\|^2 (\|\mathbf{x}\|^2 + 1).
+\]
+
+代入 $\lambda = \frac{\mathbf{A} \mathbf{x} - \mathbf{b}}{\|\mathbf{x}\|^2 + 1}$，目标函数化简为：
+\[
+\|\mathbf{E}\|_F^2 + \|\mathbf{w}\|^2 = \frac{\|\mathbf{A} \mathbf{x} - \mathbf{b}\|^2}{\|\mathbf{x}\|^2 + 1}.
+\]
+
+把子问题的解代回后，原问题转化为关于 $\mathbf{x}$ 的无约束优化问题：
+\[
+(\text{TLS}') \quad \min_{\mathbf{x} \in \mathbb{R}^n} \frac{\|\mathbf{A} \mathbf{x} - \mathbf{b}\|^2}{\|\mathbf{x}\|^2 + 1}.
+\]
+
+然而它仍然是\textbf{非凸}问题。此外，它的形式类似于最小化\textbf{瑞利商（Rayleigh quotient）}的问题。
+
+\subsection{定理（Theorem）}
+
+$\mathbf{x}$ 是 $(\text{TLS}')$ 的最优解，当且仅当 $(\mathbf{x}, \mathbf{E}, \mathbf{w})$ 是 $(\text{TLS})$ 的最优解，其中 $\mathbf{E} = -\frac{(\mathbf{A}\mathbf{x} - \mathbf{b})\mathbf{x}^\top}{\|\mathbf{x}\|^2 + 1}$，$\mathbf{w} = \frac{\mathbf{A}\mathbf{x} - \mathbf{b}}{\|\mathbf{x}\|^2 + 1}$。
+
+\subsection{TLS 的齐次化论证与松弛（Homogenization Argument and Relaxation of TLS）}
+
+\subsubsection*{引入 $t = 1$}
+
+为处理分式目标函数 $\frac{\|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2}{\|\mathbf{x}\|^2 + 1}$，可以引入辅助变量 $t$ 将分式齐次化。新的目标函数为：
+\[
+\min_{\mathbf{x} \in \mathbb{R}^n, t \in \mathbb{R}} \left\{ \frac{\|\mathbf{A}\mathbf{x} - t\mathbf{b}\|^2}{\|\mathbf{x}\|^2 + t^2} : t = 1 \right\}.
+\]
+
+也就是把分母中的常数 $1$ 替换为 $t^2$，使问题关于变量 $(\mathbf{x}, t)$ 齐次。
+
+\subsubsection*{改写为齐次形式}
+定义新变量 $\mathbf{y} = \begin{pmatrix} \mathbf{x} \\ t \end{pmatrix} \in \mathbb{R}^{n+1}$，问题变为：
+\[
+f^* = \min_{\mathbf{y} \in \mathbb{R}^{n+1}} \left\{ \frac{\mathbf{y}^\top \mathbf{B} \mathbf{y}}{\|\mathbf{y}\|^2} : y_{n+1} = 1 \right\},\tag{22}
+\]
+
+其中：
+\[
+\mathbf{B} = \begin{pmatrix}
+\mathbf{A}^\top \mathbf{A} & -\mathbf{A}^\top \mathbf{b} \\
+-\mathbf{b}^\top \mathbf{A} & \|\mathbf{b}\|^2
+\end{pmatrix}.
+\]
+
+这里：
+\begin{itemize}
+    \item $\mathbf{B}$ 是对称矩阵，综合了 $\mathbf{A}$ 与 $\mathbf{b}$ 的信息。
+    \item 齐次化的关键在于把分式目标转化为二次型 $\mathbf{y}^\top \mathbf{B} \mathbf{y}$ 除以 $\|\mathbf{y}\|^2$。
+\end{itemize}
+
+\subsubsection*{松弛约束 $y_{n+1} = 1$}
+
+上述问题的关键约束是 $y_{n+1} = 1$，它固定了齐次变量 $\mathbf{y}$ 的最后一个分量。然而该约束可能并非必要，且会增加求解的复杂度。
+
+因此，我们考虑其松弛版本：
+\[
+g^* = \min_{\mathbf{y} \in \mathbb{R}^{n+1}} \left\{ \frac{\mathbf{y}^\top \mathbf{B} \mathbf{y}}{\|\mathbf{y}\|^2} : \mathbf{y} \neq \mathbf{0} \right\}.\tag{23}
+\]
+
+在松弛版本中，我们去掉限制 $y_{n+1} = 1$，只要求 $\mathbf{y} \neq \mathbf{0}$。
+
+\subsubsection*{松弛版本的优点}
+
+\begin{enumerate}
+    \item \textbf{更强的一般性：}
+    \begin{itemize}
+        \item 松弛版本不依赖特定的坐标约束，适用范围更广。
+    \end{itemize}
+    \item \textbf{求解更简单：}
+    \begin{itemize}
+        \item 松弛之后，问题归结为求矩阵 $\mathbf{B}$ 对应于最小特征值的特征向量。
+    \end{itemize}
+\end{enumerate}
+
+\subsection{引理（Lemma）}
+若松弛问题 (23) 的最优解 $\mathbf{y}^*$ 满足 $y_{n+1}^* \neq 0$，则通过归一化操作：
+\[
+\tilde{\mathbf{y}} = \frac{\mathbf{y}^*}{y_{n+1}^*},
+\]
+
+可以得到新向量 $\tilde{\mathbf{y}}$，它满足：
+\begin{enumerate}
+    \item $\tilde{\mathbf{y}}^\top \mathbf{B} \tilde{\mathbf{y}} / \|\tilde{\mathbf{y}}\|^2 = g^*$，即目标值不变；
+    \item $\tilde{y}_{n+1} = 1$，即满足原问题的约束。
+\end{enumerate}
+
+因此，$\tilde{\mathbf{y}}$ 是原问题 (22) 的最优解。
+
+
+

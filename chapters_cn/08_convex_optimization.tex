@@ -1,0 +1,836 @@
+\section{凸优化（Convex Optimization）}
+\subsection{定义（Definition）}
+\textcolor{blue}{凸优化}问题（或简称\textcolor{blue}{凸问题}）是指在凸集上最小化凸函数的问题：
+\[
+\begin{aligned}
+    &\min \quad f(\mathbf{x}) \\
+    &\text{s.t.} \quad \mathbf{x} \in C
+\end{aligned}
+\tag{1}
+\]
+
+\begin{itemize}
+    \item $C$：凸集。
+    \item $f$：在 $C$ 上的凸函数。
+\end{itemize}
+
+凸问题的\textcolor{blue}{函数形式（functional form）}可写为
+\[
+\begin{aligned}
+    &\min \quad f(\mathbf{x}) \\
+    &\text{s.t.} \quad g_i(\mathbf{x}) \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, h_j(\mathbf{x}) = 0, \quad j = 1, 2, \dots, p.
+\end{aligned}
+\]
+
+\[
+f, g_1, \dots, g_m : \mathbb{R}^n \to \mathbb{R} \quad \text{为凸函数，} \quad
+h_1, h_2, \dots, h_p : \mathbb{R}^m \to \mathbb{R} \quad \text{为仿射函数}.
+\]
+
+\subsection{定理（凸函数的全局最小点，Global Minimum of Convex Function）}
+设 $f : C \to \mathbb{R}$ 是定义在凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数，
+$\mathbf{x}^* \in C$ 是 $f$ 在 $C$ 上的局部极小点。
+则 $\mathbf{x}^*$ 是 $f$ 在 $C$ 上的全局最小点。
+
+\subsection{定理（Theorem）}
+设 $f : C \to \mathbb{R}$ 是定义在凸集 $C$ 上的严格凸函数，
+$\mathbf{x}^* \in C$ 是 $f$ 在 $C$ 上的局部极小点。
+则 $\mathbf{x}^*$ 是 $f$ 在 $C$ 上的严格全局最小点。
+
+\subsection{定理（最优解，Optimal Solution）}
+设 $f : C \to \mathbb{R}$ 是定义在凸集 $C \subseteq \mathbb{R}^n$ 上的凸函数。则问题
+\[
+\min \{ f(\mathbf{x}) : \mathbf{x} \in C \}
+\]
+
+的最优解集是凸集。若进一步 $f$ 在 $C$ 上严格凸，则该问题至多有一个最优解。
+
+\subsubsection*{证明（Proof）}
+\textbf{第一部分：最优解集是凸集}
+
+\textbf{目标：} 证明最优解集 $S = \{\mathbf{x} \in C : f(\mathbf{x}) = f^*\}$ 是凸集，其中 $f^* = \min\{f(\mathbf{x}) : \mathbf{x} \in C\}$。
+
+\textbf{证明：}
+
+\begin{enumerate}
+    \item \textbf{定义最优解集：}\\
+    设 $S = \{\mathbf{x} \in C : f(\mathbf{x}) = f^*\}$，其中 $f^* = \min\{f(\mathbf{x}) : \mathbf{x} \in C\}$。
+
+    \item \textbf{取任意两点：}\\
+    取 $\mathbf{x}_1, \mathbf{x}_2 \in S$。
+
+    \item \textbf{考虑任意组合：}\\
+    对于任意 $\lambda \in [0, 1]$，设
+    \[
+    \mathbf{x}_\lambda = \lambda \mathbf{x}_1 + (1 - \lambda) \mathbf{x}_2.
+    \]
+    由于 $C$ 是凸集，故 $\mathbf{x}_\lambda \in C$。
+
+    \item \textbf{利用凸函数的定义：}\\
+    由于 $f$ 是凸函数，
+    \[
+    f(\mathbf{x}_\lambda) \leq \lambda f(\mathbf{x}_1) + (1 - \lambda) f(\mathbf{x}_2).
+    \]
+    因为 $\mathbf{x}_1, \mathbf{x}_2 \in S$，有 $f(\mathbf{x}_1) = f(\mathbf{x}_2) = f^*$，故
+    \[
+    f(\mathbf{x}_\lambda) \leq \lambda f^* + (1 - \lambda) f^* = f^*.
+    \]
+
+    \item \textbf{确定最优性：}\\
+    因为 $f^*$ 是最小值，有
+    \[
+    f(\mathbf{x}_\lambda) \geq f^*.
+    \]
+    结合上述式子，有
+    \[
+    f(\mathbf{x}_\lambda) = f^*.
+    \]
+    因此，$\mathbf{x}_\lambda \in S$。
+
+    \item \textbf{结论：}\\
+    任意两个最优解的凸组合仍然属于最优解集 $S$，因此 $S$ 是凸集。
+\end{enumerate}
+
+\textbf{第二部分：严格凸时最优解唯一}
+
+\textbf{目标：} 如果 $f$ 在 $C$ 上严格凸，则优化问题
+\[
+\min \{f(\mathbf{x}) : \mathbf{x} \in C\}
+\]
+
+至多有一个最优解。
+
+\textbf{证明：}
+
+\begin{enumerate}
+    \item \textbf{假设存在两个不同的最优解：}\\
+    假设存在 $\mathbf{x}_1, \mathbf{x}_2 \in S$ 且 $\mathbf{x}_1 \neq \mathbf{x}_2$。
+
+    \item \textbf{考虑中点：}\\
+    设 $\lambda = \frac{1}{2}$，则
+    \[
+    \mathbf{x}_\lambda = \frac{1}{2} \mathbf{x}_1 + \frac{1}{2} \mathbf{x}_2.
+    \]
+    由于 $C$ 是凸集，故 $\mathbf{x}_\lambda \in C$。
+
+    \item \textbf{利用严格凸的定义：}\\
+    因为 $f$ 是严格凸的，
+    \[
+    f(\mathbf{x}_\lambda) < \frac{1}{2} f(\mathbf{x}_1) + \frac{1}{2} f(\mathbf{x}_2).
+    \]
+    由于 $\mathbf{x}_1, \mathbf{x}_2 \in S$，有 $f(\mathbf{x}_1) = f(\mathbf{x}_2) = f^*$，故
+    \[
+    f(\mathbf{x}_\lambda) < \frac{1}{2} f^* + \frac{1}{2} f^* = f^*.
+    \]
+
+    \item \textbf{矛盾：}\\
+    但这与 $f^*$ 是最小值相矛盾，因为 $\mathbf{x}_\lambda \in C$ 且
+    \[
+    f(\mathbf{x}_\lambda) < f^*,
+    \]
+    这意味着 $\mathbf{x}_\lambda$ 也是可行解且具有更小的函数值，与 $f^*$ 为最小值的定义矛盾。
+
+    \item \textbf{结论：}\\
+    因此，假设存在两个不同的最优解是不成立的，即在严格凸的情况下，最优解唯一。
+\end{enumerate}
+
+
+\subsection{线性规划（Linear Programming）}
+\[
+\text{(LP):} \quad
+\begin{aligned}
+    &\min \quad \mathbf{c}^\top \mathbf{x} \\
+    &\text{s.t.} \quad \mathbf{A} \mathbf{x} \leq \mathbf{b} \\
+    &\quad \quad \, \mathbf{B} \mathbf{x} = \mathbf{g}
+\end{aligned}
+\]
+
+当可行集 $C$ 紧（即既闭又有界）且非空时，\textbf{Weierstrass 定理}保证该凸优化问题至少有一个最优解。
+
+\subsection{凸二次规划（Convex quadratic problems）}
+\[
+\begin{aligned}
+    &\min \quad \mathbf{x}^\top \mathbf{Q} \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} \\
+    &\text{s.t.} \quad \mathbf{A} \mathbf{x} \leq \mathbf{c}
+\end{aligned}
+\]
+\[
+\mathbf{Q} \in \mathbb{R}^{n \times n} \quad \text{半正定}, \quad
+\mathbf{b} \in \mathbb{R}^n, \quad \mathbf{A} \in \mathbb{R}^{m \times n}, \quad \mathbf{c} \in \mathbb{R}^m.
+\]
+
+\subsection{锥规划（Conic Programming）}
+锥规划是一类特殊的凸优化问题，其标准形式通常写成
+
+\[
+\begin{aligned}
+    \min_{x \in \mathbb{R}^n} \quad & c^T x \\
+    \text{s.t.} \quad & Ax = b, \\
+    & x \in \mathcal{K},
+\end{aligned}
+\]
+
+其中：
+
+\begin{itemize}
+    \item \( x \in \mathbb{R}^n \) 是决策变量；
+    \item \( c \in \mathbb{R}^n \) 是目标函数的系数向量；
+    \item \( A \in \mathbb{R}^{m \times n} \) 与 \( b \in \mathbb{R}^m \) 定义线性等式约束；
+    \item \( \mathcal{K} \) 是凸锥，即若 \( x \in \mathcal{K} \) 且 \( \alpha \geq 0 \)，则 \( \alpha x \in \mathcal{K} \)；且对任意 \( x, y \in \mathcal{K} \) 有 \( x + y \in \mathcal{K} \)。
+\end{itemize}
+
+\subsubsection{统一性与推广性（Uniformity and Generalization）}
+
+锥规划的形式涵盖了许多常见的凸优化问题。例如：
+
+\begin{itemize}
+    \item 当 \( \mathcal{K} = \mathbb{R}^n_+ \) 时，问题退化为标准的\textbf{线性规划问题}。
+    \item 当 \( \mathcal{K} \) 是二阶锥，即
+    \[
+    \mathcal{Q} = \{(t, x) \in \mathbb{R} \times \mathbb{R}^{n-1} \mid \|x\|_2 \leq t\},
+    \]
+
+    问题成为\textbf{二阶锥规划（SOCP）问题}。
+    \item 当 \( \mathcal{K} \) 是半定锥，即
+    \[
+    \mathcal{S}^n_+ = \{X \in \mathbb{R}^{n \times n} \mid X = X^T, X \succeq 0\},
+    \]
+
+    问题成为\textbf{半定规划（SDP）问题}。
+\end{itemize}
+
+\subsection{鲁棒线性规划（Robust LP）}
+
+鲁棒线性规划（Robust LP）主要处理线性规划（LP）问题中参数不确定的情形。其一般形式为：
+
+\[
+\min_{x} \quad c^T x
+\]
+
+\[
+\text{s.t.} \quad a_i^T x \leq b_i, \quad i = 1, \dots, m
+\]
+
+其中 \( a_i \) 是\textbf{不确定参数}。
+
+为保证决策变量 \( x \) 在所有可能情形下都满足约束，通常考虑每个约束的\textbf{最坏情形}：
+
+\[
+\max_{a_i \in \mathcal{E}_i} a_i^T x \leq b_i,
+\]
+
+也就是要在给定集合 \( \mathcal{E}_i \) 中找出最难满足的系数 \( a_i \)。
+
+\subsubsection{例 1：不确定集为\textbf{椭球}的情形}
+
+当不确定集为椭球时，通常定义为：
+
+\[
+\mathcal{E}_i = \{a_i \mid a_i = \bar{a}_i + P_i u, \ \| u \|_2 \leq 1\}
+\]
+
+其中：
+\begin{itemize}
+    \item \( \bar{a}_i \) 是参数的标称值；
+    \item \( P_i \) 是刻画不确定椭球的矩阵；
+    \item \( u \) 是单位球内的任意向量，用于描述参数不确定性的范围。
+\end{itemize}
+
+经计算可得：
+
+\[
+\max_{\| u \|_2 \leq 1} (\bar{a}_i + P_i u)^T x = \bar{a}_i^T x + \| P_i^T x \|_2.
+\]
+
+因此，原问题可改写为\textbf{二阶锥}约束：
+
+\[
+\bar{a}_i^T x + \| P_i^T x \|_2 \leq b_i.
+\]
+
+\subsubsection{例 2：基于\textbf{概率}的约束}
+
+考虑以下概率约束问题：
+
+\[
+\min_{x} \quad c^T x
+\]
+
+\[
+\text{s.t.} \quad \mathbb{P}(a_i^T x \leq b_i) \geq \eta.
+\]
+
+假设随机变量 \( a_i \) 服从正态分布：
+
+\[
+a_i \sim \mathcal{N}(\bar{a}_i, \Sigma_i).
+\]
+
+这意味着
+
+\[
+\mathbb{P} \left( \frac{b_i - \bar{a}_i^T x}{\sqrt{x^T \Sigma_i x}} \geq z \right) = \Phi(z) \geq \eta.
+\]
+
+整理可得该概率约束的确定性等价形式：
+
+\[
+\frac{b_i - \bar{a}_i^T x}{\sqrt{x^T \Sigma_i x}} \geq \Phi^{-1}(\eta),
+\]
+
+从而得到：
+
+\[
+\bar{a}_i^T x + \Phi^{-1}(\eta) \| \Sigma_i^{\frac{1}{2}} x \|_2 \leq b_i.
+\]
+
+同样地，我们得到一个\textbf{二阶锥}约束。
+
+
+
+\subsection{二次约束二次规划（Quadratically Constrained Quadratic Problems）}
+\[
+\begin{aligned}
+    &\text{(QCQP)} \quad \min \quad \mathbf{x}^\top \mathbf{A}_0 \mathbf{x} + 2 \mathbf{b}_0^\top \mathbf{x} + c_0 \\
+    &\text{s.t.} \quad \mathbf{x}^\top \mathbf{A}_i \mathbf{x} + 2 \mathbf{b}_i^\top \mathbf{x} + c_i \leq 0, \quad i = 1, 2, \dots, m, \\
+    &\quad \quad \, \mathbf{x}^\top \mathbf{A}_j \mathbf{x} + 2 \mathbf{b}_j^\top \mathbf{x} + c_j = 0, \quad j = m + 1, m + 2, \dots, m + p.
+\end{aligned}
+\]
+\[
+\mathbf{A}_0, \dots, \mathbf{A}_{m+p} - n \times n \, \text{对称矩阵}, \quad
+\mathbf{b}_0, \dots, \mathbf{b}_{m+p} \in \mathbb{R}^n, \quad
+c_0, \dots, c_{m+p} \in \mathbb{R}.
+\]
+
+QCQP 不一定是凸问题。当没有等式约束（$p = 0$）且所有矩阵半正定，即
+
+$\mathbf{A}_i \succeq 0, \quad i = 0, 1, \dots, m$ 时，问题是凸的，此时称为\textcolor{blue}{凸 QCQP}。
+
+\subsection{QCQP 的松弛（Relaxation of QCQP）}
+
+\[
+\begin{aligned}
+    &\min_{x \in \mathbb{R}^n} && x^T Q_0 x, \\
+    &\text{subject to} && x^T Q_i x \leq b_i, \quad i = 1,2,\dots,m,
+\end{aligned}
+\]
+
+其中
+
+\begin{itemize}
+    \item \( Q_0, Q_1, \dots, Q_m \) 为给定的对称矩阵（有时也考虑非对称矩阵，但通常用 \( \frac{Q_i + Q_i^T}{2} \) 将其对称化）；
+    \item \( b_i \) 为给定的标量；
+    \item \( x \in \mathbb{R}^n \) 是优化变量。
+\end{itemize}
+
+这是一个\textbf{非凸问题}（除非所有 \( Q_i \) 半正定且目标函数为凸），因此求解通常很困难，属于 NP 难问题。
+
+\subsubsection{SDP 松弛（SDP Relaxation）}
+为更好地处理该问题，常用的做法是把向量 \( x \) “提升（lift）”为矩阵 \( X \)，定义
+
+\[
+X = xx^T.
+\]
+
+于是，原来的二次型可用\textbf{矩阵内积}表示：
+
+\[
+x^T Q_i x = \langle Q_i, xx^T \rangle = \langle Q_i, X \rangle.
+\]
+
+因此，原问题可改写为
+
+\[
+\min \quad \langle Q_0, X \rangle,
+\]
+
+约束为
+
+\[
+\langle Q_i, X \rangle \leq b_i, \quad i = 1, \dots, m,
+\]
+
+\[
+X = xx^T.
+\]
+
+然而，关键约束是 \( X = xx^T \)，它同时蕴含：
+
+\begin{enumerate}
+    \item \( X \) 半正定：\( X \succeq 0 \)（因为 \( xx^T \) 的所有特征值非负）。
+    \item \( \operatorname{rank}(X) = 1 \)，因为 \( X \) 的秩等于向量 \( x \) 张成空间的维数，即 1。
+\end{enumerate}
+
+\textbf{松弛方法}
+
+在半定松弛（SDP relaxation）中，我们通常只保留约束 \( X \succeq 0 \)，而去掉秩约束 \( \operatorname{rank}(X) = 1 \)。这样便得到一个可解的\textbf{半定规划}：
+
+\[
+\min_{X \in \mathbb{R}^{n \times n}} \quad \langle Q_0, X \rangle,
+\]
+
+约束为
+
+\[
+\langle Q_i, X \rangle \leq b_i, \quad i = 1, \dots, m,
+\]
+
+\[
+X \succeq 0.
+\]
+
+由于去掉了秩约束，新问题成为\textbf{凸优化问题}（SDP），可用许多现成算法（如内点法）高效求解。
+
+\subsubsection{去掉秩约束带来的影响}
+\begin{itemize}
+    \item \textbf{好处}：得到的 SDP 是一个多项式时间可解的凸优化问题，比原来的 QCQP 更容易处理。
+    \item \textbf{坏处}：去掉了秩约束后，得到的解 \(X^*\) 不一定满足 \(\text{rank}(X^*) = 1\)。换言之，松弛的最优解可能无法直接写成 \(x^*(x^*)^T\)，从而不一定能“直接”恢复原问题的可行解 \(x^*\)。
+\end{itemize}
+
+因此，半正定松弛一般只能给出一个\textbf{下界（对于最小化问题）}或\textbf{上界（对于最大化问题）}。若恰好最优解是 rank-1 矩阵，那么就可以找到一个与之对应的向量 \(x^*\)，从而得到原问题的全局最优解；否则就需要做进一步的\textbf{取整（rounding）}或启发式算法。
+
+\subsection{谱范数最小化问题的 SDP 重构（SDP Reformulation of Spectral Norm Minimization Problem）}
+
+\subsubsection{原问题（Original Problem）}
+
+\[
+\min_{x \in \mathbb{R}^n} \|A(x)\|_2
+\]
+
+其中矩阵 \( A(x) \) 线性依赖于 \( x \)：
+
+\[
+A(x) = A_0 + x_1 A_1 + \dots + x_n A_n.
+\]
+
+这里 \( \|A(x)\|_2 \) 是矩阵的谱范数（即最大奇异值）。
+
+\subsubsection{关键等价关系（Key Equivalences）}
+
+\begin{itemize}
+    \item \textbf{谱范数与最大特征值}：
+    \[
+    \|A(x)\|_2 = \sigma_{\max}(A(x)) = \sqrt{\lambda_{\max}(A^T(x) A(x))}.
+    \]
+    \item \textbf{引入松弛变量} \( t \)：
+    \[
+    \min \|A(x)\|_2 \quad \Longleftrightarrow \quad \min t \quad \text{s.t.} \quad \lambda_{\max}(A^T(x) A(x)) \leq t.
+    \]
+    \item \textbf{等价的半定约束}：
+    \[
+    \lambda_{\max}(A^T(x) A(x)) \leq t \quad \Longleftrightarrow \quad A^T(x) A(x) \preceq t I.
+    \]
+
+    （当 $M$ 为对称矩阵时，我们有 $\lambda_{max}(M) \leq c \Leftrightarrow M\preceq cI$。）
+\end{itemize}
+
+\subsubsection{半定规划（SDP）形式}
+
+为得到标准的 SDP，通常写成：
+
+\[
+\min t, \quad \text{s.t.} \quad A^T(x) A(x) \preceq tI.
+\]
+
+或者，利用 \textbf{Schur 补}作等价变换：
+
+\[
+\begin{bmatrix}
+tI & A(x) \\
+A^T(x) & tI
+\end{bmatrix} \succeq 0.
+\]
+
+\subsubsection{最终的 SDP 形式}
+
+\[
+\min \quad t
+\]
+
+\[
+\text{s.t.} \quad
+\begin{bmatrix}
+tI & A(x) \\
+A^T(x) & tI
+\end{bmatrix} \succeq 0, \quad t \geq 0.
+\]
+
+\subsection{几何规划（Geometric Programming）}
+\subsubsection{问题形式（Problem Formulation）}
+
+典型的几何规划问题（以最小化为例）通常写成：
+
+\[
+\begin{aligned}
+    &\min_{x \in \mathbb{R}_{++}^{n}} f_0(x) \\
+    &\text{subject to} \quad f_i(x) \leq 1, \quad i = 1,2,\dots,m, \\
+    &\quad \quad \quad \quad \quad h_j(x) = 1, \quad j = 1,2,\dots,p,
+\end{aligned}
+\]
+
+其中：
+
+\begin{itemize}
+    \item \( f_0(x) \) 与所有不等式约束 \( f_i(x) \) 都是\textbf{正项式（posynomial）}函数（定义见下）。
+    \item 等式约束 \( h_j(x) \) 是\textbf{单项式（monomial）}函数。
+    \item \( x \in \mathbb{R}_{++}^{n} \) 表示 \( x \) 的所有分量必须为正。
+\end{itemize}
+
+\subsubsection{单项式与正项式（Monomial and Posynomial）}
+\textbf{1. 单项式（Monomial）}
+
+单项式函数具有如下形式：
+
+\[
+f(x) = c x_1^{a_1} x_2^{a_2} \dots x_n^{a_n},
+\]
+
+其中：
+\begin{itemize}
+    \item \( c > 0 \) 为正常数；
+    \item \( a_i \in \mathbb{R} \) 可为任意实数；
+    \item 变量 \( x_i \) 必须取正值（\( x_i > 0 \)）。
+\end{itemize}
+
+\textbf{2. 正项式（Posynomial，Pos- 表示 positive）}
+
+正项式函数具有如下形式：
+
+\[
+f(x) = \sum_{k=1}^{K} c_k x_1^{a_{1k}} x_2^{a_{2k}} \dots x_n^{a_{nk}},
+\]
+
+其中：
+\begin{itemize}
+    \item 每一项都是单项式；
+    \item 系数 \( c_k > 0 \)；
+    \item 指数 \( a_{ik} \in \mathbb{R} \)；
+    \item 变量 \( x_i \) 必须取正值。
+\end{itemize}
+
+\textbf{注意：}
+\begin{itemize}
+    \item 这里“单项式”和“正项式”的定义与传统多项式不同，指数 \( a_i \) 不限于非负整数，可以是任意实数。
+    \item “posynomial” 中的前缀 “pos-” 表示所有项的系数都为正。
+\end{itemize}
+
+\subsubsection{转化为凸优化问题（Transformation to a Convex Optimization Problem）}
+
+令 \( y_i = \ln x_i \)，则 \( x_i = e^{y_i} \)。把正项式或单项式函数中所有的 \( x_i \) 都替换为 \( e^{y_i} \)，原来的乘除运算就转化为加法与常数，从而有可能把问题重构为凸优化问题。
+
+\textbf{例：}
+\begin{itemize}
+    \item 对于单项式函数：
+
+    \[
+    f(x) = c x_1^{a_1} \dots x_n^{a_n}
+    \]
+
+    取对数：
+
+    \[
+    \ln f(x) = \ln c + a_1 \ln x_1 + \dots + a_n \ln x_n = \ln c + a_1 y_1 + \dots + a_n y_n.
+    \]
+
+    这是关于 \( y \) 的线性函数。
+
+    \item 对于正项式函数：
+
+    \[
+    f(x) = \sum_{k=1}^{K} c_k x_1^{a_{1k}} \dots x_n^{a_{nk}}
+    \]
+
+    取对数：
+
+    \[
+    \ln f(x) = \ln \left( \sum_{k=1}^{K} c_k e^{a_{1k} y_1 + \dots + a_{nk} y_n} \right).
+    \]
+
+    这是对数与指数函数的组合，构成 \textbf{log-sum-exp} 结构，在凸优化中是凸函数。
+\end{itemize}
+
+\textbf{转化步骤：}
+\begin{itemize}
+    \item 把不等式约束 \( f_i(x) \leq 1 \) 转化为 \( \ln f_i(x) \leq 0 \)。
+    \item 把等式约束 \( h_j(x) = 1 \) 转化为 \( \ln h_j(x) = 0 \)。
+    \item 目标函数 \( \min f_0(x) \) 可转化为 \( \min \ln f_0(x) \)（因为 \( \ln \) 单调，二者最小化等价）。
+\end{itemize}
+
+于是，几何规划问题被转化为\textbf{凸优化问题}，可用凸优化方法（如内点法）求解。
+
+\subsection{线性分式规划（Linear Fractional Programming）}
+\textbf{线性分式规划}（LFP）是指目标函数为\textbf{线性分式}形式的优化问题。例如：
+\[
+\min_{x} \quad \frac{c^T x + d}{e^T x + f}, \quad \text{subject to} \quad Gx \leq h, Ax = b,
+\]
+
+其中：
+
+\(e^Tx +d > 0\)
+
+\begin{itemize}
+    \item 定义 $z=\frac{1}{e^T x+f}$，其中 $z \in \mathbb{R}_{+}(z>0)$。
+    \item 令 $y=\frac{x}{e^T x+f}$，其中 $y \in \mathbb{R}^n$。
+\end{itemize}
+
+由 $y=\frac{x}{e^T x+f}$ 可得 $x=y\left(e^T x+f\right)$。再结合 $z=\frac{1}{e^T x+f}$ 可得 $e^T x+f=\frac{1}{z}$。因此 $x=y \cdot \frac{1}{z}$，即 $x=\frac{y}{z}$（当 $z \neq 0$ 时）。
+
+通过变量替换，原始问题被转化为以下线性规划问题：
+
+$$
+\min c^T y+d z
+$$
+
+约束条件为：
+\begin{itemize}
+    \item $G y \leq h z$
+    \item $A y=b z$
+    \item $z>0$
+    \item $e^T y+f z=1$
+\end{itemize}
+
+
+\subsection{Chebyshev 中心问题（Chebyshev Center Problem）}
+给定 $\mathbb{R}^n$ 中的 $m$ 个点 $\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m$，目标是求包含所有这些点的最小半径闭球的球心。
+\[
+\begin{aligned}
+    &\min_{x, r} \quad r \\
+    &\text{s.t.} \quad \mathbf{a}_i \in B[\mathbf{x}, r], \quad i = 1, 2, \dots, n
+\end{aligned}
+\]
+
+\subsection{投资组合选择问题（Portfolio Selection Problem）}
+给定 $n$ 项资产，编号为 $1, 2, \dots, n$。设 $Y_j \, (j = 1, 2, \dots, n)$ 是表示资产 $j$ 收益的随机变量。
+
+假设期望收益已知：
+\[
+\mu_j = E(Y_j), \quad j = 1, 2, \dots, n
+\]
+
+且所有变量两两之间的协方差也已知：
+\[
+\sigma_{i,j} = \operatorname{COV}(Y_i, Y_j), \quad i, j = 1, 2, \dots, n.
+\]
+
+设 $x_j \, (j = 1, 2, \dots, n)$ 为投资于资产 $j$ 的预算比例。
+
+决策变量需满足 $\mathbf{x} \in \Delta_n$。
+
+总收益是随机变量：
+\[
+R = \sum_{j=1}^n x_j Y_j,
+\]
+
+其期望与方差为：
+\[
+E(R) = \boldsymbol{\mu}^\top \mathbf{x}, \quad V(R) = \mathbf{x}^\top \mathbf{C} \mathbf{x},
+\]
+
+其中
+\[
+\boldsymbol{\mu} = (\mu_1, \mu_2, \dots, \mu_n)^\top \quad \text{且} \quad \mathbf{C} \text{ 为协方差矩阵：} \quad C_{i,j} = \sigma_{i,j}.
+\]
+
+\subsubsection{Markowitz 模型（The Markowitz Model）}
+在收益不低于给定水平的条件下最小化风险：
+\[
+\begin{aligned}
+    &\min \quad \mathbf{x}^\top \mathbf{C} \mathbf{x} \\
+    &\text{s.t.} \quad \boldsymbol{\mu}^\top \mathbf{x} \geq \alpha, \quad \mathbf{e}^\top \mathbf{x} = 1, \quad \mathbf{x} \geq 0
+\end{aligned}
+\]
+
+在风险有界的约束下最大化期望收益：
+\[
+\begin{aligned}
+    &\max \quad \boldsymbol{\mu}^\top \mathbf{x} \\
+    &\text{s.t.} \quad \mathbf{x}^\top \mathbf{C} \mathbf{x} \leq \beta, \quad \mathbf{e}^\top \mathbf{x} = 1, \quad \mathbf{x} \geq 0
+\end{aligned}
+\]
+
+惩罚（加权）方法：
+\[
+\begin{aligned}
+    &\min \quad -\boldsymbol{\mu}^\top \mathbf{x} + \gamma \left(\mathbf{x}^\top \mathbf{C} \mathbf{x}\right) \\
+    &\text{s.t.} \quad \mathbf{e}^\top \mathbf{x} = 1, \quad \mathbf{x} \geq 0
+\end{aligned}
+\]
+
+\subsection{正交投影算子（The Orthogonal Projection Operator）}
+给定非空闭凸集 $C$，\textbf{正交投影}算子 $P_C : \mathbb{R}^n \to C$ 定义为
+\[
+P_C(\mathbf{x}) = \arg\min \{ \|\mathbf{y} - \mathbf{x} \|^2 : \mathbf{y} \in C \}.
+\]
+
+\subsection{定理（第一投影定理，The First Projection Theorem）}
+设 $C \subseteq \mathbb{R}^n$ 为非空闭凸集。
+
+则对任意 $\mathbf{x} \in \mathbb{R}^n$，正交投影 $P_C(\mathbf{x})$ 存在且唯一。
+
+\subsection{线性分类（Linear Classification）}
+假设给定 $\mathbb{R}^n$ 中两类点：A 类点与 B 类点。
+\[
+\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_m \in \mathbb{R}^n \quad \text{—— A 类.}
+\]
+\[
+\mathbf{x}_{m+1}, \mathbf{x}_{m+2}, \dots, \mathbf{x}_{m+p} \in \mathbb{R}^n \quad \text{—— B 类.}
+\]
+
+目标是找到一个\textbf{线性分离器}，即形如
+\[
+H(\mathbf{w}, \beta) = \left\{ \mathbf{x} \in \mathbb{R}^n : \mathbf{w}^{\top} \mathbf{x} + \beta = 0 \right\}
+\]
+
+的超平面，使 A 类点与 B 类点分别位于其两侧：
+\[
+\mathbf{w}^{\top} \mathbf{x}_i + \beta < 0, \quad i = 1, 2, \dots, m
+\]
+\[
+\mathbf{w}^{\top} \mathbf{x}_i + \beta > 0, \quad i = m+1, m+2, \dots, m+p
+\]
+
+\textbf{基本假设：} 两类点是\textbf{线性可分}的，即上述不等式组有解。
+
+可以通过原点来判断半空间（Half-Space）方向，或者看半空间方向是和法向量 $\mathbf{a}$ 相反一侧的。
+
+\subsubsection{引理（间隔，Margin）}
+设 \( H(\mathbf{a}, b) = \left\{ \mathbf{x} \in \mathbb{R}^n : \mathbf{a}^{\top} \mathbf{x} = b \right\} \)，其中 \( \mathbf{0} \neq \mathbf{a} \in \mathbb{R}^n \)，\( b \in \mathbb{R} \)。设 \( \mathbf{y} \in \mathbb{R}^n \)。则 \( \mathbf{y} \) 到集合 \( H \) 的距离为
+\[
+d(\mathbf{y}, H(\mathbf{a}, b)) = \frac{\left| \mathbf{a}^{\top} \mathbf{y} - b \right|}{\|\mathbf{a}\|}.
+\]
+
+\subsubsection{数学表述（Mathematical Formulation）}
+\[
+\max \left\{ \min_{i = 1, 2, \dots, m + p} \frac{\left| \mathbf{w}^{\top} \mathbf{x}_i + \beta \right|}{\|\mathbf{w}\|} \right\}
+\]
+\[
+\text{s.t.} \quad \mathbf{w}^{\top} \mathbf{x}_i + \beta < 0, \quad i = 1, 2, \dots, m
+\]
+\[
+\mathbf{w}^{\top} \mathbf{x}_i + \beta > 0, \quad i = m + 1, m + 2, \dots, m + p
+\]
+
+该问题存在一个自由度：若 $(\mathbf{w}, \beta)$ 是最优解，则它的任意非零倍数 $(\alpha \mathbf{w}, \alpha \beta)$（$\alpha \neq 0$）也是最优解。因此我们可以规定
+\[
+\min_{i = 1, 2, \dots, m + p} \left| \mathbf{w}^{\top} \mathbf{x}_i + \beta \right| = 1
+\]
+\textbf{问题重述：}
+
+于是问题可以写成：
+\[
+\max \frac{1}{\| \mathbf{w} \|}
+\quad \text{s.t.} \quad \min_{i = 1, 2, \ldots, m + p} \left| \mathbf{w}^\top \mathbf{x}_i + \beta \right| = 1
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta < 0, \quad i = 1, 2, \ldots, m
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta > 0, \quad i = m + 1, m + 2, \ldots, m + p
+\]
+
+\textbf{等价的二次规划：}
+
+也可以写成：
+\[
+\min \frac{1}{2} \| \mathbf{w} \|^2
+\quad \text{s.t.} \quad \min_{i = 1, 2, \ldots, m + p} \left| \mathbf{w}^\top \mathbf{x}_i + \beta \right| = 1
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta \leq -1, \quad i = 1, 2, \ldots, m
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta \geq 1, \quad i = m + 1, m + 2, \ldots, m + p
+\]
+
+\textbf{去掉冗余约束：}
+
+由于第一个约束可以去掉，等价形式变为：
+\[
+\min \frac{1}{2} \| \mathbf{w} \|^2
+\quad \text{s.t.} \quad \mathbf{w}^\top \mathbf{x}_i + \beta \leq -1, \quad i = 1, 2, \ldots, m
+\]
+\[
+\mathbf{w}^\top \mathbf{x}_i + \beta \geq 1, \quad i = m + 1, m + 2, \ldots, m + p
+\]
+
+\subsection{信赖域子问题（TRS）重构为凸优化问题}
+
+\subsubsection{问题定义：信赖域子问题（TRS）}
+
+\textbf{问题 (TRS)：}
+\[
+\begin{aligned}
+    &\min \quad \mathbf{x}^\top \mathbf{A} \mathbf{x} + 2 \mathbf{b}^\top \mathbf{x} + c \\
+    &\text{subject to} \quad \| \mathbf{x} \|^2 \leq 1
+\end{aligned}
+\]
+
+其中：
+\begin{itemize}
+    \item \( \mathbf{A} \in \mathbb{R}^{n \times n} \) 是对称矩阵。
+    \item \( \mathbf{b} \in \mathbb{R}^n \) 是向量。
+    \item \( c \in \mathbb{R} \) 是常数。
+\end{itemize}
+
+\textbf{非凸性：} 除非 \( \mathbf{A} \) 半正定，该问题一般是非凸的。
+
+\subsubsection{谱分解定理的应用}
+
+\textbf{谱分解：} 任意对称矩阵 \( \mathbf{A} \) 都可分解为：
+\[
+\mathbf{A} = \mathbf{U} \mathbf{D} \mathbf{U}^\top,
+\]
+
+其中：
+\begin{itemize}
+    \item \( \mathbf{U} \in \mathbb{R}^{n \times n} \) 是正交矩阵。
+    \item \( \mathbf{D} = \text{diag}(d_1, d_2, \ldots, d_n) \) 是由 \( \mathbf{A} \) 的特征值构成的对角矩阵。
+\end{itemize}
+
+把该分解代入 TRS，问题变为：
+\[
+\min \left\{ \mathbf{x}^\top \mathbf{U} \mathbf{D} \mathbf{U}^\top \mathbf{x} + 2 \mathbf{b}^\top \mathbf{U} \mathbf{U}^\top \mathbf{x} + c : \| \mathbf{U}^\top \mathbf{x} \|^2 \leq 1 \right\}.
+\]
+
+\subsubsection{线性变量替换}
+\textbf{线性变换：} 令 \( \mathbf{y} = \mathbf{U}^\top \mathbf{x} \)。则：
+\[
+\| \mathbf{y} \|^2 = \| \mathbf{U}^\top \mathbf{x} \|^2 = \| \mathbf{x} \|^2 \leq 1.
+\]
+用 \( \mathbf{y} \) 表示的问题变为：
+\[
+\min \left\{ \mathbf{y}^\top \mathbf{D} \mathbf{y} + 2 \mathbf{b}^\top \mathbf{U} \mathbf{y} + c : \| \mathbf{y} \|^2 \leq 1 \right\}.
+\]
+\textbf{化简：} 令 \( \mathbf{f} = \mathbf{U}^\top \mathbf{b} \)，问题化简为：
+\[
+\min \sum_{i=1}^n d_i y_i^2 + 2 \sum_{i=1}^n f_i y_i + c,
+\quad \text{s.t.} \quad \sum_{i=1}^n y_i^2 \leq 1.
+\]
+
+\subsubsection{规范化与重构}
+\textbf{引理：} 若 \( \mathbf{y}^* \) 是最优解，则对所有 \( i = 1, 2, \ldots, n \) 有 \( f_i y_i^* \leq 0 \)。\\
+\textbf{变量替换：}
+\[
+y_i = -\operatorname{sgn}(f_i) \sqrt{z_i}, \quad z_i \geq 0.
+\]
+优化问题变为：
+\[
+\min \sum_{i=1}^{n} d_i z_i - 2 \sum_{i=1}^{n} |f_i| \sqrt{z_i} + c
+\]
+\[
+\text{s.t.} \quad \sum_{i=1}^{n} z_i \leq 1, \quad z_i \geq 0.
+\]
+
+\subsubsection{重构问题的凸性分析}
+\textbf{目标函数：}
+\begin{itemize}
+    \item 项 \( \sum_{i=1}^{n} d_i z_i \) 是线性的，因而是凸的。
+    \item 项 \( -2 \sum_{i=1}^{n} |f_i| \sqrt{z_i} \) 是凸的，因为 \( \sqrt{z_i} \) 是凹函数，凹函数取负即为凸函数。
+\end{itemize}
+\textbf{约束：}
+\begin{itemize}
+    \item 约束 \( \sum_{i=1}^{n} z_i \leq 1 \) 是线性的，因而定义了凸集。
+    \item 非负约束 \( z_i \geq 0 \) 同样是线性且凸的。
+\end{itemize}
+

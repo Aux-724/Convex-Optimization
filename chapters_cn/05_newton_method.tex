@@ -1,0 +1,155 @@
+\section{牛顿法（Newton's Method）}
+
+\subsection{一元牛顿法（Former Newton's Method）}
+牛顿法最广为人知的用途是求一元函数的根。设 $\phi (\cdot): \mathbb{R} \to \mathbb{R}$，考虑方程
+\[
+\phi(t^*) = 0
+\]
+
+假设我们已知某个接近 $t^*$ 的 $t \in \mathbb{R}$。注意到
+\[
+\phi(t + \Delta t) = \phi(t) + \phi'(t) \Delta t + o(|\Delta t|).
+\]
+
+因此，方程 $\phi (t + \Delta t) = 0$ 的解可以用下述线性方程的解来近似：
+\[
+\phi (t) + \phi'(t) \Delta t = 0
+\]
+
+\[
+\Delta = - \frac{\phi(t)}{\phi'(t)}
+\]
+
+我们期望 $\Delta t$ 是 $\Delta t^* = t^* - t$ 的良好近似，于是
+\[
+t_{k+1} = t_k - \frac{\phi(t_k)}{\phi'(t_k)}
+\]
+
+\subsection{定义（Definition）}
+在无约束最小化问题中，我们希望求非线性方程组
+\[
+\nabla f(x) = 0
+\]
+的根。
+
+因此把 $f(x)$ 替换为 $\nabla f(x)$，得到牛顿方程组：
+\[
+\nabla f(x) + \nabla^2 f(x) \Delta x = 0
+\]
+
+目标是求解问题
+\[
+\min\{f(\mathbf{x}) : \mathbf{x} \in \mathbb{R}^n\}
+\]
+的最优解。
+
+若 $\nabla^2 f(\mathbf{x}_k) \succ 0$，则
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - \left( \nabla^2 f(\mathbf{x}_k) \right)^{-1} \nabla f(\mathbf{x}_k)
+\]
+
+向量 $-\left( \nabla^2 f(\mathbf{x}_k) \right)^{-1} \nabla f(\mathbf{x}_k)$ 称为\textbf{牛顿方向（Newton's direction）}。
+
+\subsection{牛顿法的收敛性（Convergence of Newton's method）}
+
+下面推导牛顿法的局部收敛速度。考虑问题
+\[
+\min_{x \in \mathbb{R}^n} f(x)
+\]
+
+并作如下假设：
+\begin{enumerate}
+    \item $f \in C_M^{2,2}(\mathbb{R}^n)$。
+    \item 函数 $f$ 存在一个 Hessian 正定的局部极小点：
+    \[
+    \nabla^2 f(x^*) \succeq \mu I_n, \quad \mu > 0. \tag{(1)}
+    \]
+    \item 初始点 $x_0$ 与 $x^*$ 足够接近。
+\end{enumerate}
+
+考虑迭代过程 $x_{k+1} = x_k - [\nabla^2 f(x_k)]^{-1} \nabla f(x_k)$。用与梯度法相同的推理，可得如下表示：
+\[
+x_{k+1} - x^* = x_k - x^* - [\nabla^2 f(x_k)]^{-1} \nabla f(x_k)
+\]
+\[
+= x_k - x^* - [\nabla^2 f(x_k)]^{-1} \int_0^1 \nabla^2 f(x^* + \tau(x_k - x^*)) (x_k - x^*) d\tau
+\]
+\[
+= [\nabla^2 f(x_k)]^{-1} G_k (x_k - x^*),
+\]
+
+其中 $G_k = \int_0^1 [\nabla^2 f(x_k) - \nabla^2 f(x^* + \tau(x_k - x^*))] d\tau$。
+
+记 $r_k = \|x_k - x^*\|$，则
+\[
+\|G_k\| = \left\| \int_0^1 [\nabla^2 f(x_k) - \nabla^2 f(x^* + \tau(x_k - x^*))] d\tau \right\|
+\]
+\[
+\leq \int_0^1 \|\nabla^2 f(x_k) - \nabla^2 f(x^* + \tau(x_k - x^*))\| d\tau
+\]
+\[
+\leq \int_0^1 M(1 - \tau) r_k d\tau = \frac{r_k M}{2}.
+\]
+
+由关系式 (1) 可得
+\[
+\nabla^2 f(x_k) \succeq \nabla^2 f(x^*) - M r_k I_n \succeq (\mu - M r_k) I_n.
+\]
+
+因此，若 $r_k < \frac{\mu}{M}$，则 $\nabla^2 f(x_k)$ 正定，且
+\[
+\|[\nabla^2 f(x_k)]^{-1}\| \leq (\mu - M r_k)^{-1}.
+\]
+
+于是，当 $r_k$ 足够小（$r_k \leq \frac{2\mu}{3M}$）时，有
+\[
+r_{k+1} \leq \frac{M r_k^2}{2(\mu - M r_k)} \quad (\leq r_k).
+\]
+
+这种类型的收敛速度称为\emph{二次收敛（quadratic）}。
+
+\subsubsection{定理（Theorem）}
+设函数 $f(\cdot)$ 满足上述假设，且初始点 $x_0$ 与 $x^*$ 足够接近：
+\[
+\|x_0 - x^*\| \leq \bar{r} = \frac{2\mu}{3M}.
+\]
+则对所有 $k$ 有 $\|x_k - x^*\| \leq \bar{r}$，且牛顿法二次收敛：
+\[
+\|x_{k+1} - x^*\| \leq \frac{M \|x_k - x^*\|^2}{2(\mu - M\|x_k - x^*\|)}.
+\]
+
+\subsection{牛顿法的缺点（Drawbacks of Newton's Method）}
+
+\begin{itemize}
+    \item 当 $\nabla^2 f(x_k)$ 退化时，方法可能失效。
+    \item 牛顿迭代可能发散。
+\end{itemize}
+
+\subsubsection{例子（Example）}
+用牛顿法求以下一元函数的根：
+\[
+\phi(t) = \frac{t}{\sqrt{1 + t^2}}.
+\]
+
+显然 $t^* = 0$。注意到
+\[
+\phi'(t) = \frac{1}{(1 + t^2)^{3/2}}.
+\]
+
+因此，牛顿迭代为：
+\[
+t_{k+1} = t_k - \frac{\phi(t_k)}{\phi'(t_k)} = t_k - \frac{t_k}{\sqrt{1 + t_k^2}} \cdot (1 + t_k^2)^{3/2} = -t_k^3.
+\]
+
+于是，若 $|t_0| < 1$，方法收敛且收敛极快；点 $\pm 1$ 是该格式的振荡点；若 $|t_0| > 1$，方法发散。
+\hfill
+
+\subsection{阻尼牛顿法（Damped Newton's Method）}
+为避免可能出现的发散，实际中可以采用\emph{阻尼牛顿法}：
+\[
+\boxed{x_{k+1} = x_k - h_k [\nabla^2 f(x_k)]^{-1} \nabla f(x_k),}
+\]
+
+其中 $h_k > 0$ 是步长参数。在方法初期，可采用与梯度法相同的步长策略；在后期，取 $h_k = 1$ 是合理的。
+
+

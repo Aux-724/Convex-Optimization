@@ -1,0 +1,209 @@
+\section{凸集（Convex Sets）}
+
+\subsection{定义（Definition）}
+集合 $C \subseteq \mathbb{R}^n$ 称为凸集，若对任意 $\mathbf{x}, \mathbf{y} \in C$ 与 $\lambda \in [0,1]$，都有 $\lambda \mathbf{x} + (1 - \lambda) \mathbf{y} \in C$。
+
+\subsection{定理（凸性的保持，Convexity Preservation）}
+\begin{enumerate}
+    \item 设 $C_1, C_2, \dots, C_k \subseteq \mathbb{R}^n$ 为凸集，$\mu_1, \mu_2, \dots, \mu_k \in \mathbb{R}$。则集合 $\mu_1 C_1 + \mu_2 C_2 + \dots + \mu_k C_k$ 是凸集。
+
+    \item 设 $C_i \subseteq \mathbb{R}^{k_i}$，$i = 1, 2, \dots, m$ 为凸集。则笛卡尔积
+    \[
+    C_1 \times C_2 \times \dots \times C_m = \{ (\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_m) : \mathbf{x}_i \in C_i, \, i = 1, 2, \dots, m \}
+    \]
+    是凸集。
+
+    \item 设 $M \subseteq \mathbb{R}^n$ 为凸集，$\mathbf{A} \in \mathbb{R}^{m \times n}$。则集合
+    \[
+    \mathbf{A}(M) = \{ \mathbf{A} \mathbf{x} : \mathbf{x} \in M \}
+    \]
+    是凸集。
+
+    \item 设 $D \subseteq \mathbb{R}^m$ 为凸集，$\mathbf{A} \in \mathbb{R}^{m \times n}$。则集合
+    \[
+    \mathbf{A}^{-1}(D) = \{ \mathbf{x} \in \mathbb{R}^n : \mathbf{A} \mathbf{x} \in D \}
+    \]
+    是凸集。
+\end{enumerate}
+
+\subsection{定理（凸组合，Convex Combinations）}
+设 $C \subseteq \mathbb{R}^n$ 为凸集，$\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_m \in C$。则对任意 $\lambda \in \Delta_m$ 有 $\sum_{i=1}^{m} \lambda_i \mathbf{x}_i \in C$。
+
+\subsection{定义（凸包，Convex Hull）}
+设 $S \subseteq \mathbb{R}^n$。$S$ 的凸包记作 $\operatorname{conv}(S)$，是由 $S$ 中向量的所有凸组合构成的集合：
+\[
+\operatorname{conv}(S) \equiv \left\{ \sum_{i=1}^{k} \lambda_i \mathbf{x}_i : \mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k \in S, \lambda \in \Delta_k, k \in \mathbb{N} \right\}.
+\]
+
+\subsection{引理（Lemma）}
+设 $S \subseteq \mathbb{R}^n$。若存在凸集 $T$ 使得 $S \subseteq T$，则 $\operatorname{conv}(S) \subseteq T$。
+
+（即凸包 $\operatorname{conv}(S)$ 是包含 $S$ 的“最小”凸集。）
+
+\subsection{定理（Caratheodory Theorem）}
+设 $S \subseteq \mathbb{R}^n$，$\mathbf{x} \in \operatorname{conv}(S)$。则存在 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_{n+1} \in S$ 使得 $\mathbf{x} \in \operatorname{conv}(\{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_{n+1}\})$，即存在 $\lambda \in \Delta_{n+1}$ 使得
+\[
+\mathbf{x} = \sum_{i=1}^{n+1} \lambda_i \mathbf{x}_i.
+\]
+
+\textbf{Carathéodory 定理的核心思想}：在 $n$ 维空间中，任意一个在凸包中的点 $x$，都可以由最多 $n + 1$ 个点的凸组合来表示。即使原集合 $S$ 非常大，描述 $x$ 只需要最多 $n + 1$ 个点。
+
+为什么是 $n+1$ 个点？凸包在形成 $d$ 维体时需要牺牲一个自由度，因此需要 $d+1$ 个点。
+
+\subsection{定义（锥，Cones）}
+集合 $S$ 称为\textit{锥}，若它满足以下性质：
+对任意 $\mathbf{x} \in S$ 与 $\lambda \geq 0$，都有 $\lambda \mathbf{x} \in S$。
+
+不难发现，锥一定包括原点。
+
+\subsection{引理（Lemma）}
+集合 $S$ 是凸锥当且仅当下列性质成立：
+\begin{enumerate}
+    \item $\mathbf{x}, \mathbf{y} \in S \implies \mathbf{x} + \mathbf{y} \in S.$
+    \item $\mathbf{x} \in S, \lambda \geq 0 \implies \lambda \mathbf{x} \in S.$
+\end{enumerate}
+
+\subsection{例子（Examples）}
+
+\begin{itemize}
+    \item \textbf{凸多面锥}
+\[
+C = \{\mathbf{x} \in \mathbb{R}^n : \mathbf{A} \mathbf{x} \leq 0\}
+\]
+其中 $\mathbf{A} \in \mathbb{R}^{m \times n}$。
+    \item \textbf{Lorenz 锥}（又称\textbf{冰淇淋锥}）：
+\[
+L^n = \left\{ \begin{pmatrix} \mathbf{x} \\ t \end{pmatrix} \in \mathbb{R}^{n+1} : \|\mathbf{x}\| \leq t, \mathbf{x} \in \mathbb{R}^n, t \in \mathbb{R} \right\}.
+\]
+    \item \textbf{非负多项式}：由所有在 $\mathbb{R}$ 上非负的 $n-1$ 次多项式的系数构成的集合：
+\[
+K^n = \left\{ \mathbf{x} \in \mathbb{R}^n : x_1 t^{n-1} + x_2 t^{n-2} + \dots + x_n \geq 0, \forall t \in \mathbb{R} \right\}.
+\]
+
+\end{itemize}
+
+\subsection{定义（锥组合，Conic Combination）}
+给定 $m$ 个点 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_m \in \mathbb{R}^n$，这 $m$ 个点的\textit{锥组合}是形如下式的向量
+\[
+\lambda_1 \mathbf{x}_1 + \lambda_2 \mathbf{x}_2 + \dots + \lambda_m \mathbf{x}_m,
+\]
+
+其中 $\lambda \in \mathbb{R}^m_+$。
+
+\subsection{三类组合（Three Kinds of Combination）}
+\begin{itemize}
+    \item 仿射组合（Affine）：仿射集，$\theta x + (1 - \theta) x$
+    \item 凸组合（Convex）：凸集，$\theta \in [0,1]$
+    \item 锥组合（Conic）：凸锥，$\theta_1 x + \theta_2 y$
+\end{itemize}
+
+
+\subsection{定义（锥包，The Conic Hull）}
+设 $S \subseteq \mathbb{R}^n$。则 $S$ 的\textbf{锥包}记作 $\operatorname{cone}(S)$，是由 $S$ 中向量的所有锥组合构成的集合：
+\[
+\operatorname{cone}(S) \equiv \left\{ \sum_{i=1}^{k} \lambda_i \mathbf{x}_i : \mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k \in S, \lambda \in \mathbb{R}^k_+ \right\}.
+\]
+
+注意锥包和凸包的区别。
+
+\subsection{引理（Lemma）}
+设 $S \subseteq \mathbb{R}^n$。若存在凸锥 $T$ 使得 $S \subseteq T$，则 $\operatorname{cone}(S) \subseteq T$。
+
+（即集合 $S$ 的锥包是包含 $S$ 的最小凸锥。）
+
+\subsection{定理（锥表示定理，Conic Representation Theorem）}
+设 $S \subseteq \mathbb{R}^n$，$\mathbf{x} \in \operatorname{cone}(S)$。则存在 $k$ 个线性无关的向量 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k \in S$ 使得 $\mathbf{x} \in \operatorname{cone}(\{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_k\})$，即存在 $\lambda \in \mathbb{R}_+^k$ 使得
+\[
+\mathbf{x} = \sum_{i=1}^{k} \lambda_i \mathbf{x}_i.
+\]
+
+特别地，$k \leq n$。
+
+\subsection{定义（线性规划的基本可行解，Basic Feasible Solutions of LP）}
+
+考虑凸多面体
+
+\[
+P = \{ x \in \mathbb{R}^n : A x = b, \, x \geq 0 \}, \quad (A \in \mathbb{R}^{m \times n}, \, b \in \mathbb{R}^m)
+\]
+
+假设 \textbf{A} 的各行线性无关。上式是线性规划问题约束的标准形式。
+
+若 $\bar{\mathbf{x}}$ 中正分量所对应的 $\mathbf{A}$ 的列线性无关，则称 $\bar{\mathbf{x}}$ 是 $P$ 的基本可行解（basic feasible solution, bfs）。线性无关性保证了这个解是一个极端点（extreme point）。
+
+\subsection{证明（Proof）}
+若 $P \neq \emptyset$，则存在 $\mathbf{x} \in P$，即 $\mathbf{A} \mathbf{x} = \mathbf{b}$ 且 $\mathbf{x} \geq 0$。这说明 $\mathbf{b} \in \operatorname{cone}(\{\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_n\})$，其中 $\mathbf{a}_i$ 表示 $\mathbf{A}$ 的第 $i$ 列。
+
+由锥表示定理，存在下标 $i_1 < i_2 < \dots < i_k$ 与 $k$ 个数 $y_{i_1}, y_{i_2}, \dots, y_{i_k} \geq 0$ 使得
+\[
+\mathbf{b} = \sum_{j=1}^{k} y_{i_j} \mathbf{a}_{i_j} \quad \text{且} \quad \mathbf{a}_{i_1}, \mathbf{a}_{i_2}, \dots, \mathbf{a}_{i_k} \text{ 线性无关}.
+\]
+
+现在定义 $\bar{\mathbf{x}} = \sum_{j=1}^{k} y_j \mathbf{e}_{i_j}$，其中 $\mathbf{e}_{i_j}$ 是 $\mathbb{R}^n$ 中第 $i_j$ 个标准单位向量。显然 $\bar{\mathbf{x}} \geq 0$，且
+\[
+\mathbf{A} \bar{\mathbf{x}} = \sum_{j=1}^{k} y_j \mathbf{A} \mathbf{e}_{i_j} = \sum_{j=1}^{k} y_j \mathbf{a}_{i_j} = \mathbf{b}.
+\]
+
+因此 $\bar{\mathbf{x}} \in P$；又因为 $\bar{\mathbf{x}}$ 的正分量所对应的 $\mathbf{A}$ 的列线性无关，故 $\bar{\mathbf{x}}$ 是基本可行解。
+
+\subsection{定理（Theorem）}
+设 $C \subseteq \mathbb{R}^n$ 为凸集，则 $\operatorname{cl}(C)$ 也是凸集。
+
+\subsection{证明（Proof）}
+设 $\mathbf{x}, \mathbf{y} \in \operatorname{cl}(C)$，$\lambda \in [0,1]$。
+
+由于 $\mathbf{x}, \mathbf{y} \in \operatorname{cl}(C)$，存在序列 $\{\mathbf{x}_k\}_{k \geq 0} \subseteq C$ 与 $\{\mathbf{y}_k\}_{k \geq 0} \subseteq C$，使得当 $k \to \infty$ 时 $\mathbf{x}_k \to \mathbf{x}$，$\mathbf{y}_k \to \mathbf{y}$。
+
+定义 $\mathbf{z}_k = \lambda \mathbf{x}_k + (1 - \lambda) \mathbf{y}_k$。由 $C$ 的凸性可知：
+\[
+\mathbf{z}_k \in C \quad \forall k.
+\]
+
+再计算 $\mathbf{z}_k$ 的极限：
+\[
+\lim_{k \to \infty} \mathbf{z}_k = \lambda \mathbf{x} + (1 - \lambda) \mathbf{y}.
+\]
+
+由于 $C \subseteq \operatorname{cl}(C)$ 且 $\operatorname{cl}(C)$ 是闭集，序列 $\mathbf{z}_k \in C$ 的极限也属于 $\operatorname{cl}(C)$。因此：
+\[
+\lambda \mathbf{x} + (1 - \lambda) \mathbf{y} \in \operatorname{cl}(C).
+\]
+
+故 $\operatorname{cl}(C)$ 是凸集。 \qed
+
+\subsection{定理（线段原理，The Line Segment Principle）}
+设 $C$ 为凸集且 $\operatorname{int}(C) \neq \emptyset$。若 $\mathbf{x} \in \operatorname{int}(C)$，$\mathbf{y} \in \operatorname{cl}(C)$，则对任意 $\lambda \in [0,1)$ 有 $(1 - \lambda) \mathbf{x} + \lambda \mathbf{y} \in \operatorname{int}(C)$。
+
+\subsection{定理（内部的凸性，Convexity of the Interior）}
+设 $C \subseteq \mathbb{R}^n$ 为凸集，则 $\operatorname{int}(C)$ 是凸集。
+
+\subsection{引理（闭包与内部的组合，Combination of Closure and Interior）}
+设 $C$ 是内部非空的凸集。则
+\begin{enumerate}
+    \item $\operatorname{cl}(\operatorname{int}(C)) = \operatorname{cl}(C)$。
+    \item $\operatorname{int}(\operatorname{cl}(C)) = \operatorname{int}(C)$。
+\end{enumerate}
+
+\subsection{定理（紧集凸包的紧性，Compactness of the Convex Hull of a Compact Set）}
+设 $S \subseteq \mathbb{R}^n$ 为紧集，则 $\operatorname{conv}(S)$ 是紧集。
+
+\subsection{定义（极端点，Extreme Points）}
+设 $S \subseteq \mathbb{R}^n$ 为凸集。若不存在 $\mathbf{x}_1, \mathbf{x}_2 \in S$ $(\mathbf{x}_1 \neq \mathbf{x}_2)$ 与 $\lambda \in (0, 1)$ 使得
+\[
+\mathbf{x} = \lambda \mathbf{x}_1 + (1 - \lambda) \mathbf{x}_2,
+\]
+则称点 $\mathbf{x} \in S$ 为 $S$ 的极端点。
+
+极端点的集合记作 $\operatorname{ext}(S)$。
+
+例如，凸多胞形（有界多面体）的极端点集就是它的所有顶点。
+
+\subsection{定理（基本可行解与极端点的等价性，Equivalence Between bfs's and Extreme Points）}
+设 $P = \{\mathbf{x} \in \mathbb{R}^n : \mathbf{A} \mathbf{x} = \mathbf{b}, \mathbf{x} \geq 0\}$，其中 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 的各行线性无关，$\mathbf{b} \in \mathbb{R}^m$。则 $\bar{\mathbf{x}}$ 是 $P$ 的基本可行解当且仅当它是 $P$ 的极端点。
+
+\subsection{定理（Krein-Milman Theorem）}
+设 $S \subseteq \mathbb{R}^n$ 为紧凸集，则
+\[
+S = \operatorname{conv}(\operatorname{ext}(S)).
+\]
+

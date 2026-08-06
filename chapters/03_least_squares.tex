@@ -1,0 +1,112 @@
+\section{Least Squares}
+
+\subsection{The least squares}
+To find the solution \( \mathbf{x}_{LS} \) that minimizes the quadratic function for the least squares (LS) problem, we need to solve the following optimization problem:
+
+\[
+\min_{\mathbf{x}} f(\mathbf{x}) = \mathbf{x}^\top \mathbf{A}^\top \mathbf{A} \mathbf{x} - 2 \mathbf{b}^\top \mathbf{A} \mathbf{x} + \|\mathbf{b}\|^2
+\]
+
+\textbf{Step 1: Take the gradient of \( f(\mathbf{x}) \)}
+
+The gradient of the function \( f(\mathbf{x}) \) with respect to \( \mathbf{x} \) is computed as:
+
+\[
+\nabla_{\mathbf{x}} f(\mathbf{x}) = 2 \mathbf{A}^\top \mathbf{A} \mathbf{x} - 2 \mathbf{A}^\top \mathbf{b}
+\]
+
+\textbf{Step 2: Set the gradient to zero}
+
+To find the critical point, we set the gradient equal to zero:
+
+\[
+2 \mathbf{A}^\top \mathbf{A} \mathbf{x} - 2 \mathbf{A}^\top \mathbf{b} = 0
+\]
+
+\textbf{Step 3: Solve for \( \mathbf{x} \)}
+
+Simplifying the above equation:
+
+\[
+\mathbf{A}^\top \mathbf{A} \mathbf{x} = \mathbf{A}^\top \mathbf{b}
+\]
+
+This is a system of linear equations. Assuming \( \mathbf{A}^\top \mathbf{A} \) is invertible, we can solve for \( \mathbf{x} \) by multiplying both sides by the inverse of \( \mathbf{A}^\top \mathbf{A} \):
+
+\[
+\mathbf{x}_{LS} = (\mathbf{A}^\top \mathbf{A})^{-1} \mathbf{A}^\top \mathbf{b}
+\]
+
+Thus, the least-squares solution is:
+
+\[
+\boxed{\mathbf{x}_{LS} = (\mathbf{A}^\top \mathbf{A})^{-1} \mathbf{A}^\top \mathbf{b}}
+\]
+
+\subsection{Definition (Regularized Least Squares)}
+There are several situations in which the least squares solution does not give rise to a good estimate of the “true” vector $\mathbf{x}$. In these cases, a regularized problem (called regularized least squares (RLS)) is often solved:
+
+\[
+\text{(RLS)} \quad \min_{\mathbf{x}} \|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2 + \lambda R(\mathbf{x}).
+\]
+
+Here $\lambda > 0$ is the \textcolor{blue}{regularization parameter} and $R(\cdot)$ is the \textcolor{blue}{regularization function} (also called a \textcolor{blue}{penalty function}). \textcolor{blue}{Quadratic regularization} is a specific choice of regularization function:
+
+\[
+\min_{\mathbf{x}} \|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2 + \lambda \|\mathbf{D}\mathbf{x}\|^2.
+\]
+
+The optimal solution of the above problem is
+
+\[
+\mathbf{x}_{\text{RLS}} = \left(\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{D}^\top \mathbf{D}\right)^{-1} \mathbf{A}^\top \mathbf{b}.
+\]
+
+How to assure that $\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{D}^\top \mathbf{D}$ is invertible? (answer: $\text{Null}(\mathbf{A}) \cap \text{Null}(\mathbf{D}) = \{0\}$)
+
+\subsection{Definition (Nonlinear Least Squares)}
+Given \( m \) points \( \mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m \in \mathbb{R}^n \), the goal is to find a circle \( C(\mathbf{x}, r) \) defined by a center \( \mathbf{x} \in \mathbb{R}^n \) and radius \( r \in \mathbb{R}_+ \) that best fits these points. The equation of the circle is:
+
+\[
+C(\mathbf{x}, r) = \{ \mathbf{y} \in \mathbb{R}^n : \|\mathbf{y} - \mathbf{x}\| = r \}
+\]
+
+To approximate the circle fitting, we start by minimizing the distance from each point \( \mathbf{a}_i \) to the circle, giving:
+
+\[
+\|\mathbf{x} - \mathbf{a}_i\| \approx r, \quad i = 1, 2, \dots, m
+\]
+
+Squaring both sides to avoid nondifferentiability:
+
+\[
+\|\mathbf{x} - \mathbf{a}_i\|^2 \approx r^2, \quad i = 1, 2, \dots, m
+\]
+
+The problem can now be formulated as a nonlinear least squares minimization:
+
+\[
+\min_{\mathbf{x} \in \mathbb{R}^n, r \in \mathbb{R}_+} \sum_{i=1}^m \left( \|\mathbf{x} - \mathbf{a}_i\|^2 - r^2 \right)^2
+\]
+
+Expanding the terms gives:
+
+\[
+\min_{\mathbf{x}, r} \sum_{i=1}^m \left( -2 \mathbf{a}_i^\top \mathbf{x} + \|\mathbf{x}\|^2 - r^2 + \|\mathbf{a}_i\|^2 \right)^2
+\]
+
+Introducing the new variable \( R = \|\mathbf{x}\|^2 - r^2 \), the problem becomes:
+
+\[
+\min_{\mathbf{x}, R} \sum_{i=1}^m \left( -2 \mathbf{a}_i^\top \mathbf{x} + R + \|\mathbf{a}_i\|^2 \right)^2
+\]
+
+The constraint \( \|\mathbf{x}\|^2 \geq R \) can be dropped because any optimal solution \( (\hat{\mathbf{x}}, \hat{R}) \) automatically satisfies it.
+
+Thus, the final circle fitting least squares (CF-LS) formulation is:
+
+\[
+\min_{\mathbf{x}, R} \sum_{i=1}^m \left( -2 \mathbf{a}_i^\top \mathbf{x} + R + \|\mathbf{a}_i\|^2 \right)^2
+\]
+
+\clearpage

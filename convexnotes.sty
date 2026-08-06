@@ -1,0 +1,297 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{convexnotes}[2026/08/06 Modern academic notes style]
+
+\newif\ifconvex@cn
+\convex@cnfalse
+\DeclareOption{cn}{\convex@cntrue}
+\DeclareOption{en}{\convex@cnfalse}
+\ProcessOptions\relax
+
+\RequirePackage{amsmath}
+\RequirePackage{amsfonts}
+\RequirePackage{amsthm}
+\RequirePackage[a4paper,top=23mm,bottom=24mm,left=22mm,right=22mm,headheight=22pt,headsep=8mm]{geometry}
+\RequirePackage[table]{xcolor}
+\RequirePackage{setspace}
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{enumitem}
+\RequirePackage{xstring}
+\RequirePackage{etoolbox}
+\RequirePackage{fancyhdr}
+\RequirePackage[explicit]{titlesec}
+\RequirePackage{tikz}
+\RequirePackage[fontset=none]{ctex}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{microtype}
+\RequirePackage[unicode,colorlinks=true,bookmarks=true,bookmarksnumbered=true]{hyperref}
+\RequirePackage{bookmark}
+
+% Palette used throughout the document.
+\definecolor{ConvexNavy}{HTML}{17324D}
+\definecolor{ConvexBlue}{HTML}{2D6F9F}
+\definecolor{ConvexTeal}{HTML}{16867A}
+\definecolor{ConvexPurple}{HTML}{7454A6}
+\definecolor{ConvexAmber}{HTML}{B87523}
+\definecolor{ConvexInk}{HTML}{263442}
+\definecolor{ConvexMuted}{HTML}{71808E}
+\definecolor{ConvexPaleBlue}{HTML}{EDF5FA}
+\definecolor{ConvexPaleTeal}{HTML}{EDF8F6}
+\definecolor{ConvexRule}{HTML}{C8D5DF}
+\definecolor{ConvexTable}{HTML}{F2F6F9}
+\colorlet{ConvexCurrent}{ConvexBlue}
+
+% Typography: a readable serif body, clean sans-serif navigation, and a
+% dedicated math font. These fonts are available in the current environment.
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setCJKmainfont[
+  ItalicFont={Noto Serif CJK SC},
+  ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont={Noto Serif CJK SC},
+  BoldItalicFeatures={FakeBold=2,FakeSlant=0.18}
+]{Noto Serif CJK SC}
+\setCJKsansfont[
+  ItalicFont={Noto Sans CJK SC},
+  ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont={Noto Sans CJK SC},
+  BoldItalicFeatures={FakeBold=2,FakeSlant=0.18}
+]{Noto Sans CJK SC}
+\setmathfont{XITS Math}[BoldFont={XITS Math Bold}]
+
+\hypersetup{
+  linkcolor=ConvexBlue,
+  citecolor=ConvexTeal,
+  urlcolor=ConvexTeal,
+  filecolor=ConvexPurple,
+  pdfborder={0 0 0}
+}
+
+\graphicspath{{figures/}}
+\setkeys{Gin}{keepaspectratio}
+\setstretch{1.32}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.18em}
+\setlength{\jot}{5pt}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 3pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[3]
+\raggedbottom
+
+% Lists use the accent colors but remain compact enough for a long textbook.
+\setlist[itemize]{
+  leftmargin=2.1em,
+  itemsep=0.25em,
+  topsep=0.45em,
+  parsep=0pt,
+  label=\textcolor{ConvexTeal}{\small\textbullet}
+}
+\setlist[enumerate]{
+  leftmargin=2.35em,
+  itemsep=0.25em,
+  topsep=0.45em,
+  parsep=0pt,
+  label=\textcolor{ConvexBlue}{\arabic*.}
+}
+
+% Semantic color selection for the headings already present in the source.
+% This lets titles such as Definition/Theorem/Example receive a stable visual
+% identity without rewriting hundreds of sections into new environments.
+\newcommand{\convex@selectcolor}[1]{%
+  \colorlet{ConvexCurrent}{ConvexBlue}%
+  \IfSubStr{#1}{定理}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{Theorem}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{引理}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{Lemma}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{命题}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{Proposition}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{推论}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{Corollary}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{例}{\colorlet{ConvexCurrent}{ConvexPurple}}{}%
+  \IfSubStr{#1}{Example}{\colorlet{ConvexCurrent}{ConvexPurple}}{}%
+  \IfSubStr{#1}{证明}{\colorlet{ConvexCurrent}{ConvexMuted}}{}%
+  \IfSubStr{#1}{Proof}{\colorlet{ConvexCurrent}{ConvexMuted}}{}%
+  \IfSubStr{#1}{备注}{\colorlet{ConvexCurrent}{ConvexAmber}}{}%
+  \IfSubStr{#1}{Remark}{\colorlet{ConvexCurrent}{ConvexAmber}}{}%
+  \IfSubStr{#1}{注意}{\colorlet{ConvexCurrent}{ConvexAmber}}{}%
+  \IfSubStr{#1}{算法}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+  \IfSubStr{#1}{Algorithm}{\colorlet{ConvexCurrent}{ConvexTeal}}{}%
+}
+
+\newcommand{\convex@sectionbox}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{10pt}%
+  \noindent\colorbox{ConvexNavy}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\sffamily\bfseries
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{15mm}@{\hspace{4mm}}X@{}}
+        {\fontsize{28}{30}\selectfont #1} &
+        {\fontsize{18}{23}\selectfont #2}
+      \end{tabularx}%
+    }%
+  }%
+  \endgroup
+}
+
+\newcommand{\convex@subbox}[2]{%
+  \convex@selectcolor{#2}%
+  \begingroup
+  \setlength{\fboxsep}{6.5pt}%
+  \noindent\colorbox{ConvexCurrent!9}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\bfseries\color{ConvexCurrent}%
+      \ifstrempty{#1}{}{\small #1\quad}%
+      #2%
+    }%
+  }%
+  \endgroup
+}
+
+\newcommand{\convex@subsubline}[2]{%
+  \convex@selectcolor{#2}%
+  {\color{ConvexCurrent}\rule{2.5pt}{1.05em}}\hspace{0.65em}%
+  {\sffamily\bfseries\color{ConvexCurrent}%
+    \ifstrempty{#1}{}{\small #1\quad}%
+    #2}%
+}
+
+\titleformat{\section}[block]
+  {\normalfont}{}{0pt}{\convex@sectionbox{\thesection}{#1}}
+\titleformat{name=\section,numberless}[block]
+  {\normalfont}{}{0pt}{\convex@sectionbox{}{#1}}
+\titlespacing*{\section}{0pt}{0pt}{2.2em}
+
+\titleformat{\subsection}[block]
+  {\normalfont}{}{0pt}{\convex@subbox{\thesubsection}{#1}}
+\titleformat{name=\subsection,numberless}[block]
+  {\normalfont}{}{0pt}{\convex@subbox{}{#1}}
+\titlespacing*{\subsection}{0pt}{2.4em}{0.9em}
+
+\titleformat{\subsubsection}[block]
+  {\normalfont}{}{0pt}{\convex@subsubline{\thesubsubsection}{#1}}
+\titleformat{name=\subsubsection,numberless}[block]
+  {\normalfont}{}{0pt}{\convex@subsubline{}{#1}}
+\titlespacing*{\subsubsection}{0pt}{1.9em}{0.55em}
+
+% Every major chapter begins on a new page.
+\newcommand{\sectionbreak}{\clearpage}
+
+% Running navigation. Only the chapter number is placed in the header so long
+% bilingual titles cannot collide with the document name.
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ConvexRule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\footnotesize\color{ConvexMuted} CONVEX OPTIMIZATION}
+\fancyhead[R]{\sffamily\footnotesize\bfseries\color{ConvexBlue}\leftmark}
+\fancyfoot[L]{\sffamily\footnotesize\color{ConvexMuted} Luo Yidong}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ConvexBlue}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\ifconvex@cn 第\thesection 章\else CHAPTER \thesection\fi}{}}
+
+% Captions, tables, algorithms, and proofs share the same visual language.
+\captionsetup{
+  font=small,
+  labelfont={bf,color=ConvexBlue},
+  textfont={color=ConvexInk},
+  justification=centering,
+  skip=7pt
+}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{ConvexRule}
+\AtBeginEnvironment{tabular}{\rowcolors{2}{white}{ConvexTable}}
+
+\floatstyle{ruled}
+\restylefloat{algorithm}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\renewenvironment{proof}[1][\proofname]
+  {\par\pushQED{\qed}\normalfont
+   \topsep6pt\trivlist
+   \item[\hskip\labelsep\sffamily\bfseries\color{ConvexMuted}#1\@addpunct{.}]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+
+\renewcommand{\tagform@}[1]{%
+  \maketag@@@{\color{ConvexBlue}(\ignorespaces#1\unskip\@@italiccorr)}%
+}
+
+\ifconvex@cn
+  \renewcommand{\contentsname}{目录}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \floatname{algorithm}{算法}
+  \renewcommand{\proofname}{证明}
+\else
+  \renewcommand{\contentsname}{Contents}
+  \renewcommand{\figurename}{Figure}
+  \renewcommand{\tablename}{Table}
+  \floatname{algorithm}{Algorithm}
+  \renewcommand{\proofname}{Proof}
+\fi
+
+% Shared cover used by the Chinese and English editions.
+\newcommand{\makeconvexcover}[3]{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[ConvexNavy]
+        (current page.north west)
+        rectangle ([yshift=-0.43\paperheight]current page.north east);
+      \fill[ConvexTeal]
+        ([yshift=-0.43\paperheight]current page.north west)
+        rectangle ([yshift=-0.437\paperheight]current page.north east);
+      \node[anchor=north east,text=white!12,
+            font=\sffamily\bfseries\fontsize{76}{76}\selectfont]
+        at ([xshift=-18mm,yshift=-17mm]current page.north east) {$\nabla$};
+    \end{tikzpicture}
+
+    \vspace*{23mm}
+    {\color{white}\sffamily\bfseries\fontsize{32}{39}\selectfont #1\par}
+    \vspace{3mm}
+    {\color{white!72}\sffamily\fontsize{14}{18}\selectfont #2\par}
+    \vspace{9mm}
+    {\color{ConvexTeal}\rule{28mm}{1.7pt}\par}
+    \vspace{8mm}
+    {\color{white!82}\sffamily\large #3\par}
+
+    \vspace{43mm}
+    \centering
+    \begin{tikzpicture}
+      \node[fill=white,draw=ConvexRule,line width=.8pt,
+            rounded corners=4pt,inner sep=4pt] {%
+        \includegraphics[width=68mm,height=68mm]{cover-hamster.jpg}%
+      };
+    \end{tikzpicture}
+
+    \vspace{5mm}
+    \begin{minipage}{0.76\textwidth}
+      \centering\itshape\small\color{ConvexMuted}
+      \ifconvex@cn
+        谨以此页纪念我的金丝熊——谢谢你陪我走过那段枯燥的学习时光。
+      \else
+        In memory of my golden hamster, who made the long, quiet hours of study feel a little warmer.
+      \fi
+    \end{minipage}
+
+    \vfill
+    {\sffamily\small\color{ConvexMuted}\today\par}
+    \vspace*{8mm}
+  \end{titlepage}
+}
+
+\newcommand{\makeconvextoc}{%
+  \begingroup
+  \setcounter{tocdepth}{1}%
+  \tableofcontents
+  \endgroup
+  \clearpage
+}
