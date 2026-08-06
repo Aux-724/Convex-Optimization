@@ -1,1 +1,15 @@
 .codex/
+
+# LaTeX intermediate files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Generated documents
+main.pdf
+main_cn.pdf
