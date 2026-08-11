@@ -120,16 +120,46 @@ f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} + 2\mathbf{b}^\top \mathbf{x} + c \
 \]
 Using the Cauchy-Schwarz inequality and taking the limit as $\|\mathbf{x}\| \to \infty$, it follows that $f(\mathbf{x}) \to \infty$, showing that $f$ is coercive.    
 
-\textbf{Necessity:} Assume $f$ is coercive. We will prove that $A$ is positive definite. Suppose for contradiction that $A$ is not positive definite, then there exists an eigenvalue $\lambda \leq 0$ and an associated eigenvector $\mathbf{v} \neq 0 \in \mathbb{R}^n$ such that $A \mathbf{v} = \lambda \mathbf{v}$. Consider the function
+\textbf{Necessity:} Assume that $f$ is coercive. Suppose, to the contrary, that $A$ is not positive definite. Since $A$ is symmetric, it has an eigenvalue $\lambda\leq 0$ with an associated eigenvector $\mathbf{v}\neq\mathbf{0}$ satisfying $A\mathbf{v}=\lambda\mathbf{v}$. Along the line $t\mathbf{v}$,
 \[
-f(a\mathbf{v}) = a^2 \lambda \|\mathbf{v}\|^2 + 2 a (\mathbf{b}^\top \mathbf{v}) + c.
+f(t\mathbf{v})
+= t^2\lambda\|\mathbf{v}\|^2
+ 2t(\mathbf{b}^\top\mathbf{v})+c.
 \]
-If $\mathbf{b}^\top \mathbf{v} = 0$, then $f(a\mathbf{v}) \to c$, and if $\mathbf{b}^\top \mathbf{v} \neq 0$, $f(a\mathbf{v}) \to -\infty$ or $\infty$, contradicting the assumption that $f$ is coercive. Thus, $A$ must be positive definite.
+Because $\|t\mathbf{v}\|=|t|\|\mathbf{v}\|\to\infty$ as $|t|\to\infty$, coercivity requires $f(t\mathbf{v})\to+\infty$ along every sequence with $|t|\to\infty$. If $\lambda<0$, however, the negative quadratic term dominates and $f(t\mathbf{v})\to-\infty$ as $|t|\to\infty$. If $\lambda=0$ and $\mathbf{b}^\top\mathbf{v}=0$, then $f(t\mathbf{v})=c$ for all $t$. Finally, if $\lambda=0$ and $\mathbf{b}^\top\mathbf{v}\neq0$, choose
+\[
+t_k=-k\,\operatorname{sign}(\mathbf{b}^\top\mathbf{v}).
+\]
+Then $\|t_k\mathbf{v}\|\to\infty$, while
+\[
+f(t_k\mathbf{v})
+=-2k|\mathbf{b}^\top\mathbf{v}|+c
+\to-\infty.
+\]
+Every possible case contradicts coercivity. Therefore, $A$ must be positive definite.
 
 If $f$ is not a quadratic function but is strongly convex, then it is also coercive.
 
-\subsection{Theorem (Attainment of Global Optima Points for Coercive Functions)}
-Let $f: \mathbb{R}^n \to \mathbb{R}$ be a continuous and coercive function and let $S \subseteq \mathbb{R}^n$ be a nonempty closed set. Then $f$ attains a global minimum point on $S$.
+\subsection{Theorem (Existence of a Global Minimizer for Coercive Functions)}
+Let $f:\mathbb{R}^n\to\mathbb{R}$ be continuous and coercive. Then $f$ attains a global minimum on $\mathbb{R}^n$.
+
+\subsubsection*{Proof}
+Choose any $\mathbf{x}_0\in\mathbb{R}^n$ and consider the sublevel set
+\[
+L=\left\{\mathbf{x}\in\mathbb{R}^n:
+f(\mathbf{x})\leq f(\mathbf{x}_0)\right\}.
+\]
+The set $L$ is nonempty because $\mathbf{x}_0\in L$, and it is closed by the continuity of $f$. Coercivity implies that there exists $R>0$ such that
+\[
+\|\mathbf{x}\|\geq R
+\quad\Longrightarrow\quad
+f(\mathbf{x})>f(\mathbf{x}_0).
+\]
+Hence $L$ is bounded and therefore compact. By the Weierstrass theorem, $f$ attains its minimum on $L$ at some $\mathbf{x}^*\in L$. For every $\mathbf{x}\notin L$,
+\[
+f(\mathbf{x})>f(\mathbf{x}_0)\geq f(\mathbf{x}^*),
+\]
+while $f(\mathbf{x})\geq f(\mathbf{x}^*)$ for every $\mathbf{x}\in L$. Thus $\mathbf{x}^*$ is a global minimizer of $f$ on $\mathbb{R}^n$.
 
 \subsection{Theorem (Global Optimality Condition)}
 Let $f$ be a twice continuously differentiable function defined over $\mathbb{R}^n$. Suppose that $\nabla^2 f(\mathbf{x}) \succeq 0$ for any $\mathbf{x} \in \mathbb{R}^n$. Let $\mathbf{x}^* \in \mathbb{R}^n$ be a stationary point of $f$. Then $\mathbf{x}^*$ is a global minimum point of $f$. Proof (using Taylor expansion)

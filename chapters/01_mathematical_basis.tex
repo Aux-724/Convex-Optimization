@@ -135,12 +135,12 @@ Conclusion:
     
     where $\sigma_i$ are the singular values of the matrix.
 
-    \item If the matrix is symmetric positive definite, the Frobenius norm is related to the eigenvalues $\lambda_i$ of the matrix:
+    \item If $\mathbf{A} \in \mathbb{R}^{n \times n}$ is symmetric, i.e., $\mathbf{A} = \mathbf{A}^\top$, then the Frobenius norm is related to its eigenvalues $\lambda_i$ by
     \[
     \|\mathbf{A}\|_F^2 = \sum_{i=1}^n \lambda_i^2,
     \]
     
-    where $\lambda_i$ are the eigenvalues of the matrix.
+    where $\lambda_i$ are the eigenvalues of $\mathbf{A}$. Positive definiteness is not required; the identity also holds when some eigenvalues are negative.
 \end{enumerate}
 
 \subsubsection{Calculation Techniques}
@@ -152,13 +152,13 @@ Conclusion:
     \|\mathbf{A}\|_F^2 = \mathrm{trace}(\Sigma^2) = \sum_i \sigma_i^2.
     \]
     
-    This is efficient when computing singular values is faster than element-wise computation.
+    This formula is useful theoretically and computationally when the singular values are already available, for example from a previously computed SVD or a low-rank representation. Computing an SVD solely to obtain the Frobenius norm is generally much more expensive than the direct $O(mn)$ element-wise calculation.
     \item \textbf{QR Decomposition:} If $\mathbf{A} = \mathbf{QR}$, where $\mathbf{Q}$ is orthogonal, then:
     \[
     \|\mathbf{A}\|_F^2 = \|\mathbf{R}\|_F^2.
     \]
     
-    This is suitable for sparse matrices.
+    If the QR decomposition has already been computed, the Frobenius norm can be obtained directly from $\mathbf{R}$ without revisiting the entries of $\mathbf{A}$. Computing a QR decomposition solely for this purpose is generally less efficient than computing the Frobenius norm directly; sparsity alone is not a sufficient reason, since sparse QR may also introduce fill-in.
     \item \textbf{Eigenvalue Decomposition (for Symmetric Matrices):} For symmetric matrices:
     \[
     \|\mathbf{A}\|_F^2 = \sum_{i=1}^n \lambda_i^2,
@@ -210,12 +210,23 @@ where $\mathbf{A}(:)$ denotes the vectorized form of $\mathbf{A}$.
 
 \textbf{Low-Rank Matrices}
 
-If $\mathbf{A}$ is a low-rank matrix and can be factorized as $\mathbf{A} = \mathbf{UV}^\top$ (where $\mathbf{U}$ and $\mathbf{V}$ are small or column matrices), then:
+Suppose that a low-rank matrix is represented as
+$\mathbf{A}=\mathbf{U}\mathbf{V}^\top$, where
+$\mathbf{U}\in\mathbb{R}^{m\times r}$ and
+$\mathbf{V}\in\mathbb{R}^{n\times r}$. Then
 \[
-\|\mathbf{A}\|_F^2 = \|\mathbf{U}\|_F^2 \cdot \|\mathbf{V}\|_F^2.
+\|\mathbf{A}\|_F^2
+= \operatorname{tr}\!\left(
+    \mathbf{U}^\top\mathbf{U}\,
+    \mathbf{V}^\top\mathbf{V}
+  \right)
+\leq \|\mathbf{U}\|_F^2\|\mathbf{V}\|_F^2.
 \]
-
-This greatly reduces computational complexity.
+The inequality is generally strict. In the rank-one case
+$\mathbf{A}=\mathbf{u}\mathbf{v}^\top$, it becomes the equality
+$\|\mathbf{A}\|_F^2=\|\mathbf{u}\|_2^2\|\mathbf{v}\|_2^2$.
+When $r\ll\min(m,n)$, the trace formula can be evaluated from the two
+$r\times r$ Gram matrices without explicitly forming $\mathbf{A}$.
 
 \subsection{Eigenvalues and Eigenvectors}
 

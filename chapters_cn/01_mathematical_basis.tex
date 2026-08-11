@@ -137,12 +137,12 @@ Frobenius 范数不是诱导范数。
 
     其中 $\sigma_i$ 是矩阵的奇异值。
 
-    \item 若矩阵对称正定，则 Frobenius 范数与其特征值 $\lambda_i$ 有关：
+    \item 若 $\mathbf{A} \in \mathbb{R}^{n \times n}$ 是实对称矩阵，即 $\mathbf{A} = \mathbf{A}^\top$，则 Frobenius 范数与其特征值 $\lambda_i$ 满足：
     \[
     \|\mathbf{A}\|_F^2 = \sum_{i=1}^n \lambda_i^2,
     \]
 
-    其中 $\lambda_i$ 是矩阵的特征值。
+    其中 $\lambda_i$ 是 $\mathbf{A}$ 的特征值。这一结论不要求矩阵正定；即使某些特征值为负，等式仍然成立。
 \end{enumerate}
 
 \subsubsection{计算技巧（Calculation Techniques）}
@@ -154,13 +154,13 @@ Frobenius 范数不是诱导范数。
     \|\mathbf{A}\|_F^2 = \mathrm{trace}(\Sigma^2) = \sum_i \sigma_i^2.
     \]
 
-    当计算奇异值比逐元素计算更快时，这一方式更高效。
+    该公式主要用于揭示 Frobenius 范数与奇异值之间的理论关系。当奇异值已经可用时，例如已经计算了 SVD 或矩阵采用低秩表示，可以直接由奇异值得到 Frobenius 范数。若仅为计算 Frobenius 范数而进行完整 SVD，通常远比直接采用 $O(mn)$ 的逐元素计算昂贵。
     \item \textbf{QR 分解：} 若 $\mathbf{A} = \mathbf{QR}$，其中 $\mathbf{Q}$ 为正交矩阵，则：
     \[
     \|\mathbf{A}\|_F^2 = \|\mathbf{R}\|_F^2.
     \]
 
-    这适用于稀疏矩阵。
+    如果 QR 分解已经计算出来，则可以直接由 $\mathbf{R}$ 得到 Frobenius 范数，而不必重新访问 $\mathbf{A}$ 的元素。若仅为计算 Frobenius 范数而进行 QR 分解，通常不如直接逐元素计算高效；稀疏性本身也不是主要理由，因为稀疏 QR 还可能产生填充（fill-in）。
     \item \textbf{特征值分解（对称矩阵）：} 对于对称矩阵：
     \[
     \|\mathbf{A}\|_F^2 = \sum_{i=1}^n \lambda_i^2,
@@ -212,12 +212,22 @@ Frobenius 范数不是诱导范数。
 
 \textbf{低秩矩阵}
 
-若 $\mathbf{A}$ 是低秩矩阵，可分解为 $\mathbf{A} = \mathbf{UV}^\top$（其中 $\mathbf{U}$ 与 $\mathbf{V}$ 规模较小或为列矩阵），则：
+设低秩矩阵表示为
+$\mathbf{A}=\mathbf{U}\mathbf{V}^\top$，其中
+$\mathbf{U}\in\mathbb{R}^{m\times r}$、
+$\mathbf{V}\in\mathbb{R}^{n\times r}$，则
 \[
-\|\mathbf{A}\|_F^2 = \|\mathbf{U}\|_F^2 \cdot \|\mathbf{V}\|_F^2.
+\|\mathbf{A}\|_F^2
+= \operatorname{tr}\!\left(
+    \mathbf{U}^\top\mathbf{U}\,
+    \mathbf{V}^\top\mathbf{V}
+  \right)
+\leq \|\mathbf{U}\|_F^2\|\mathbf{V}\|_F^2.
 \]
-
-这可以大幅降低计算复杂度。
+上述不等式一般是严格的。当 $r=1$，即
+$\mathbf{A}=\mathbf{u}\mathbf{v}^\top$ 为秩一矩阵时，上式退化为等式
+$\|\mathbf{A}\|_F^2=\|\mathbf{u}\|_2^2\|\mathbf{v}\|_2^2$。
+当 $r\ll\min(m,n)$ 时，可以由两个 $r\times r$ 的 Gram 矩阵计算上述迹，而无须显式构造 $\mathbf{A}$。
 
 \subsection{特征值与特征向量（Eigenvalues and Eigenvectors）}
 
